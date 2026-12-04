@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF7F4">
+  <meta name="description" content="Цветочная мастерская Lune: готовые букеты, индивидуальные композиции и бережная доставка. Выберите букет или расскажите о своих пожеланиях.">
+  <meta property="og:title" content="Lune — цветы, которые хочется подарить">
+  <meta property="og:description" content="Свежие цветы каждый день. Выберите готовый букет или расскажите о своих пожеланиях.">
+  <meta property="og:image" content="assets/hero-lune-enhanced.png">
+  <title>Lune — цветы, которые хочется подарить</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="lune-header" id="top">
+    <div class="lune-header__inner">
+      <a class="lune-logo" href="#top" aria-label="Lune, на главную">Lune<span class="lune-logo__period">.</span></a>
+      <nav class="lune-nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#catalog">Букеты</a>
+        <a href="#custom">На заказ</a>
+        <a href="#about">О Lune</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button class="lune-button lune-button--small lune-header__cta" type="button" data-order="">Сделать заказ</button>
+      <button class="lune-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="lune-hero" aria-labelledby="heroTitle">
+      <div class="lune-hero__inner">
+        <div class="lune-hero__copy">
+          <p class="lune-eyebrow">Цветочная мастерская Lune</p>
+          <h1 id="heroTitle">Lune — цветы,<br class="desktop-break"> которые хочется подарить</h1>
+          <button class="lune-button" type="button" data-order="">Сделать заказ</button>
+        </div>
+        <div class="lune-hero__photo">
+          <img src="assets/hero-lune-enhanced.png" alt="Воздушный букет с розовыми георгинами, нежными цветами и зеленью в стеклянной вазе" fetchpriority="high" decoding="async" width="941" height="1672">
+        </div>
+      </div>
+      <p class="lune-hero__caption">С вниманием к каждой детали для вас</p>
+    </section>
+
+    <section class="lune-catalog" id="catalog" aria-labelledby="catalogTitle">
+      <div class="lune-catalog__heading">
+        <div>
+          <p class="lune-eyebrow">Выбор Lune</p>
+          <h2 id="catalogTitle">Лучшие композиции и букеты</h2>
+          <p class="lune-catalog__intro">Выберите готовую композицию для важного повода или просто так.</p>
+        </div>
+        <div class="lune-filters" role="group" aria-label="Фильтр букетов">
+          <button type="button" class="lune-filter is-active" aria-pressed="true" data-filter="all">Все букеты</button>
+          <button type="button" class="lune-filter" aria-pressed="false" data-filter="soft">Нежные</button>
+          <button type="button" class="lune-filter" aria-pressed="false" data-filter="bright">Яркие</button>
+          <button type="button" class="lune-filter" aria-pressed="false" data-filter="garden">Садовые</button>
+        </div>
+      </div>
+
+      <div class="lune-grid" id="bouquetGrid" tabindex="0" aria-label="Каталог букетов. На телефоне пролистывайте карточки по горизонтали.">
+        <article class="lune-card" data-category="soft">
+          <div class="lune-card__image"><img src="assets/bouquet-sunny.jpg" alt="Композиция с жёлтыми цветами и кремовыми лепестками" loading="lazy" decoding="async" width="736" height="1106"></div>
+          <div class="lune-card__body">
+            <div><p class="lune-card__tag">Мягкая палитра</p><h3>Солнечное настроение</h3></div>
+            <p class="lune-card__price">70 BYN</p>
+            <button type="button" class="lune-card__action" data-order="Солнечное настроение">Заказать букет</button>
+          </div>
+        </article>
+        <article class="lune-card" data-category="garden">
+          <div class="lune-card__image"><img src="assets/bouquet-garden.jpg" alt="Садовый букет с выразительными розовыми и зелёными цветами" loading="lazy" decoding="async" width="736" height="1308"></div>
+          <div class="lune-card__body">
+            <div><p class="lune-card__tag">Садовая композиция</p><h3>Розовый сад</h3></div>
+            <p class="lune-card__price">80 BYN</p>
+            <button type="button" class="lune-card__action" data-order="Розовый сад">Заказать букет</button>
+          </div>
+        </article>
+        <article class="lune-card lune-card--no-hand" data-category="bright">
+          <div class="lune-card__image"><img src="assets/bouquet-rose-enhanced.png" alt="Букет с нежно-розовыми ранункулюсами, белыми нарциссами и жёлтыми цветами" loading="lazy" decoding="async" width="941" height="1672" style="object-position: center 40%"></div>
+          <div class="lune-card__body">
+            <div><p class="lune-card__tag">Выразительный букет</p><h3>Цветочный акцент</h3></div>
+            <p class="lune-card__price">75 BYN</p>
+            <button type="button" class="lune-card__action" data-order="Цветочный акцент">Заказать букет</button>
+          </div>
+        </article>
+        <article class="lune-card" data-category="soft">
+          <div class="lune-card__image"><img src="assets/bouquet-pink.jpg" alt="Нежная композиция с розами и цветами в розовой гамме" loading="lazy" decoding="async" width="735" height="982"></div>
+          <div class="lune-card__body">
+            <div><p class="lune-card__tag">Пудровые оттенки</p><h3>Нежный букет</h3></div>
+            <p class="lune-card__price">90 BYN</p>
+            <button type="button" class="lune-card__action" data-order="Нежный букет">Заказать букет</button>
+          </div>
+        </article>
+        <article class="lune-card lune-card--feature" data-category="garden">
+          <div class="lune-card__image"><img src="assets/bouquet-vase.jpg" alt="Воздушная композиция из садовых цветов на светлом фоне" loading="lazy" decoding="async" width="1102" height="1719"></div>
+          <div class="lune-card__body">
+            <div><p class="lune-card__tag">Свободная форма</p><h3>Букет для особого дня</h3></div>
+            <p class="lune-card__price">от 120 BYN</p>
+            <button type="button" class="lune-card__action" data-order="Букет для особого дня">Заказать букет</button>
+          </div>
+        </article>
+        <article class="lune-card lune-card--feature" data-category="soft">
+          <div class="lune-card__image"><img src="assets/catalog-pastel-user.jpg" alt="Композиция с персиковыми розами, белыми цветами и зеленью в светлой вазе" loading="lazy" decoding="async" width="1200" height="1600" style="object-position: center center"></div>
+          <div class="lune-card__body">
+            <div><p class="lune-card__tag">Светлые оттенки</p><h3>Тихий полдень</h3></div>
+            <p class="lune-card__price">85 BYN</p>
+            <button type="button" class="lune-card__action" data-order="Тихий полдень">Заказать букет</button>
+          </div>
+        </article>
+      </div>
+      <div class="lune-carousel-controls" aria-label="Управление просмотром букетов">
+        <span class="lune-carousel-controls__current" id="bouquetCurrent">01</span>
+        <div class="lune-carousel-controls__track" id="bouquetProgress" role="progressbar" aria-label="Положение в каталоге" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1"><span></span></div>
+        <span class="lune-carousel-controls__total" id="bouquetTotal">06</span>
+        <div class="lune-carousel-controls__buttons">
+          <button type="button" data-carousel-prev aria-label="Предыдущий букет" disabled>←</button>
+          <button type="button" data-carousel-next aria-label="Следующий букет">→</button>
+        </div>
+      </div>
+      <p class="lune-catalog__note">Состав, наличие и стоимость подтвердим перед заказом.</p>
+    </section>
+
+    <section class="lune-custom" id="custom" aria-labelledby="customTitle">
+      <div class="lune-custom__photo">
+        <img src="assets/custom-bouquet-retouched.png" alt="Флорист собирает индивидуальную цветочную композицию на светлой ткани" loading="lazy" decoding="async" width="1087" height="1447">
+      </div>
+      <div class="lune-custom__copy">
+        <p class="lune-eyebrow">Индивидуальная композиция</p>
+        <h2 id="customTitle">Букет с вашим настроением</h2>
+        <p>Расскажите, кому предназначен букет, к какому событию и какие оттенки вам близки. Мы подберём цветы и согласуем композицию перед сборкой.</p>
+        <ul class="lune-custom__details" aria-label="Что учтём при сборке">
+          <li>Повод и адресат</li><li>Любимые оттенки</li><li>Настроение композиции</li>
+        </ul>
+        <button type="button" class="lune-button lune-button--outline" data-order="Индивидуальный букет">Обсудить букет</button>
+      </div>
+    </section>
+
+    <section class="lune-about" id="about" aria-labelledby="aboutTitle">
+      <div class="lune-about__inner">
+        <div class="lune-about__copy">
+          <p class="lune-eyebrow">Цветочная мастерская</p>
+          <h2 id="aboutTitle">Цветы с вниманием к каждой детали</h2>
+          <p>В Lune свежие цветы, выразительные формы и мягкие оттенки соединяются в композиции с характером. Подбираем сочетания так, чтобы букет дополнил повод и передал ваше внимание.</p>
+          <div class="lune-values">
+            <div><span>01</span><p><strong>Свежесть</strong> — выбираем цветы каждый день.</p></div>
+            <div><span>02</span><p><strong>Ваш замысел</strong> — учитываем адресата и оттенки.</p></div>
+            <div><span>03</span><p><strong>Цельный образ</strong> — продумываем форму и оформление.</p></div>
+          </div>
+        </div>
+        <div class="lune-about__photo">
+          <img src="assets/studio-lune-enhanced.png" alt="Флорист подготавливает цветы для букетов за рабочим столом" loading="lazy" decoding="async" width="1006" height="1563">
+        </div>
+      </div>
+    </section>
+
+    <section class="lune-steps" id="how-to-order" aria-labelledby="stepsTitle">
+      <p class="lune-eyebrow">Просто и понятно</p>
+      <h2 id="stepsTitle">Как заказать букет</h2>
+      <div class="lune-steps__grid">
+        <article><span>01</span><h3>Выберите композицию</h3><p>Возьмите за основу букет из каталога или закажите индивидуальный.</p></article>
+        <article><span>02</span><h3>Расскажите пожелания</h3><p>Поделитесь поводом, любимыми оттенками и настроением подарка.</p></article>
+        <article><span>03</span><h3>Подтвердите детали</h3><p>До заказа уточним состав, стоимость и удобный способ получения.</p></article>
+      </div>
+    </section>
+
+    <section class="lune-delivery" id="delivery" aria-labelledby="deliveryTitle">
+      <div class="lune-delivery__photo">
+        <img src="assets/delivery-lune.png" alt="Цветочный подарок Lune в светлом фирменном пакете" loading="lazy" decoding="async" width="1122" height="1402">
+      </div>
+      <div class="lune-delivery__copy">
+        <p class="lune-eyebrow">Бережно до вручения</p>
+        <h2 id="deliveryTitle">Подарок, который приятно дарить</h2>
+        <p>Подготовим композицию к передаче и заранее обсудим, как вам удобнее её получить. Доступный способ, срок и стоимость доставки подтвердим до оформления заказа.</p>
+        <button type="button" class="lune-text-link" data-info="delivery">Уточнить условия доставки <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="lune-faq" id="faq" aria-labelledby="faqTitle">
+      <div class="lune-faq__intro">
+        <p class="lune-eyebrow">Полезно знать</p>
+        <h2 id="faqTitle">Частые вопросы</h2>
+      </div>
+      <div class="lune-faq__list">
+        <details><summary>Можно ли выбрать оттенки для букета?</summary><p>Да. Расскажите, кому предназначен букет и какие цвета вам нравятся — мы учтём пожелания при подборе композиции.</p></details>
+        <details><summary>Как узнать состав и стоимость?</summary><p>Состав, наличие и стоимость выбранного букета подтвердим перед оформлением заказа.</p></details>
+        <details><summary>Как узнать условия доставки?</summary><p>Срок, стоимость и доступные способы получения согласуем индивидуально до подтверждения заказа.</p></details>
+        <details><summary>Можно ли заказать букет по своему описанию?</summary><p>Да. Укажите повод, адресата, любимые оттенки и желаемое настроение — соберём композицию по вашим пожеланиям.</p></details>
+      </div>
+    </section>
+
+    <section class="lune-contact" id="contacts" aria-labelledby="contactTitle">
+      <p class="lune-eyebrow">Lune — цветочная мастерская</p>
+      <h2 id="contactTitle">Пусть букет скажет за вас</h2>
+      <p>Выберите готовую композицию или расскажите, для кого ищете цветы. Мы поможем определиться с оттенками и согласуем детали.</p>
+      <a class="lune-text-link" href="#catalog">Выбрать букет <span aria-hidden="true">→</span></a>
+      <div class="lune-contact__details" aria-label="Контактная информация">
+        <a class="lune-contact__item" href="tel:+375293555555"><span>Телефон</span><strong>+375 29 355-55-55</strong></a>
+        <div class="lune-contact__item"><span>Адрес</span><strong>ул. Гагарина, 40</strong></div>
+        <div class="lune-contact__item"><span>Часы работы</span><strong>Ежедневно · 9:00–21:00</strong></div>
+      </div>
+      <button type="button" class="lune-text-link" data-info="contacts">Контакты магазина <span aria-hidden="true">→</span></button>
+    </section>
+  </main>
+
+  <footer class="lune-footer">
+    <a class="lune-logo" href="#top" aria-label="Lune, наверх">Lune<span class="lune-logo__period">.</span></a>
+    <nav aria-label="Навигация в подвале">
+      <a href="#catalog">Букеты</a><a href="#custom">На заказ</a><a href="#about">О Lune</a><a href="#delivery">Доставка</a><a href="#faq">Вопросы</a>
+    </nav>
+    <div class="lune-footer__links"><button type="button" data-info="social">Соцсети</button><button type="button" data-info="contacts">Контакты</button></div>
+    <p>Свежие цветы каждый день · Lune</p>
+  </footer>
+
+  <dialog class="lune-dialog" id="orderDialog" aria-labelledby="orderTitle">
+    <form method="dialog" class="lune-dialog__inner">
+      <button class="lune-dialog__close" aria-label="Закрыть окно">Закрыть</button>
+      <p class="lune-eyebrow">Lune</p>
+      <h2 id="orderTitle">Обсудим ваш букет</h2>
+      <p class="lune-dialog__description" id="orderDescription">Вы выбрали букет. Состав и стоимость уточняются.</p>
+      <button class="lune-button" id="copyOrder" type="button">Скопировать текст заказа</button>
+      <p class="lune-dialog__status" id="copyStatus" aria-live="polite">Позвоните в Lune или скопируйте готовый текст заказа и отправьте его удобным способом.</p>
+    </form>
+  </dialog>
+
+  <dialog class="lune-dialog" id="infoDialog" aria-labelledby="infoTitle">
+    <form method="dialog" class="lune-dialog__inner">
+      <button class="lune-dialog__close" aria-label="Закрыть окно">Закрыть</button>
+      <p class="lune-eyebrow">Lune</p>
+      <h2 id="infoTitle">Информация</h2>
+      <p class="lune-dialog__description" id="infoDescription"></p>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
+
