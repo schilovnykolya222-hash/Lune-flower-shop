@@ -428,3 +428,58 @@ a.lune-contact__item:hover strong { color: #96676C; }
   .lune-builder__choice-icon { width: 36px; height: 40px; }
   .lune-builder__stage { min-height: 245px; }
 }
+
+
+/* Photographic flower sprites and a smaller ceramic vase */
+.lune-builder__choice-icon {
+  display: block;
+  width: 40px;
+  height: 60px;
+  background-image: url('bouquet-builder-flowers.png');
+  background-size: 300% 200%;
+  background-repeat: no-repeat;
+}
+.lune-builder__choice[data-flower="Роза"] .lune-builder__choice-icon { background-position: 0 0; }
+.lune-builder__choice[data-flower="Георгин"] .lune-builder__choice-icon { background-position: 50% 0; }
+.lune-builder__choice[data-flower="Ранункулюс"] .lune-builder__choice-icon { background-position: 100% 0; }
+.lune-builder__choice[data-flower="Нарцисс"] .lune-builder__choice-icon { background-position: 0 100%; }
+.lune-builder__choice[data-flower="Гортензия"] .lune-builder__choice-icon { background-position: 50% 100%; }
+.lune-builder__choice[data-flower="Лизиантус"] .lune-builder__choice-icon { background-position: 100% 100%; }
+.lune-builder-flower {
+  width: 78px;
+  height: 117px;
+  background-image: url('bouquet-builder-flowers.png');
+  background-size: 300% 200%;
+  background-repeat: no-repeat;
+}
+.lune-builder-flower[data-flower="Роза"] { background-position: 0 0; }
+.lune-builder-flower[data-flower="Георгин"] { background-position: 50% 0; }
+.lune-builder-flower[data-flower="Ранункулюс"] { background-position: 100% 0; }
+.lune-builder-flower[data-flower="Нарцисс"] { background-position: 0 100%; }
+.lune-builder-flower[data-flower="Гортензия"] { background-position: 50% 100%; }
+.lune-builder-flower[data-flower="Лизиантус"] { background-position: 100% 100%; }
+.lune-builder__vase {
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  z-index: 4;
+  width: 48%;
+  height: 58%;
+  transform: translateX(-50%);
+  background: url('bouquet-builder-vase.png') center bottom / contain no-repeat;
+  pointer-events: none;
+}
+.lune-builder__wrap { display: none; }
+.lune-builder__arrangement { z-index: 2; }
+.lune-builder-flower { z-index: 2 !important; }
+@media (max-width: 760px) {
+  .lune-builder__choice { gap: 2px; padding: 3px 1px; }
+  .lune-builder__choice-icon { width: 38px; height: 57px; }
+}
+@media (max-width: 420px) {
+  .lune-builder__choice { min-height: 58px; }
+  .lune-builder__choice > span:not(.lune-builder__choice-icon) { display: none; }
+  .lune-builder__choice-icon { width: 40px; height: 60px; }
+  .lune-builder-flower { width: 70px; height: 105px; }
+  .lune-builder__vase { width: 44%; height: 54%; }
+}
