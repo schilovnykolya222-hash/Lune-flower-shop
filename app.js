@@ -4,7 +4,6 @@ const orderDialog = document.querySelector('#orderDialog');
 const infoDialog = document.querySelector('#infoDialog');
 const orderDescription = document.querySelector('#orderDescription');
 const orderTitle = document.querySelector('#orderTitle');
-const orderDialog = document.querySelector('#orderDialog');
 const productDialog = document.querySelector('#productDialog');
 const successDialog = document.querySelector('#successDialog');
 const orderForm = document.querySelector('#orderForm');
