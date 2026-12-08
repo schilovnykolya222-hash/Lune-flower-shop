@@ -797,3 +797,112 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   margin: 0;
   text-align: left;
 }
+
+
+/* Full-screen landscape flowers with readable copy on the open side */
+.lune-custom {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: min(86svh, 940px);
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: clamp(52px, 7vw, 92px) var(--lune-space);
+  background: #FCF8F5;
+}
+.lune-custom__photo { display: none; }
+.lune-custom__backdrop { display: block; position: absolute; z-index: 0; inset: 0; }
+.lune-custom__backdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.lune-custom__backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(252,248,245,.02) 28%, rgba(252,248,245,.12) 48%, rgba(252,248,245,.22) 100%);
+}
+.lune-custom__inner {
+  z-index: 1;
+  width: min(48%, 640px);
+  margin: 0 max(calc((100vw - var(--lune-wrap)) / 2), 0px) 0 0;
+}
+.lune-custom__inner > .lune-eyebrow { margin-bottom: 12px; }
+.lune-custom__inner > h2 {
+  max-width: none;
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: .98;
+  text-align: left;
+  white-space: nowrap;
+}
+.lune-custom__text { color: #554C48; text-shadow: 0 1px 10px rgba(252,248,245,.5); }
+.lune-custom__details { gap: 7px; }
+@media (max-width: 700px) {
+  .lune-custom {
+    min-height: min(88svh, 820px);
+    align-items: flex-end;
+    padding: 22px var(--lune-space);
+  }
+  .lune-custom__backdrop img { object-position: 25% center; }
+  .lune-custom__backdrop::after {
+    background: linear-gradient(180deg, rgba(252,248,245,.02) 32%, rgba(252,248,245,.28) 58%, rgba(252,248,245,.92) 100%);
+  }
+  .lune-custom__inner {
+    width: 100%;
+    margin: auto 0 0;
+    padding: 20px;
+    background: rgba(252,248,245,.9);
+  }
+  .lune-custom__inner > h2 { max-width: 14ch; font-size: clamp(36px, 9.5vw, 48px); white-space: normal; }
+  .lune-custom__text { margin-top: 12px; font-size: 12px; }
+  .lune-custom__details { margin-top: 12px; }
+  .lune-custom__action { margin-top: 12px; }
+}
+
+/* FAQ matching the reference: heading left, questions right, no colored panel */
+.lune-faq {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: clamp(28px, 6vw, 96px);
+  width: min(calc(100% - var(--lune-space) * 2), 1280px);
+  aspect-ratio: auto;
+  padding: clamp(52px, 6vw, 84px) 0;
+  background: var(--lune-bg);
+}
+.lune-faq__intro {
+  display: block;
+  aspect-ratio: auto;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+}
+.lune-faq__intro h2 {
+  max-width: none;
+  margin: 0;
+  text-align: left;
+}
+.lune-faq__list {
+  display: block;
+  aspect-ratio: auto;
+  overflow: visible;
+  padding: 0;
+  background: transparent;
+}
+.lune-faq details { border-color: #DCD1C8; }
+.lune-faq summary { padding: 12px 26px 12px 0; text-align: left; }
+.lune-faq summary::after { right: 2px; }
+.lune-faq details p { margin: 0; text-align: left; }
+@media (max-width: 760px) {
+  .lune-faq {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    width: min(calc(100% - var(--lune-space) * 2), 600px);
+    padding-block: 36px;
+  }
+  .lune-faq__intro, .lune-faq__list { aspect-ratio: auto; }
+}
