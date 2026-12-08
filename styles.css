@@ -5,8 +5,8 @@
   --lune-beige: #E7D9CC;
   --lune-rose: #D89EA5;
   --lune-rose-hover: #CC8E97;
-  --lune-cta: #F2E3E2;
-  --lune-cta-hover: #E9D1D1;
+  --lune-cta: #F7EFEE;
+  --lune-cta-hover: #F0E4E2;
   --lune-sage: #AAB39A;
   --lune-blue: #B8CED6;
   --lune-ink: #403A37;
@@ -91,7 +91,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .lune-custom__copy > p:not(.lune-eyebrow), .lune-about__copy > p:not(.lune-eyebrow), .lune-delivery__copy > p:not(.lune-eyebrow), .lune-contact > p:not(.lune-eyebrow) { max-width: 58ch; margin: 18px 0 0; color: var(--lune-muted); font-size: 15px; line-height: 1.75; }
 .lune-custom__details { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; padding: 0; list-style: none; }
 .lune-custom__details li { padding: 8px 12px; border: 1px solid var(--lune-line); color: #6C615B; font-size: 12px; }
-.lune-about { background: #F3EEE8; padding: clamp(76px, 9vw, 116px) var(--lune-space); }
+.lune-about { background: #F7F3F0; padding: clamp(76px, 9vw, 116px) var(--lune-space); }
 .lune-about__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .76fr); align-items: center; gap: clamp(40px, 8vw, 112px); width: min(100%, var(--lune-wrap)); margin: 0 auto; }
 .lune-about__copy > p:not(.lune-eyebrow) { margin-top: 18px; }
 .lune-about__video { min-width: 0; aspect-ratio: 9 / 16; max-height: 640px; overflow: hidden; background: #EEE7E0; }
@@ -111,7 +111,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .lune-steps__grid article > span { color: #9C7B79; font-size: 12px; letter-spacing: .08em; }
 .lune-steps h3 { margin: 18px 0 8px; font-family: var(--lune-font-display); font-size: 28px; font-weight: 500; line-height: 1.05; }
 .lune-steps__grid p { margin: 0; color: var(--lune-muted); font-size: 13px; line-height: 1.65; }
-.lune-delivery { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); padding: clamp(64px, 8vw, 100px); background: #F3EEE8; }
+.lune-delivery { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); padding: clamp(64px, 8vw, 100px); background: #F7F3F0; }
 .lune-text-link { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; margin-top: 22px; padding: 0; border: 0; border-bottom: 1px solid #BBA9A0; background: transparent; color: var(--lune-ink); font-family: var(--lune-font-ui); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
 .lune-text-link span { font-size: 19px; line-height: 1; transition: transform .18s ease; }
 .lune-text-link:hover span { transform: translateX(4px); }
@@ -125,7 +125,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .lune-faq details p { max-width: 65ch; margin: 0; padding: 0 28px 20px 0; color: var(--lune-muted); font-size: 14px; line-height: 1.7; }
 .lune-faq details[open] > p { animation: lune-answer-in .28s ease both; }
 @keyframes lune-answer-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-.lune-contact { padding: clamp(70px, 8vw, 100px) var(--lune-space); background: #F3EEE8; text-align: center; }
+.lune-contact { padding: clamp(70px, 8vw, 100px) var(--lune-space); background: #F7F3F0; text-align: center; }
 .lune-contact .lune-eyebrow { color: #8D7473; }
 .lune-contact h2 { color: var(--lune-ink); }
 .lune-contact > p:not(.lune-eyebrow) { color: var(--lune-muted); }
@@ -285,7 +285,7 @@ a.lune-contact__item:hover strong { color: #96676C; }
 .lune-product-dialog { width: min(840px, calc(100% - 28px)); }
 .lune-product-dialog .lune-dialog__inner { gap: 16px; }
 .lune-product-dialog__layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(22px, 4vw, 42px); width: 100%; }
-.lune-product-dialog__photo { min-width: 0; aspect-ratio: 4 / 5; overflow: hidden; background: #F3EEE8; }
+.lune-product-dialog__photo { min-width: 0; aspect-ratio: 4 / 5; overflow: hidden; background: #F7F3F0; }
 .lune-product-dialog__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .lune-product-dialog__copy h2 { font-size: clamp(32px, 5vw, 46px); line-height: 1.08; }
 .lune-product-dialog__copy h3 { margin: 16px 0 4px; font-family: var(--lune-font-display); font-size: 23px; font-weight: 500; line-height: 1.12; }
@@ -322,8 +322,8 @@ a.lune-contact__item:hover strong { color: #96676C; }
   min-width: 190px;
   min-height: 50px;
   padding: 0 18px;
-  border-color: #E9D1D1;
-  background: #E9D1D1;
+  border-color: #F0E4E2;
+  background: #F0E4E2;
   box-shadow: 0 5px 16px rgba(103, 77, 73, .1);
   color: var(--lune-ink);
   font-family: var(--lune-font-ui);
@@ -333,8 +333,8 @@ a.lune-contact__item:hover strong { color: #96676C; }
   text-align: center;
 }
 .lune-hero .lune-button:hover {
-  border-color: #DDBFC0;
-  background: #DDBFC0;
+  border-color: #EADBD9;
+  background: #EADBD9;
 }
 @media (max-width: 760px) {
   .lune-hero .lune-button {
@@ -568,7 +568,7 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   .lune-custom { min-height: min(72svh, 680px); padding-top: 58px; }
   .lune-custom__inner > h2 { max-width: 540px; font-size: clamp(31px, 8vw, 42px); line-height: .98; }
 }
-.lune-about { background: #F3EEE8; padding: clamp(76px, 9vw, 116px) var(--lune-space); }
+.lune-about { background: #F7F3F0; padding: clamp(76px, 9vw, 116px) var(--lune-space); }
 .lune-about__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .76fr); align-items: center; gap: clamp(40px, 8vw, 112px); width: min(100%, var(--lune-wrap)); margin: 0 auto; }
 .lune-about__copy > p { margin: 18px 0 0; color: var(--lune-muted); }
 .lune-values { margin-top: 0; border-top: 1px solid #DCD1C8; }
@@ -611,7 +611,7 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   overflow-y: auto;
   padding: clamp(18px, 3.5vw, 42px);
   border: 0;
-  background: #F3EEE8;
+  background: #F7F3F0;
 }
 .lune-faq details { border-color: #DCD1C8; }
 .lune-faq summary {
@@ -676,7 +676,7 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   aspect-ratio: 4 / 5;
   justify-self: center;
   overflow: hidden;
-  background: #F3EEE8;
+  background: #F7F3F0;
 }
 .lune-custom__photo img {
   display: block;
@@ -1009,7 +1009,7 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   aspect-ratio: 9 / 16;
   justify-self: center;
   overflow: hidden;
-  background: #F3EEE8;
+  background: #F7F3F0;
 }
 .lune-custom__backdrop::after { display: none; }
 .lune-custom__backdrop video {
@@ -1018,7 +1018,7 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   height: 100%;
   object-fit: contain;
   object-position: center;
-  background: #F3EEE8;
+  background: #F7F3F0;
 }
 .lune-custom__inner {
   width: 100%;
@@ -1155,7 +1155,7 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   aspect-ratio: 9 / 16;
   justify-self: center;
   overflow: hidden;
-  background: #F3EEE8;
+  background: #F7F3F0;
 }
 .lune-custom__backdrop::after { display: none; }
 .lune-custom__backdrop video {
@@ -1164,7 +1164,7 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   height: 100%;
   object-fit: contain;
   object-position: center;
-  background: #F3EEE8;
+  background: #F7F3F0;
 }
 .lune-custom__inner {
   grid-column: 2;
@@ -1693,3 +1693,27 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 
 /* Delivery title stays close to the adjacent photo width */
 .lune-delivery__copy h2 { max-width: min(100%, 16ch); }
+
+
+/* Harmonize the custom square's text gutters and soften site surfaces */
+.lune-custom__inner > h2,
+.lune-custom__text {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: center;
+  white-space: normal;
+  text-wrap: balance;
+}
+.lune-custom__details li {
+  background-color: var(--lune-cta) !important;
+  border-color: var(--lune-cta) !important;
+}
+.lune-custom__action {
+  background-color: var(--lune-cta);
+  border-color: var(--lune-cta);
+}
+.lune-custom__action:hover {
+  background-color: var(--lune-cta-hover);
+  border-color: var(--lune-cta-hover);
+}
