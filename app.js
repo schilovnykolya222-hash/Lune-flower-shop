@@ -273,7 +273,6 @@ if (luneAboutVideo) {
       pointer = { id: event.pointerId, item, x: event.clientX, y: event.clientY, left: parseFloat(item.style.left), top: parseFloat(item.style.top), moved: false };
       didDrag = false;
       item.setPointerCapture?.(event.pointerId);
-      event.preventDefault();
     });
     item.addEventListener('click', (event) => {
       event.stopPropagation();
@@ -343,6 +342,7 @@ if (luneAboutVideo) {
   const finishDrag = (event) => {
     if (!pointer || pointer.id !== event.pointerId) return;
     if (pointer.item) {
+      selectFlower(pointer.item);
       pointer = null;
       setTimeout(() => { didDrag = false; }, 0);
       return;
