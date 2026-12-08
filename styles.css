@@ -906,3 +906,37 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   }
   .lune-faq__intro, .lune-faq__list { aspect-ratio: auto; }
 }
+
+
+/* Mobile FAQ: keep the heading close to the questions and avoid nested scrolling */
+@media (max-width: 760px) {
+  .lune-faq {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: start;
+    align-items: start;
+    gap: 10px;
+    aspect-ratio: auto !important;
+    min-height: 0;
+    height: auto;
+  }
+  .lune-faq__intro {
+    display: block;
+    aspect-ratio: auto !important;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+  .lune-faq__intro h2 { margin: 0; }
+  .lune-faq__list {
+    display: block;
+    aspect-ratio: auto !important;
+    min-height: 0;
+    max-height: none;
+    height: auto;
+    overflow: visible !important;
+    margin: 0;
+    padding: 0;
+  }
+}
