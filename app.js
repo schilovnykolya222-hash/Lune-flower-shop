@@ -180,3 +180,18 @@ document.querySelectorAll('.lune-faq details').forEach((item) => {
   });
 });
 
+
+
+const luneAboutVideo = document.querySelector('.lune-about__video-player');
+if (luneAboutVideo) {
+  const clipEnd = 10;
+  luneAboutVideo.muted = true;
+  luneAboutVideo.defaultMuted = true;
+  luneAboutVideo.loop = false;
+  luneAboutVideo.addEventListener('timeupdate', () => {
+    if (luneAboutVideo.currentTime >= clipEnd) luneAboutVideo.currentTime = 0;
+  });
+  luneAboutVideo.addEventListener('volumechange', () => {
+    if (!luneAboutVideo.muted) luneAboutVideo.muted = true;
+  });
+}
