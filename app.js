@@ -301,24 +301,94 @@ if (luneAboutVideo) {
         ghost = null;
       }
       pointer = null;
+      setTimeout(() => {
+  const flowerTypes = [
+    { name: 'Роза', slot: 0 },
+    { name: 'Георгин', slot: 1 },
+    { name: 'Ранункулюс', slot: 2 },
+    { name: 'Нарцисс', slot: 3 },
+    { name: 'Гортензия', slot: 4 },
+    { name: 'Лизиантус', slot: 5 }
+  ];
+  const palette = document.querySelector('.lune-builder__palette');
+  const stage = document.querySelector('#bouquetStage');
+  const arrangement = document.querySelector('#bouquetArrangement');
+  const status = document.querySelector('#bouquetStatus');
+  const orderButton = document.querySelector('#builderOrder');
+  const bouquetField = document.querySelector('#orderBouquet');
+  if (!palette || !stage || !arrangement) return;
+  const selected = [];
+
+  const addFlower = (name, x, y) => {
+    const flower = flowerTypes.find((item) => item.name === name);
+    if (!flower) return;
+    const rect = stage.getBoundingClientRect();
+    const px = Math.max(39, Math.min(rect.width - 39, x));
+    const py = Math.max(58, Math.min(rect.height - 58, y));
+    const item = document.createElement('span');
+    item.className = 'lune-builder-flower';
+    item.dataset.flower = flower.name;
+    item.style.left = `${px}px`;
+    item.style.top = `${py}px`;
+    arrangement.append(item);
+    selected.push(name);
+    if (status) status.textContent = `В букете цветов: ${selected.length} · ${selected.join(', ')}`;
+  };
+
+  let pointer = null;
+  let ghost = null;
+  let didDrag = false;
+  palette.querySelectorAll('[data-flower]').forEach((choice) => {
+    const name = choice.dataset.flower;
+    choice.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 && event.pointerType === 'mouse') return;
+      pointer = { id: event.pointerId, name, x: event.clientX, y: event.clientY };
+      didDrag = false;
+      choice.setPointerCapture?.(event.pointerId);
+    });
+    choice.addEventListener('pointermove', (event) => {
+      if (!pointer || pointer.id !== event.pointerId) return;
+      if (!ghost && Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)>8) {
+        didDrag = true;
+        ghost = document.createElement('div');
+        ghost.className = 'lune-builder__ghost lune-builder-flower';
+        ghost.dataset.flower = name;
+        document.body.append(ghost);
+      }
+      if (ghost) {
+        ghost.style.left = `${event.clientX}px`;
+        ghost.style.top = `${event.clientY}px`;
+      }
+    });
+    const finish = (event) => {
+      if (!pointer || pointer.id !== event.pointerId) return;
+      if (ghost) {
+        const rect = stage.getBoundingClientRect();
+        if (event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom) {
+          addFlower(name, event.clientX-rect.left, event.clientY-rect.top);
+        }
+        ghost.remove();
+        ghost = null;
+      }
+      pointer = null;
       setTimeout(() => { didDrag = false; }, 0);
     };
     choice.addEventListener('pointerup', finish);
     choice.addEventListener('pointercancel', finish);
     choice.addEventListener('click', () => {
       if (didDrag) return;
-      addFlower(name, stage.clientWidth/2 + (Math.random()-.5)*95, Math.max(80,stage.clientHeight*.54 + (Math.random()-.5)*55));
+      addFlower(name, stage.clientWidth/2 + (Math.random()-.5)*95, Math.max(70,stage.clientHeight*.47 + (Math.random()-.5)*45));
     });
   });
 
   orderButton?.addEventListener('click', () => {
     const selectedNames = [...new Set(selected)];
     const description = selectedNames.length ? `Индивидуальный букет: ${selectedNames.join(', ')}` : 'Индивидуальный букет';
-    if (wrapButton) wrapButton.value = description;
+    if (bouquetField) bouquetField.value = description;
     const title = document.querySelector('#orderTitle');
     const text = document.querySelector('#orderDescription');
     if (title) title.textContent = 'Собрать индивидуальный заказ';
-    if (text) text.textContent = 'Мы сохранили выбранные цветы в описании заказа. Оставьте контакты, чтобы обсудить букет.';
+    if (text) text.textContent = 'Выбранные цветы добавлены в описание заказа. Оставьте контакты, чтобы обсудить букет.';
     document.querySelector('#orderDialog')?.showModal();
   });
 })();
