@@ -483,3 +483,12 @@ a.lune-contact__item:hover strong { color: #96676C; }
   .lune-builder-flower { width: 70px; height: 105px; }
   .lune-builder__vase { width: 44%; height: 54%; }
 }
+
+
+@media (max-width: 760px) {
+  .lune-builder__choice > span:not(.lune-builder__choice-icon) { display: none; }
+}
+.lune-builder__vase { width: 44%; height: 52%; }
+@media (max-width: 760px) {
+  .lune-builder__vase { width: 40%; height: 48%; }
+}
