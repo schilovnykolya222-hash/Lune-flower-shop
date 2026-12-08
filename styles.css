@@ -1724,3 +1724,15 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   background-color: var(--lune-bg) !important;
   border-color: var(--lune-bg) !important;
 }
+
+
+/* Make all custom-order buttons clearly use the site's light background */
+.lune-custom__details li,
+.lune-custom__action {
+  background-color: var(--lune-bg) !important;
+  border-color: var(--lune-bg) !important;
+}
+.lune-custom__action:hover {
+  background-color: #F0E9E5 !important;
+  border-color: #F0E9E5 !important;
+}
