@@ -385,3 +385,7 @@ a.lune-contact__item:hover strong { color: #96676C; }
 
 /* Slightly raise the bouquet within the hero crop */
 .lune-hero__photo img { object-position: center 47%; }
+
+
+/* Frame the bouquet larger and higher within the square hero image */
+.lune-hero__photo img { object-position: center 68%; transform: scale(1.08); }
