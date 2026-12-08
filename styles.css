@@ -1689,3 +1689,7 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   .lune-custom__details { justify-content: center; }
   .lune-custom__action { align-self: center; margin: 24px auto 0; }
 }
+
+
+/* Delivery title stays close to the adjacent photo width */
+.lune-delivery__copy h2 { max-width: min(100%, 16ch); }
