@@ -4,49 +4,60 @@ const orderDialog = document.querySelector('#orderDialog');
 const infoDialog = document.querySelector('#infoDialog');
 const orderDescription = document.querySelector('#orderDescription');
 const orderTitle = document.querySelector('#orderTitle');
-const copyStatus = document.querySelector('#copyStatus');
+const orderDialog = document.querySelector('#orderDialog');
+const productDialog = document.querySelector('#productDialog');
+const successDialog = document.querySelector('#successDialog');
+const orderForm = document.querySelector('#orderForm');
 let currentOrder = '';
 
-menuToggle?.addEventListener('click', () => {
-  const open = menuToggle.getAttribute('aria-expanded') === 'true';
-  menuToggle.setAttribute('aria-expanded', String(!open));
-  menuToggle.setAttribute('aria-label', open ? 'Открыть меню' : 'Закрыть меню');
-  nav.classList.toggle('is-open', !open);
-});
-nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-  nav.classList.remove('is-open');
-  menuToggle?.setAttribute('aria-expanded', 'false');
-  menuToggle?.setAttribute('aria-label', 'Открыть меню');
-}));
+const openOrderDialog = (bouquet = '') => {
+  currentOrder = bouquet;
+  document.querySelector('#orderBouquet').value = bouquet;
+  orderTitle.textContent = bouquet ? 'Оформить заказ' : 'Обсудим ваш букет';
+  orderDescription.textContent = bouquet
+    ? `Вы выбрали «${bouquet}». Заполните данные, и мы уточним состав и детали.`
+    : 'Оставьте контакты и пожелания — мы поможем подобрать букет и уточним детали.';
+  orderDialog.showModal();
+};
 
 document.querySelectorAll('[data-order]').forEach((button) => {
+  button.addEventListener('click', () => openOrderDialog(button.dataset.order || ''));
+});
+
+document.querySelectorAll('[data-product]').forEach((button) => {
   button.addEventListener('click', () => {
-    currentOrder = button.dataset.order || '';
-    const isCustom = currentOrder === 'Индивидуальный букет';
-    orderTitle.textContent = isCustom ? 'С чего начнём?' : 'Обсудим ваш букет';
-    orderDescription.textContent = isCustom
-      ? 'Расскажите, кому предназначен букет, к какому событию и какие оттенки вам нравятся. Состав и стоимость уточним.'
-      : currentOrder
-        ? `Вы выбрали «${currentOrder}». Состав и стоимость уточняются.`
-        : 'Напишите, для кого букет и какие оттенки вам нравятся. Состав и стоимость уточняются.';
-    copyStatus.textContent = 'Позвоните в Lune или скопируйте готовый текст заказа и отправьте его удобным способом.';
-    orderDialog.showModal();
+    const card = button.closest('.lune-card');
+    const image = card.querySelector('.lune-card__image img');
+    const name = card.querySelector('.lune-card__title-button span:last-child').textContent.trim();
+    document.querySelector('#productImage').src = image.src;
+    document.querySelector('#productImage').alt = image.alt;
+    document.querySelector('#productTitle').textContent = name;
+    document.querySelector('#productCategory').textContent = card.querySelector('.lune-card__tag').textContent;
+    document.querySelector('#productComposition').textContent = card.dataset.composition;
+    document.querySelector('#productPrice').textContent = card.querySelector('.lune-card__price').textContent;
+    currentOrder = name;
+    productDialog.showModal();
   });
 });
 
-document.querySelector('#copyOrder')?.addEventListener('click', async () => {
-  const message = currentOrder === 'Индивидуальный букет'
-    ? 'Здравствуйте! Хочу собрать индивидуальный букет. Повод: [повод], оттенки: [цвета], настроение: [пожелания]. Подскажите варианты и стоимость.'
-    : currentOrder
-      ? `Здравствуйте! Хочу заказать букет «${currentOrder}». Подскажите, пожалуйста, состав и стоимость.`
-      : 'Здравствуйте! Хочу заказать букет. Он для [повод], в оттенках [цвета]. Подскажите варианты и стоимость.';
-  try {
-    await navigator.clipboard.writeText(message);
-    copyStatus.textContent = 'Текст скопирован. Позвоните в Lune по номеру +375 29 355-55-55, чтобы оформить заказ.';
-  } catch {
-    copyStatus.textContent = message;
-  }
+document.querySelector('#productOrder')?.addEventListener('click', () => {
+  productDialog.close();
+  openOrderDialog(currentOrder);
 });
+
+orderForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  orderDialog.close();
+  successDialog.showModal();
+  orderForm.reset();
+});
+
+const orderDate = document.querySelector('#orderDate');
+if (orderDate) {
+  const localToday = new Date();
+  localToday.setMinutes(localToday.getMinutes() - localToday.getTimezoneOffset());
+  orderDate.min = localToday.toISOString().slice(0, 10);
+}
 
 const infoCopy = {
   delivery: ['Доставка', 'Доступные способы получения, срок и стоимость доставки подтвердим индивидуально до оформления заказа.'],
@@ -174,10 +185,13 @@ document.querySelectorAll('.lune-faq details').forEach((item) => {
   });
 });
 
-[orderDialog, infoDialog].forEach((dialog) => {
+[orderDialog, productDialog, successDialog, infoDialog].forEach((dialog) => {
   dialog?.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   });
+});
+document.querySelectorAll('[data-dialog-close]').forEach((button) => {
+  button.addEventListener('click', () => button.closest('dialog')?.close());
 });
 
 
