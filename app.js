@@ -194,6 +194,20 @@ document.querySelectorAll('[data-dialog-close]').forEach((button) => {
 
 
 
+document.documentElement.classList.add('has-motion');
+const luneAboutSection = document.querySelector('.lune-about');
+if (luneAboutSection) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-entered');
+        sectionObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  sectionObserver.observe(luneAboutSection);
+}
+
 const luneAboutGallery = document.querySelector('.lune-about__gallery');
 if (luneAboutGallery) {
   const slides = [...luneAboutGallery.querySelectorAll('.lune-about__slide')];
