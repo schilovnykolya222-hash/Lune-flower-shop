@@ -1537,3 +1537,57 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 @media (max-width: 700px) {
   .lune-card__tag { margin: 4px 0 0; text-align: left; }
 }
+
+/* Center the custom headline and copy on a shared axis */
+.lune-custom__inner > h2 {
+  max-width: 100%;
+  margin-inline: auto;
+  font-size: clamp(30px, 3vw, 42px);
+  text-align: center;
+  white-space: nowrap;
+}
+.lune-custom__text {
+  width: 100%;
+  max-width: 100%;
+  margin: 16px 0 0;
+  text-align: center;
+  white-space: normal;
+}
+/* Compact chips sized to their labels, with their lower edges aligned */
+.lune-custom__details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+.lune-custom__details li {
+  flex: 0 0 auto;
+  width: max-content;
+  white-space: nowrap;
+  background: var(--lune-bg);
+  border-color: var(--lune-bg);
+  padding: 8px 12px;
+}
+.lune-custom__action {
+  background: var(--lune-bg);
+  border-color: var(--lune-bg);
+}
+.lune-custom__action:hover {
+  background: #F2EDE9;
+  border-color: #F2EDE9;
+}
+@media (max-width: 700px) {
+  .lune-custom__inner > h2 {
+    font-size: clamp(28px, 8vw, 36px);
+    white-space: normal;
+  }
+  .lune-custom__text { text-align: center; }
+  .lune-custom__details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+  }
+}
