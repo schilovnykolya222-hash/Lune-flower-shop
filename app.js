@@ -194,36 +194,6 @@ document.querySelectorAll('[data-dialog-close]').forEach((button) => {
 
 
 
-document.documentElement.classList.add('has-motion');
-const luneAboutSection = document.querySelector('.lune-about');
-if (luneAboutSection) {
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-entered');
-        sectionObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  sectionObserver.observe(luneAboutSection);
-}
-
-const luneAboutGallery = document.querySelector('.lune-about__gallery');
-if (luneAboutGallery) {
-  const slides = [...luneAboutGallery.querySelectorAll('.lune-about__slide')];
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => entry.target.classList.toggle('is-visible', entry.isIntersecting));
-  }, { root: luneAboutGallery, threshold: 0.35 });
-  slides.forEach((slide) => revealObserver.observe(slide));
-
-  luneAboutGallery.addEventListener('wheel', (event) => {
-    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-      event.preventDefault();
-      luneAboutGallery.scrollBy({ left: event.deltaY, behavior: 'smooth' });
-    }
-  }, { passive: false });
-}
-
 const luneCustomVideo = document.querySelector('.lune-custom__video-player');
 if (luneCustomVideo) {
   const clipEnd = 12;
