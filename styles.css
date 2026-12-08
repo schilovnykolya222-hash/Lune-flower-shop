@@ -1128,3 +1128,106 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   .lune-custom__backdrop { grid-column: 1; grid-row: 2; }
   .lune-custom__inner { grid-column: 2; grid-row: 2; }
 }
+
+
+/* Match the reference: narrow portrait video left, heading and copy right */
+.lune-custom {
+  display: grid;
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+  grid-template-rows: auto;
+  align-items: start;
+  gap: clamp(34px, 7vw, 86px);
+  width: min(100%, var(--lune-wrap));
+  min-height: 0;
+  overflow: visible;
+  margin: 0 auto;
+  padding: clamp(58px, 7vw, 94px) var(--lune-space);
+  background: #FCF8F5;
+}
+.lune-custom__backdrop {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: auto;
+  inset: auto;
+  width: auto;
+  height: min(68svh, 620px);
+  aspect-ratio: 9 / 16;
+  justify-self: center;
+  overflow: hidden;
+  background: #F3EEE8;
+}
+.lune-custom__backdrop::after { display: none; }
+.lune-custom__backdrop video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #F3EEE8;
+}
+.lune-custom__inner {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  width: 100%;
+  max-width: 620px;
+  margin: 0;
+}
+.lune-custom__inner > h2 {
+  width: 100%;
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--lune-font-display);
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 400;
+  line-height: 1;
+  text-align: left;
+  white-space: normal;
+}
+.lune-custom__text {
+  max-width: 38ch;
+  margin: 16px 0 0;
+  color: var(--lune-muted);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.lune-custom__details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  gap: 8px;
+  margin: 20px 0 0;
+}
+.lune-custom__details li {
+  display: grid;
+  min-height: 40px;
+  place-items: center;
+  padding: 8px 9px;
+  text-align: center;
+  line-height: 1.2;
+}
+.lune-custom__action { margin-top: 20px; }
+@media (max-width: 700px) {
+  .lune-custom {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-block: 48px;
+  }
+  .lune-custom__backdrop {
+    grid-column: 1;
+    grid-row: 1;
+    height: min(58svh, 560px);
+    justify-self: center;
+  }
+  .lune-custom__inner {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(100%, 520px);
+    margin-inline: auto;
+  }
+  .lune-custom__inner > h2 { font-size: clamp(34px, 8.5vw, 44px); }
+  .lune-custom__text { margin-top: 12px; font-size: 13px; }
+  .lune-custom__details { grid-template-columns: 1fr; gap: 6px; margin-top: 14px; }
+  .lune-custom__action { margin-top: 14px; }
+}
