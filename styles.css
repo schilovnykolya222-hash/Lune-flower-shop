@@ -321,7 +321,7 @@ a.lune-contact__item:hover strong { color: #96676C; }
   margin: clamp(34px, 4vw, 48px) 0 0;
   min-width: 190px;
   min-height: 50px;
-  padding-inline: 30px;
+  padding: 0 18px;
   border-color: #E9D1D1;
   background: #E9D1D1;
   box-shadow: 0 5px 16px rgba(103, 77, 73, .1);
@@ -341,7 +341,7 @@ a.lune-contact__item:hover strong { color: #96676C; }
     margin-top: 28px;
     min-width: 180px;
     min-height: 48px;
-    padding-inline: 25px;
+    padding: 0 16px;
     font-size: 14px;
   }
 }
