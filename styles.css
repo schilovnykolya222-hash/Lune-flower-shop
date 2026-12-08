@@ -657,3 +657,91 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 }
 
 
+
+
+/* Restore the split image-and-copy layout for the custom bouquet section */
+.lune-custom {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(34px, 7vw, 92px);
+  min-height: 0;
+  overflow: visible;
+  padding: clamp(68px, 8vw, 108px) var(--lune-space);
+  background: #FCF8F5;
+}
+.lune-custom__backdrop { display: none; }
+.lune-custom__photo {
+  width: min(100%, 520px);
+  aspect-ratio: 4 / 5;
+  justify-self: center;
+  overflow: hidden;
+  background: #F3EEE8;
+}
+.lune-custom__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.lune-custom__inner {
+  width: min(100%, 530px);
+  margin: 0 auto;
+}
+.lune-custom__inner > .lune-eyebrow { margin: 0 0 14px; }
+.lune-custom__inner > h2 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(38px, 4.2vw, 58px);
+  line-height: 1;
+  text-align: left;
+  white-space: normal;
+  text-shadow: none;
+}
+.lune-custom__text {
+  max-width: 52ch;
+  margin: 18px 0 0;
+  color: var(--lune-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.lune-custom__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lune-custom__details li {
+  padding: 8px 11px;
+  border: 1px solid var(--lune-cta);
+  background: var(--lune-cta);
+  color: var(--lune-ink);
+  font-size: 11px;
+  line-height: 1.2;
+}
+.lune-custom__action {
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 0 24px;
+  background: #E5EAD9;
+  border-color: #E5EAD9;
+  font-size: 12px;
+}
+.lune-custom__action:hover { background: #DCE4CD; border-color: #DCE4CD; }
+@media (max-width: 700px) {
+  .lune-custom {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 54px;
+  }
+  .lune-custom__photo { width: min(100%, 470px); aspect-ratio: 4 / 5; }
+  .lune-custom__inner { width: min(100%, 470px); }
+  .lune-custom__inner > h2 { max-width: 14ch; font-size: clamp(37px, 9.5vw, 48px); }
+  .lune-custom__text { margin-top: 14px; font-size: 13px; }
+  .lune-custom__details { gap: 6px; margin-top: 16px; }
+  .lune-custom__details li { padding: 7px 9px; font-size: 10px; }
+  .lune-custom__action { margin-top: 16px; }
+}
