@@ -1261,3 +1261,136 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   .lune-custom__text { white-space: normal; }
   .lune-custom__action { margin-top: 32px; }
 }
+
+/* Values section inspired by the requested product-category layout */
+.lune-values-showcase {
+  padding: clamp(56px, 7vw, 92px) var(--lune-space);
+  background: var(--lune-bg);
+}
+.lune-values-showcase__inner {
+  width: min(100%, var(--lune-wrap));
+  margin: 0 auto;
+}
+.lune-values-showcase__inner > h2 {
+  margin: 0 0 clamp(28px, 4vw, 48px);
+  text-align: center;
+}
+.lune-values-showcase__grid {
+  --card-height: clamp(280px, 31vw, 390px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  align-items: start;
+  transition: grid-template-columns .55s cubic-bezier(.2,.7,.2,1);
+}
+.lune-value-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  height: var(--card-height);
+  grid-template-rows: 34px minmax(0, 1fr);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--lune-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.lune-value-card__title {
+  display: flex;
+  align-items: flex-start;
+  font-family: var(--lune-font-display);
+  font-size: clamp(18px, 1.7vw, 24px);
+  line-height: 1;
+  transition: font-size .3s ease;
+}
+.lune-value-card__image {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #E8E1DB;
+}
+.lune-value-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .45s ease;
+}
+.lune-value-card__description {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 14px 18px;
+  background: rgba(250,247,244,.94);
+  color: var(--lune-ink);
+  font-size: 15px;
+  line-height: 1.3;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.lune-value-card:hover .lune-value-card__image img,
+.lune-value-card:focus-visible .lune-value-card__image img,
+.lune-value-card.is-active .lune-value-card__image img { transform: scale(1.025); }
+.lune-value-card:hover .lune-value-card__description,
+.lune-value-card:focus-visible .lune-value-card__description,
+.lune-value-card.is-active .lune-value-card__description {
+  opacity: 1;
+  transform: translateY(0);
+}
+.lune-value-card:focus-visible { outline: 2px solid #9C7B79; outline-offset: 4px; }
+.lune-values-showcase__grid:has(.lune-value-card:nth-child(1):hover),
+.lune-values-showcase__grid:has(.lune-value-card:nth-child(1):focus-visible),
+.lune-values-showcase__grid:has(.lune-value-card:nth-child(1).is-active) { grid-template-columns: 1.5fr .75fr .75fr; }
+.lune-values-showcase__grid:has(.lune-value-card:nth-child(2):hover),
+.lune-values-showcase__grid:has(.lune-value-card:nth-child(2):focus-visible),
+.lune-values-showcase__grid:has(.lune-value-card:nth-child(2).is-active) { grid-template-columns: .75fr 1.5fr .75fr; }
+.lune-values-showcase__grid:has(.lune-value-card:nth-child(3):hover),
+.lune-values-showcase__grid:has(.lune-value-card:nth-child(3):focus-visible),
+.lune-values-showcase__grid:has(.lune-value-card:nth-child(3).is-active) { grid-template-columns: .75fr .75fr 1.5fr; }
+.lune-custom__inner {
+  align-self: center;
+  text-align: center;
+}
+.lune-custom__inner > h2 {
+  max-width: none;
+  margin-inline: auto;
+  text-align: center;
+}
+.lune-custom__text {
+  max-width: 56ch;
+  margin: 16px auto 0;
+  text-align: center;
+}
+.lune-custom__details {
+  max-width: 760px;
+  margin: 22px auto 0;
+}
+.lune-custom__action { display: block; margin-inline: auto; }
+@media (max-width: 700px) {
+  .lune-values-showcase { padding-block: 52px; }
+  .lune-values-showcase__inner > h2 { margin-bottom: 22px; }
+  .lune-values-showcase__grid {
+    --card-height: clamp(290px, 98vw, 430px);
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .lune-value-card {
+    height: auto;
+    grid-template-rows: 28px minmax(250px, 68vw);
+  }
+  .lune-value-card__title { font-size: 20px; }
+  .lune-value-card__description { padding: 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lune-values-showcase__grid,
+  .lune-value-card,
+  .lune-value-card__image img,
+  .lune-value-card__description { transition-duration: .01ms; }
+}
