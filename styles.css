@@ -1654,3 +1654,38 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 @media (prefers-reduced-motion: reduce) {
   .lune-delivery__photo img { transition-duration: .01ms; }
 }
+
+/* Even inner spacing and centered content in the custom square */
+.lune-custom__inner {
+  padding: clamp(24px, 3.8vw, 48px);
+  text-align: center;
+}
+.lune-custom__inner > h2 {
+  width: 100%;
+  margin-inline: auto;
+  text-align: center;
+}
+.lune-custom__text {
+  width: 100%;
+  margin: 16px 0 0;
+  text-align: center;
+}
+.lune-custom__details {
+  justify-content: center;
+  align-self: stretch;
+  margin: 20px 0 0;
+}
+.lune-custom__action {
+  align-self: center;
+  margin: auto auto 0;
+}
+@media (max-width: 700px) {
+  .lune-custom__inner {
+    padding: 24px;
+    text-align: center;
+  }
+  .lune-custom__inner > h2,
+  .lune-custom__text { text-align: center; }
+  .lune-custom__details { justify-content: center; }
+  .lune-custom__action { align-self: center; margin: 24px auto 0; }
+}
