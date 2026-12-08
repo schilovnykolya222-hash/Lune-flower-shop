@@ -313,3 +313,35 @@ a.lune-contact__item:hover strong { color: #96676C; }
   .lune-product-dialog__photo { max-height: 38vh; aspect-ratio: 4 / 3; }
   .lune-product-dialog__copy h3 { margin-top: 12px; }
 }
+
+
+/* Hero CTA sits directly beneath the headline, aligned with its left edge */
+.lune-hero .lune-button {
+  align-self: flex-start;
+  margin: clamp(34px, 4vw, 48px) 0 0;
+  min-width: 190px;
+  min-height: 50px;
+  padding-inline: 30px;
+  border-color: #E9D1D1;
+  background: #E9D1D1;
+  box-shadow: 0 5px 16px rgba(103, 77, 73, .1);
+  color: var(--lune-ink);
+  font-family: var(--lune-font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .015em;
+  text-align: center;
+}
+.lune-hero .lune-button:hover {
+  border-color: #DDBFC0;
+  background: #DDBFC0;
+}
+@media (max-width: 760px) {
+  .lune-hero .lune-button {
+    margin-top: 28px;
+    min-width: 180px;
+    min-height: 48px;
+    padding-inline: 25px;
+    font-size: 14px;
+  }
+}
