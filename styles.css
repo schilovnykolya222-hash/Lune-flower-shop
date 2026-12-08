@@ -1529,3 +1529,11 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   .lune-custom__details { grid-template-columns: 1fr; }
   .lune-custom__action { margin: 24px 0 0; }
 }
+
+/* Align each bouquet name and its parenthetical descriptor to one left edge */
+.lune-card__meta { display: flex; flex-direction: column; align-items: flex-start; }
+.lune-card__meta h3 { width: 100%; }
+.lune-card__tag { margin: 4px 0 0; text-align: left; }
+@media (max-width: 700px) {
+  .lune-card__tag { margin: 4px 0 0; text-align: left; }
+}
