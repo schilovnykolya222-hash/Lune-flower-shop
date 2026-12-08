@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=flower-edit-20261208">
+  <link rel="stylesheet" href="styles.css?v=lune-gallery-video-20261208">
 </head>
 <body>
   <header class="lune-header" id="top">
@@ -142,50 +142,34 @@
     </section>
 
     <section class="lune-custom" id="custom" aria-labelledby="customTitle">
-      <div class="lune-builder" aria-label="Интерактивный конструктор букета">
-        <p class="lune-builder__hint">Перетащите цветы в букет или нажмите на них</p>
-        <div class="lune-builder__palette" role="group" aria-label="Выберите цветы">
-          <button type="button" class="lune-builder__choice" data-flower="Роза"><span class="lune-builder__choice-icon" aria-hidden="true"></span><span>Роза</span></button>
-          <button type="button" class="lune-builder__choice" data-flower="Георгин"><span class="lune-builder__choice-icon" aria-hidden="true"></span><span>Георгин</span></button>
-          <button type="button" class="lune-builder__choice" data-flower="Ранункулюс"><span class="lune-builder__choice-icon" aria-hidden="true"></span><span>Ранункулюс</span></button>
-          <button type="button" class="lune-builder__choice" data-flower="Нарцисс"><span class="lune-builder__choice-icon" aria-hidden="true"></span><span>Нарцисс</span></button>
-          <button type="button" class="lune-builder__choice" data-flower="Гортензия"><span class="lune-builder__choice-icon" aria-hidden="true"></span><span>Гортензия</span></button>
-          <button type="button" class="lune-builder__choice" data-flower="Лизиантус"><span class="lune-builder__choice-icon" aria-hidden="true"></span><span>Лизиантус</span></button>
+      <div class="lune-custom__inner">
+        <h2 id="customTitle">Мы создаем не просто букеты,<br>мы собираем ваши ощущения</h2>
+        <div class="lune-custom__video" aria-label="Видео цветочной мастерской Lune">
+          <video class="lune-custom__video-player" autoplay muted playsinline preload="metadata" aria-label="Немое видео Lune без финального логотипа">
+            <source src="a1e5e5f9e8828d6779e3b4cdf6150160.mp4" type="video/mp4">
+          </video>
         </div>
-        <div class="lune-builder__stage" id="bouquetStage" tabindex="0" aria-label="Поле букета. Перетащите сюда выбранные цветы.">
-          <span class="lune-builder__drop-hint">Ваш букет</span>
-          <div class="lune-builder__arrangement" id="bouquetArrangement" aria-live="polite"></div>
-          <div class="lune-builder__vase" aria-hidden="true"></div>
-        </div>
-        <p class="lune-builder__status" id="bouquetStatus" aria-live="polite">Пока ни одного цветка</p>
-        <button type="button" class="lune-button lune-builder__submit" id="builderOrder">Собрать индивидуальный заказ</button>
-      </div>
-      <div class="lune-custom__copy">
-        <h2 id="customTitle">Мы создаем не просто букеты, мы собираем ваши ощущения</h2>
-        <p>Выберите любимые цветы и соберите композицию, которая передаст ваше настроение. Мы бережно доработаем её и уточним детали перед заказом.</p>
-        <ul class="lune-custom__details" aria-label="Что учтём при сборке">
-          <li>Повод и адресат</li><li>Любимые оттенки</li><li>Настроение композиции</li>
-        </ul>
       </div>
     </section>
 
     <section class="lune-about" id="about" aria-labelledby="aboutTitle">
       <div class="lune-about__inner">
-        <div class="lune-about__copy">
-          <p class="lune-eyebrow">Цветочная мастерская</p>
-          <h2 id="aboutTitle">Цветы с вниманием к каждой детали</h2>
-          <p>В Lune свежие цветы, выразительные формы и мягкие оттенки соединяются в композиции с характером. Подбираем сочетания так, чтобы букет дополнил повод и передал ваше внимание.</p>
-          <div class="lune-values">
-            <div><span>01</span><p><strong>Свежесть</strong> — выбираем цветы каждый день.</p></div>
-            <div><span>02</span><p><strong>Ваш замысел</strong> — учитываем адресата и оттенки.</p></div>
-            <div><span>03</span><p><strong>Цельный образ</strong> — продумываем форму и оформление.</p></div>
-          </div>
+        <h2 id="aboutTitle">Делаем всё для вас и ваших близких</h2>
+        <div class="lune-about__gallery" aria-label="Свежесть, ваш замысел и цельный образ" tabindex="0">
+          <figure class="lune-about__slide is-visible">
+            <figcaption>Свежесть</figcaption>
+            <img src="assets/about-freshness.jpg" alt="Нежная композиция из свежих сезонных цветов" loading="lazy" decoding="async">
+          </figure>
+          <figure class="lune-about__slide">
+            <figcaption>Ваш замысел</figcaption>
+            <img src="assets/about-intent.jpg" alt="Авторский букет в мягких розовых оттенках" loading="lazy" decoding="async">
+          </figure>
+          <figure class="lune-about__slide">
+            <figcaption>Цельный образ</figcaption>
+            <img src="assets/about-composition.jpg" alt="Гармоничная композиция из ранункулюсов и нарциссов" loading="lazy" decoding="async">
+          </figure>
         </div>
-        <div class="lune-about__video" aria-label="Видео цветочной мастерской Lune">
-          <video class="lune-about__video-player" autoplay muted playsinline preload="metadata" aria-label="Немое видео цветочной мастерской Lune, первые 10 секунд">
-            <source src="a1e5e5f9e8828d6779e3b4cdf6150160.mp4" type="video/mp4">
-          </video>
-        </div>
+        <p class="lune-about__scroll-hint">Прокрутите в сторону, чтобы посмотреть все фотографии <span aria-hidden="true">→</span></p>
       </div>
     </section>
 
@@ -299,7 +283,7 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=auto-flower-angle-20261208" defer></script>
+  <script src="app.js?v=lune-gallery-video-20261208" defer></script>
 </body>
 </html>
 

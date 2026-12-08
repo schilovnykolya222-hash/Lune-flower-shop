@@ -194,140 +194,40 @@ document.querySelectorAll('[data-dialog-close]').forEach((button) => {
 
 
 
-const luneAboutVideo = document.querySelector('.lune-about__video-player');
-if (luneAboutVideo) {
-  const clipEnd = 10;
-  luneAboutVideo.muted = true;
-  luneAboutVideo.defaultMuted = true;
-  luneAboutVideo.loop = false;
-  luneAboutVideo.addEventListener('timeupdate', () => {
-    if (luneAboutVideo.currentTime >= clipEnd) luneAboutVideo.currentTime = 0;
-  });
-  luneAboutVideo.addEventListener('volumechange', () => {
-    if (!luneAboutVideo.muted) luneAboutVideo.muted = true;
-  });
+const luneAboutGallery = document.querySelector('.lune-about__gallery');
+if (luneAboutGallery) {
+  const slides = [...luneAboutGallery.querySelectorAll('.lune-about__slide')];
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => entry.target.classList.toggle('is-visible', entry.isIntersecting));
+  }, { root: luneAboutGallery, threshold: 0.35 });
+  slides.forEach((slide) => revealObserver.observe(slide));
+
+  luneAboutGallery.addEventListener('wheel', (event) => {
+    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+      event.preventDefault();
+      luneAboutGallery.scrollBy({ left: event.deltaY, behavior: 'smooth' });
+    }
+  }, { passive: false });
 }
 
-(() => {
-  const flowerTypes = [
-    { name: 'Роза' },
-    { name: 'Георгин' },
-    { name: 'Ранункулюс' },
-    { name: 'Нарцисс' },
-    { name: 'Гортензия' },
-    { name: 'Лизиантус' }
-  ];
-  const palette = document.querySelector('.lune-builder__palette');
-  const stage = document.querySelector('#bouquetStage');
-  const arrangement = document.querySelector('#bouquetArrangement');
-  const status = document.querySelector('#bouquetStatus');
-  const orderButton = document.querySelector('#builderOrder');
-  const bouquetField = document.querySelector('#orderBouquet');
-  if (!palette || !stage || !arrangement) return;
-  let pointer = null;
-  let ghost = null;
-  let didDrag = false;
-
-  const flowers = () => [...arrangement.querySelectorAll('.lune-builder-flower')];
-  const updateStatus = () => {
-    const names = flowers().map((item) => item.dataset.flower);
-    if (status) status.textContent = names.length
-      ? `В букете цветов: ${names.length} · ${names.join(', ')}. Угол подбирается автоматически.`
-      : 'Пока ни одного цветка';
-  };
-  const getAngle = () => {
-    const angles = [-18, 14, -10, 21, -22, 8, 17, -14];
-    return angles[flowers().length % angles.length] + Math.round((Math.random() - .5) * 8);
-  };
-  const addFlower = (name, x, y) => {
-    const rect = stage.getBoundingClientRect();
-    const angle = getAngle();
-    const item = document.createElement('button');
-    item.type = 'button';
-    item.className = 'lune-builder-flower';
-    item.dataset.flower = name;
-    item.dataset.angle = String(angle);
-    item.setAttribute('aria-label', `${name}. Перетащите, чтобы изменить положение в букете`);
-    item.style.left = `${Math.max(39, Math.min(rect.width - 39, x))}px`;
-    item.style.top = `${Math.max(58, Math.min(rect.height - 58, y))}px`;
-    item.style.setProperty('--flower-angle', `${angle}deg`);
-    item.addEventListener('pointerdown', (event) => {
-      if (event.button !== 0 && event.pointerType === 'mouse') return;
-      pointer = { id: event.pointerId, item, x: event.clientX, y: event.clientY, left: parseFloat(item.style.left), top: parseFloat(item.style.top) };
-      didDrag = false;
-      item.setPointerCapture?.(event.pointerId);
-    });
-    arrangement.append(item);
-    updateStatus();
-  };
-
-  palette.querySelectorAll('[data-flower]').forEach((choice) => {
-    choice.addEventListener('pointerdown', (event) => {
-      if (event.button !== 0 && event.pointerType === 'mouse') return;
-      pointer = { id: event.pointerId, name: choice.dataset.flower, x: event.clientX, y: event.clientY, item: null };
-      didDrag = false;
-      choice.setPointerCapture?.(event.pointerId);
-    });
-    choice.addEventListener('click', () => {
-      if (didDrag) return;
-      addFlower(choice.dataset.flower, stage.clientWidth / 2 + (Math.random() - .5) * 90, stage.clientHeight * .42 + (Math.random() - .5) * 36);
-    });
-  });
-
-  document.addEventListener('pointermove', (event) => {
-    if (!pointer || pointer.id !== event.pointerId) return;
-    if (pointer.item) {
-      const dx = event.clientX - pointer.x;
-      const dy = event.clientY - pointer.y;
-      if (Math.hypot(dx, dy) > 5) {
-        didDrag = true;
-        const rect = stage.getBoundingClientRect();
-        pointer.item.style.left = `${Math.max(39, Math.min(rect.width - 39, pointer.left + dx))}px`;
-        pointer.item.style.top = `${Math.max(58, Math.min(rect.height - 58, pointer.top + dy))}px`;
-      }
-      return;
-    }
-    if (!ghost && Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) > 8) {
-      didDrag = true;
-      ghost = document.createElement('div');
-      ghost.className = 'lune-builder__ghost lune-builder-flower';
-      ghost.dataset.flower = pointer.name;
-      document.body.append(ghost);
-    }
-    if (ghost) {
-      ghost.style.left = `${event.clientX}px`;
-      ghost.style.top = `${event.clientY}px`;
+const luneCustomVideo = document.querySelector('.lune-custom__video-player');
+if (luneCustomVideo) {
+  const clipEnd = 12;
+  luneCustomVideo.muted = true;
+  luneCustomVideo.defaultMuted = true;
+  luneCustomVideo.volume = 0;
+  luneCustomVideo.loop = false;
+  luneCustomVideo.addEventListener('timeupdate', () => {
+    if (luneCustomVideo.currentTime >= clipEnd) {
+      luneCustomVideo.pause();
+      luneCustomVideo.currentTime = 0;
+      luneCustomVideo.play().catch(() => {});
     }
   });
-
-  const finishDrag = (event) => {
-    if (!pointer || pointer.id !== event.pointerId) return;
-    if (pointer.item) {
-      pointer = null;
-      setTimeout(() => { didDrag = false; }, 0);
-      return;
+  luneCustomVideo.addEventListener('volumechange', () => {
+    if (!luneCustomVideo.muted || luneCustomVideo.volume !== 0) {
+      luneCustomVideo.muted = true;
+      luneCustomVideo.volume = 0;
     }
-    if (ghost) {
-      const rect = stage.getBoundingClientRect();
-      if (event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom) {
-        addFlower(pointer.name, event.clientX - rect.left, event.clientY - rect.top);
-      }
-      ghost.remove();
-      ghost = null;
-    }
-    pointer = null;
-    setTimeout(() => { didDrag = false; }, 0);
-  };
-  document.addEventListener('pointerup', finishDrag);
-  document.addEventListener('pointercancel', finishDrag);
-
-  orderButton?.addEventListener('click', () => {
-    const names = [...new Set(flowers().map((item) => item.dataset.flower))];
-    if (bouquetField) bouquetField.value = names.length ? `Индивидуальный букет: ${names.join(', ')}` : 'Индивидуальный букет';
-    const title = document.querySelector('#orderTitle');
-    const text = document.querySelector('#orderDescription');
-    if (title) title.textContent = 'Собрать индивидуальный заказ';
-    if (text) text.textContent = 'Выбранные цветы добавлены в описание заказа. Оставьте контакты, чтобы обсудить букет.';
-    document.querySelector('#orderDialog')?.showModal();
   });
-})();
+}
