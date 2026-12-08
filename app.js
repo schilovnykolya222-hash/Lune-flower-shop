@@ -31,7 +31,6 @@ document.querySelectorAll('[data-product]').forEach((button) => {
     document.querySelector('#productImage').src = image.src;
     document.querySelector('#productImage').alt = image.alt;
     document.querySelector('#productTitle').textContent = name;
-    document.querySelector('#productCategory').textContent = card.querySelector('.lune-card__tag').textContent;
     document.querySelector('#productComposition').textContent = card.dataset.composition;
     document.querySelector('#productPrice').textContent = card.querySelector('.lune-card__price').textContent;
     currentOrder = name;
