@@ -580,3 +580,59 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   .lune-about__inner { grid-template-columns: 1fr; gap: 24px; }
   .lune-about { padding-block: 54px; }
 }
+
+/* Narrower delivery feature and two balanced square FAQ panels */
+.lune-delivery { width: min(100% - var(--lune-space) * 2, 1160px); }
+.lune-faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  width: min(100% - var(--lune-space) * 2, 1120px);
+  aspect-ratio: 2 / 1;
+  margin: 0 auto;
+  padding: 0;
+}
+.lune-faq__intro {
+  display: flex;
+  aspect-ratio: 1 / 1;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 56px);
+  background: var(--lune-cta);
+  text-align: center;
+}
+.lune-faq__intro .lune-eyebrow { display: none; }
+.lune-faq__intro h2 { max-width: 10ch; margin: 0; font-size: clamp(38px, 4.2vw, 56px); }
+.lune-faq__list {
+  display: flex;
+  aspect-ratio: 1 / 1;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+  padding: clamp(18px, 3.5vw, 42px);
+  border: 0;
+  background: #F3EEE8;
+}
+.lune-faq details { border-color: #DCD1C8; }
+.lune-faq summary {
+  padding: 12px 28px;
+  font-size: clamp(12px, 1.2vw, 15px);
+  text-align: center;
+}
+.lune-faq summary::after { top: 10px; right: 2px; }
+.lune-faq details p {
+  max-width: 44ch;
+  margin: 0 auto;
+  padding: 0 8px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .lune-delivery { width: min(100% - var(--lune-space) * 2, 600px); }
+  .lune-faq { width: min(100% - var(--lune-space) * 2, 540px); grid-template-columns: 1fr; aspect-ratio: auto; }
+  .lune-faq__intro, .lune-faq__list { aspect-ratio: 1 / 1; }
+  .lune-faq__intro h2 { font-size: clamp(40px, 10vw, 52px); }
+  .lune-faq__list { padding: clamp(20px, 6vw, 32px); }
+  .lune-faq summary { font-size: 14px; }
+}
