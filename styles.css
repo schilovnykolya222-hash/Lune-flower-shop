@@ -496,3 +496,5 @@ a.lune-contact__item:hover strong { color: #96676C; }
 
 /* Match the custom bouquet detail chips to the site's soft CTA color */
 .lune-custom__details li { border-color: var(--lune-cta); background: var(--lune-cta); color: var(--lune-ink); }
+
+#custom .lune-custom__details li { background: var(--lune-cta) !important; border-color: var(--lune-cta) !important; color: var(--lune-ink) !important; }
