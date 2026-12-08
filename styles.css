@@ -492,3 +492,7 @@ a.lune-contact__item:hover strong { color: #96676C; }
 @media (max-width: 760px) {
   .lune-builder__vase { width: 40%; height: 48%; }
 }
+
+
+/* Match the custom bouquet detail chips to the site's soft CTA color */
+.lune-custom__details li { border-color: var(--lune-cta); background: var(--lune-cta); color: var(--lune-ink); }
