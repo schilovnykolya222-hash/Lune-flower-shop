@@ -223,81 +223,43 @@ if (luneAboutVideo) {
   const status = document.querySelector('#bouquetStatus');
   const orderButton = document.querySelector('#builderOrder');
   const bouquetField = document.querySelector('#orderBouquet');
-  const tools = document.querySelector('#flowerTools');
-  const selectedName = document.querySelector('#selectedFlowerName');
-  const angleLabel = document.querySelector('#flowerAngleValue');
-  const rotateLeft = document.querySelector('#rotateFlowerLeft');
-  const rotateRight = document.querySelector('#rotateFlowerRight');
-  const removeFlower = document.querySelector('#removeFlower');
   if (!palette || !stage || !arrangement) return;
-  let selectedFlower = null;
   let pointer = null;
   let ghost = null;
   let didDrag = false;
 
   const flowers = () => [...arrangement.querySelectorAll('.lune-builder-flower')];
   const updateStatus = () => {
-    const items = flowers();
-    const names = items.map((item) => item.dataset.flower);
+    const names = flowers().map((item) => item.dataset.flower);
     if (status) status.textContent = names.length
-      ? `В букете цветов: ${names.length} · ${names.join(', ')}. Нажмите на цветок, чтобы повернуть или убрать его.`
+      ? `В букете цветов: ${names.length} · ${names.join(', ')}. Угол подбирается автоматически.`
       : 'Пока ни одного цветка';
   };
-  const selectFlower = (item) => {
-    selectedFlower = item;
-    flowers().forEach((flower) => {
-      const active = flower === item;
-      flower.classList.toggle('is-selected', active);
-      flower.setAttribute('aria-pressed', String(active));
-    });
-    if (tools) tools.hidden = !item;
-    if (item) {
-      if (selectedName) selectedName.textContent = item.dataset.flower;
-      if (angleLabel) angleLabel.textContent = `${Number(item.dataset.angle || 0)}°`;
-    }
+  const getAngle = () => {
+    const angles = [-18, 14, -10, 21, -22, 8, 17, -14];
+    return angles[flowers().length % angles.length] + Math.round((Math.random() - .5) * 8);
   };
   const addFlower = (name, x, y) => {
     const rect = stage.getBoundingClientRect();
+    const angle = getAngle();
     const item = document.createElement('button');
     item.type = 'button';
     item.className = 'lune-builder-flower';
     item.dataset.flower = name;
-    item.dataset.angle = '0';
-    item.setAttribute('aria-label', `${name}, цветок в букете. Нажмите, чтобы изменить`);
-    item.setAttribute('aria-pressed', 'false');
+    item.dataset.angle = String(angle);
+    item.setAttribute('aria-label', `${name}. Перетащите, чтобы изменить положение в букете`);
     item.style.left = `${Math.max(39, Math.min(rect.width - 39, x))}px`;
     item.style.top = `${Math.max(58, Math.min(rect.height - 58, y))}px`;
-    item.style.setProperty('--flower-angle', '0deg');
+    item.style.setProperty('--flower-angle', `${angle}deg`);
     item.addEventListener('pointerdown', (event) => {
       if (event.button !== 0 && event.pointerType === 'mouse') return;
-      pointer = { id: event.pointerId, item, x: event.clientX, y: event.clientY, left: parseFloat(item.style.left), top: parseFloat(item.style.top), moved: false };
+      pointer = { id: event.pointerId, item, x: event.clientX, y: event.clientY, left: parseFloat(item.style.left), top: parseFloat(item.style.top) };
       didDrag = false;
       item.setPointerCapture?.(event.pointerId);
     });
-    item.addEventListener('click', (event) => {
-      event.stopPropagation();
-      if (!didDrag) selectFlower(item);
-    });
     arrangement.append(item);
-    selectFlower(item);
     updateStatus();
   };
-
-  const rotateSelected = (delta) => {
-    if (!selectedFlower) return;
-    const angle = ((Number(selectedFlower.dataset.angle || 0) + delta + 360) % 360);
-    selectedFlower.dataset.angle = String(angle);
-    selectedFlower.style.setProperty('--flower-angle', `${angle}deg`);
-    if (angleLabel) angleLabel.textContent = `${angle}°`;
-  };
-  rotateLeft?.addEventListener('click', () => rotateSelected(-15));
-  rotateRight?.addEventListener('click', () => rotateSelected(15));
-  removeFlower?.addEventListener('click', () => {
-    if (!selectedFlower) return;
-    selectedFlower.remove();
-    selectFlower(null);
-    updateStatus();
-  });
 
   palette.querySelectorAll('[data-flower]').forEach((choice) => {
     choice.addEventListener('pointerdown', (event) => {
@@ -319,7 +281,6 @@ if (luneAboutVideo) {
       const dy = event.clientY - pointer.y;
       if (Math.hypot(dx, dy) > 5) {
         didDrag = true;
-        pointer.moved = true;
         const rect = stage.getBoundingClientRect();
         pointer.item.style.left = `${Math.max(39, Math.min(rect.width - 39, pointer.left + dx))}px`;
         pointer.item.style.top = `${Math.max(58, Math.min(rect.height - 58, pointer.top + dy))}px`;
@@ -342,7 +303,6 @@ if (luneAboutVideo) {
   const finishDrag = (event) => {
     if (!pointer || pointer.id !== event.pointerId) return;
     if (pointer.item) {
-      selectFlower(pointer.item);
       pointer = null;
       setTimeout(() => { didDrag = false; }, 0);
       return;
@@ -360,9 +320,6 @@ if (luneAboutVideo) {
   };
   document.addEventListener('pointerup', finishDrag);
   document.addEventListener('pointercancel', finishDrag);
-  stage.addEventListener('click', (event) => {
-    if (event.target === stage || event.target.classList.contains('lune-builder__drop-hint')) selectFlower(null);
-  });
 
   orderButton?.addEventListener('click', () => {
     const names = [...new Set(flowers().map((item) => item.dataset.flower))];
