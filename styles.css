@@ -950,3 +950,11 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     margin-right: auto;
   }
 }
+
+
+/* Make the desktop FAQ shift clearly visible while keeping it inside the viewport */
+@media (min-width: 761px) {
+  .lune-faq {
+    transform: translateX(clamp(40px, 4vw, 76px));
+  }
+}
