@@ -559,11 +559,15 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 
 
 /* Lune custom video and restored studio information block */
-.lune-custom { display: block; padding: clamp(52px, 7vw, 88px) var(--lune-space); background: var(--lune-bg); }
-.lune-custom__inner { width: min(100%, var(--lune-wrap)); margin: 0 auto; }
-.lune-custom__inner > h2 { max-width: 860px; margin: 0 auto clamp(24px, 4vw, 42px); text-align: center; }
-.lune-custom__video { width: min(100%, 1160px); aspect-ratio: 16 / 9; margin: 0 auto; overflow: hidden; background: #EEE7E0; }
-.lune-custom__video-player { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; image-rendering: auto; backface-visibility: hidden; }
+.lune-custom { position: relative; isolation: isolate; display: grid; align-items: start; min-height: clamp(520px, 58vw, 780px); overflow: hidden; padding: clamp(66px, 8vw, 112px) var(--lune-space) 0; background: var(--lune-bg); }
+.lune-custom__backdrop { position: absolute; z-index: -1; inset: 0; }
+.lune-custom__backdrop img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+.lune-custom__inner { position: relative; z-index: 1; width: min(100%, var(--lune-wrap)); margin: 0 auto; }
+.lune-custom__inner > h2 { max-width: 980px; margin: 0 auto; color: var(--lune-ink); font-family: var(--lune-font-display); font-size: clamp(38px, 5.2vw, 72px); font-weight: 400; line-height: .96; text-align: center; text-shadow: 0 1px 18px rgba(250,247,244,.42); }
+@media (max-width: 700px) {
+  .lune-custom { min-height: min(72svh, 680px); padding-top: 58px; }
+  .lune-custom__inner > h2 { max-width: 540px; font-size: clamp(31px, 8vw, 42px); line-height: .98; }
+}
 .lune-about { background: #F3EEE8; padding: clamp(76px, 9vw, 116px) var(--lune-space); }
 .lune-about__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .76fr); align-items: center; gap: clamp(40px, 8vw, 112px); width: min(100%, var(--lune-wrap)); margin: 0 auto; }
 .lune-about__copy > p { margin: 18px 0 0; color: var(--lune-muted); }

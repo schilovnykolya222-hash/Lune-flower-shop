@@ -194,24 +194,3 @@ document.querySelectorAll('[data-dialog-close]').forEach((button) => {
 
 
 
-const luneCustomVideo = document.querySelector('.lune-custom__video-player');
-if (luneCustomVideo) {
-  const clipEnd = 12;
-  luneCustomVideo.muted = true;
-  luneCustomVideo.defaultMuted = true;
-  luneCustomVideo.volume = 0;
-  luneCustomVideo.loop = false;
-  luneCustomVideo.addEventListener('timeupdate', () => {
-    if (luneCustomVideo.currentTime >= clipEnd) {
-      luneCustomVideo.pause();
-      luneCustomVideo.currentTime = 0;
-      luneCustomVideo.play().catch(() => {});
-    }
-  });
-  luneCustomVideo.addEventListener('volumechange', () => {
-    if (!luneCustomVideo.muted || luneCustomVideo.volume !== 0) {
-      luneCustomVideo.muted = true;
-      luneCustomVideo.volume = 0;
-    }
-  });
-}
