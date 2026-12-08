@@ -345,3 +345,39 @@ a.lune-contact__item:hover strong { color: #96676C; }
     font-size: 14px;
   }
 }
+
+
+/* Equal square hero panels with centered copy */
+.lune-hero__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.lune-hero__photo { aspect-ratio: 1 / 1; }
+.lune-hero__copy {
+  aspect-ratio: 1 / 1;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.lune-hero__copy h1 { width: 100%; margin-inline: auto; text-align: center; }
+.lune-hero .lune-button {
+  align-self: center;
+  background: var(--lune-bg);
+  border-color: var(--lune-bg);
+}
+.lune-hero .lune-button:hover {
+  background: #F7EEEA;
+  border-color: #F7EEEA;
+}
+@media (max-width: 760px) {
+  .lune-hero__photo, .lune-hero__copy {
+    width: min(100%, 560px);
+    aspect-ratio: 1 / 1;
+    margin-inline: auto;
+  }
+  .lune-hero__copy {
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    text-align: center;
+  }
+  .lune-hero__copy h1 { text-align: center; font-size: clamp(38px, 9.5vw, 48px); }
+  .lune-hero .lune-button { align-self: center; }
+}
