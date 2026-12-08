@@ -636,3 +636,22 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   .lune-faq__list { padding: clamp(20px, 6vw, 32px); }
   .lune-faq summary { font-size: 14px; }
 }
+
+/* Softer floral section background and single-line centered headline */
+.lune-custom { background-color: #FCF8F5; }
+.lune-custom__backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(252, 248, 245, .16);
+  pointer-events: none;
+}
+.lune-custom__inner > h2 {
+  max-width: none;
+  white-space: nowrap;
+  font-size: clamp(28px, 4.3vw, 66px);
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .lune-custom__inner > h2 { font-size: clamp(21px, 6.3vw, 32px); }
+}
