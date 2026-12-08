@@ -194,3 +194,25 @@ document.querySelectorAll('[data-dialog-close]').forEach((button) => {
 
 
 
+
+
+const valueCards = [...document.querySelectorAll('.lune-value-card')];
+valueCards.forEach((card) => {
+  card.addEventListener('click', () => {
+    const wasActive = card.classList.contains('is-active');
+    valueCards.forEach((item) => {
+      item.classList.remove('is-active');
+      item.setAttribute('aria-pressed', 'false');
+    });
+    if (!wasActive) {
+      card.classList.add('is-active');
+      card.setAttribute('aria-pressed', 'true');
+    }
+  });
+  card.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      card.classList.remove('is-active');
+      card.setAttribute('aria-pressed', 'false');
+    }
+  });
+});
