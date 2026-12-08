@@ -18,7 +18,7 @@
   --lune-wrap: 1320px;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { margin: 0; background: var(--lune-bg); color: var(--lune-ink); font-family: var(--lune-font-ui); font-size: 16px; line-height: 1.6; }
 button, a { font: inherit; }
 button { color: inherit; }
@@ -28,15 +28,15 @@ img { display: block; max-width: 100%; }
 button, a { -webkit-tap-highlight-color: transparent; }
 .lune-header { position: sticky; top: 0; z-index: 20; background: rgba(250,247,244,.97); border-bottom: 1px solid var(--lune-line); }
 .lune-header, .lune-header .lune-logo, .lune-header .lune-nav, .lune-header .lune-header__cta { font-family: var(--lune-font-ui); }
-.lune-header__inner { width: min(100% - var(--lune-space) * 2, var(--lune-wrap)); min-height: 82px; margin-inline: auto; display: flex; align-items: center; gap: clamp(18px, 3vw, 48px); }
-.lune-logo { flex: 0 0 auto; color: var(--lune-ink); text-decoration: none; font-family: var(--lune-font-display); font-size: 36px; font-weight: 500; line-height: 1; letter-spacing: -.04em; }
+.lune-header__inner { width: min(100% - var(--lune-space) * 2, var(--lune-wrap)); min-height: 66px; margin-inline: auto; display: flex; align-items: center; gap: clamp(18px, 3vw, 48px); }
+.lune-logo { flex: 0 0 auto; color: var(--lune-ink); text-decoration: none; font-family: var(--lune-font-display); font-size: 32px; font-weight: 500; line-height: 1; letter-spacing: -.04em; }
 .lune-logo__period { color: var(--lune-rose); }
 .lune-nav { margin-left: auto; display: flex; align-items: center; gap: clamp(16px, 2.3vw, 34px); }
-.lune-nav a, .lune-nav__info { color: var(--lune-ink); background: transparent; border: 0; padding: 8px 0; text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer; transition: color .18s ease; }
+.lune-nav a, .lune-nav__info { color: var(--lune-ink); background: transparent; border: 0; padding: 6px 0; text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer; transition: color .18s ease; }
 .lune-nav a:hover, .lune-nav__info:hover { color: #96676C; }
 .lune-button { min-height: 54px; display: inline-flex; align-items: center; justify-content: center; padding: 0 26px; border: 1px solid var(--lune-cta); border-radius: 2px; background: var(--lune-cta); color: var(--lune-ink); text-decoration: none; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .18s ease, border-color .18s ease; }
 .lune-button:hover { background: var(--lune-cta-hover); border-color: var(--lune-cta-hover); }
-.lune-button--small { min-height: 44px; padding-inline: 20px; font-size: 12px; }
+.lune-button--small { min-height: 40px; padding-inline: 18px; font-size: 12px; }
 .lune-header__cta { font-family: var(--lune-font-ui); font-size: 12px; font-weight: 600; }
 .lune-hero .lune-button { font-family: var(--lune-font-display); font-size: 20px; font-weight: 500; letter-spacing: .01em; }
 .lune-button--outline { border-color: var(--lune-cta); background: var(--lune-cta); }
@@ -160,10 +160,10 @@ a.lune-contact__item:hover strong { color: #96676C; }
 }
 @media (max-width: 760px) {
   :root { --lune-space: 22px; }
-  .lune-header__inner { min-height: 70px; gap: 14px; }
-  .lune-logo { font-size: 34px; }
+  .lune-header__inner { min-height: 60px; gap: 14px; }
+  .lune-logo { font-size: 30px; }
   .lune-menu-toggle { display: block; margin-left: auto; }
-  .lune-header__cta { min-height: 42px; padding-inline: 13px; font-size: 11px; }
+  .lune-header__cta { min-height: 38px; padding-inline: 12px; font-size: 11px; }
   .lune-nav { position: absolute; top: 100%; left: 0; right: 0; display: none; margin: 0; padding: 10px var(--lune-space) 22px; align-items: stretch; flex-direction: column; gap: 0; background: var(--lune-bg); border-bottom: 1px solid var(--lune-line); }
   .lune-nav.is-open { display: flex; }
   .lune-nav a, .lune-nav__info { min-height: 46px; border-bottom: 1px solid var(--lune-line); text-align: left; font-size: 14px; }
