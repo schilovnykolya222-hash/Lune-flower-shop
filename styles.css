@@ -940,3 +940,13 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     padding: 0;
   }
 }
+
+
+/* Align the FAQ block with the left guide from the reference */
+@media (min-width: 761px) {
+  .lune-faq {
+    width: min(calc(100% - var(--lune-space) * 2 - clamp(24px, 4vw, 72px)), 1280px);
+    margin-left: clamp(24px, 8vw, 148px);
+    margin-right: auto;
+  }
+}
