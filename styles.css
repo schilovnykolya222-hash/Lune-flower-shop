@@ -1591,3 +1591,11 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     align-items: flex-end;
   }
 }
+
+/* Keep the mood chip label on one line */
+.lune-custom__details li:last-child {
+  flex: 0 0 max-content;
+  width: max-content;
+  min-width: max-content;
+  white-space: nowrap;
+}
