@@ -157,6 +157,12 @@
           <div class="lune-builder__arrangement" id="bouquetArrangement" aria-live="polite"></div>
           <div class="lune-builder__vase" aria-hidden="true"></div>
         </div>
+        <div class="lune-builder__tools" id="flowerTools" aria-label="Управление выбранным цветком" hidden>
+          <span class="lune-builder__selected" aria-live="polite">Выбран: <strong id="selectedFlowerName"></strong> · угол <span id="flowerAngleValue">0°</span></span>
+          <button type="button" class="lune-builder__tool-button" id="rotateFlowerLeft" aria-label="Повернуть цветок влево на 15 градусов">↶ 15°</button>
+          <button type="button" class="lune-builder__tool-button" id="rotateFlowerRight" aria-label="Повернуть цветок вправо на 15 градусов">↷ 15°</button>
+          <button type="button" class="lune-builder__tool-button lune-builder__tool-button--remove" id="removeFlower">Убрать цветок</button>
+        </div>
         <p class="lune-builder__status" id="bouquetStatus" aria-live="polite">Пока ни одного цветка</p>
         <button type="button" class="lune-button lune-builder__submit" id="builderOrder">Собрать индивидуальный заказ</button>
       </div>
