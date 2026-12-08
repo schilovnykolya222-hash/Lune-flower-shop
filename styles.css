@@ -655,3 +655,24 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 @media (max-width: 700px) {
   .lune-custom__inner > h2 { font-size: clamp(21px, 6.3vw, 32px); }
 }
+
+
+/* A tiny, restrained floral marker before bouquet names */
+.lune-card__flower {
+  display: inline-block;
+  flex: 0 0 11px;
+  position: relative;
+  top: -1px;
+  width: 11px;
+  height: 11px;
+  overflow: hidden;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  background:
+    radial-gradient(ellipse at 50% 20%, #B88D8C 0 1.35px, transparent 1.7px),
+    radial-gradient(ellipse at 80% 50%, #B88D8C 0 1.35px, transparent 1.7px),
+    radial-gradient(ellipse at 50% 80%, #B88D8C 0 1.35px, transparent 1.7px),
+    radial-gradient(ellipse at 20% 50%, #B88D8C 0 1.35px, transparent 1.7px),
+    radial-gradient(circle at 50% 50%, #B88D8C 0 1px, transparent 1.35px);
+}
