@@ -774,3 +774,26 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   .lune-about__photo { width: min(100%, 470px); aspect-ratio: 4 / 5; margin-inline: auto; }
   .lune-about__copy .lune-values { margin-top: 20px; }
 }
+
+
+/* FAQ on the site background, with all text aligned to the top-left */
+.lune-faq__intro {
+  align-items: flex-start;
+  justify-content: flex-start;
+  background: var(--lune-bg);
+  text-align: left;
+}
+.lune-faq__intro h2 {
+  max-width: none;
+  margin: 0;
+  text-align: left;
+}
+.lune-faq__list {
+  justify-content: flex-start;
+  background: var(--lune-bg);
+}
+.lune-faq summary { text-align: left; }
+.lune-faq details p {
+  margin: 0;
+  text-align: left;
+}
