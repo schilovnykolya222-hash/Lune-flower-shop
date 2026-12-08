@@ -210,105 +210,12 @@ if (luneAboutVideo) {
 
 (() => {
   const flowerTypes = [
-    { name: 'Роза', color: '#D9A6AB', light: '#F1DADD', petals: 8, style: 'rose' },
-    { name: 'Георгин', color: '#E8B7AD', light: '#F5D9D3', petals: 14, style: 'dahlia' },
-    { name: 'Ранункулюс', color: '#E9C9A6', light: '#F6E8D6', petals: 10, style: 'round' },
-    { name: 'Нарцисс', color: '#E8D58E', light: '#F5EBC7', petals: 6, style: 'daffodil' },
-    { name: 'Гортензия', color: '#CDD5BD', light: '#E7ECDD', petals: 5, style: 'round' },
-    { name: 'Лизиантус', color: '#D8C6D7', light: '#EFE6EF', petals: 6, style: 'round' }
-  ];
-  const palette = document.querySelector('.lune-builder__palette');
-  const stage = document.querySelector('#bouquetStage');
-  const arrangement = document.querySelector('#bouquetArrangement');
-  const status = document.querySelector('#bouquetStatus');
-  const orderButton = document.querySelector('#builderOrder');
-  const wrapButton = document.querySelector('#orderBouquet');
-  if (!palette || !stage || !arrangement) return;
-  const selected = [];
-
-  const svgFor = (flower) => {
-    const count = flower.petals;
-    let petals = '';
-    for (let i=0;i<count;i++) {
-      const angle = i * 360 / count;
-      const rx = flower.style === 'dahlia' ? 5 : 8;
-      const ry = flower.style === 'dahlia' ? 15 : 13;
-      petals += `<ellipse cx="40" cy="31" rx="${rx}" ry="${ry}" fill="${i%2?flower.light:flower.color}" transform="rotate(${angle} 40 40)"/>`;
-    }
-    const centers = flower.style === 'rose'
-      ? '<circle cx="40" cy="40" r="13" fill="#F4E3D8"/><circle cx="40" cy="40" r="8" fill="#D9A6AB"/><circle cx="40" cy="40" r="3" fill="#F4E3D8"/>'
-      : flower.style === 'daffodil'
-        ? '<circle cx="40" cy="40" r="12" fill="#E9C780"/><circle cx="40" cy="40" r="7" fill="#F5E3B0"/>'
-        : '<circle cx="40" cy="40" r="7" fill="#EBCB91"/><circle cx="40" cy="40" r="3" fill="#F6E8D6"/>';
-    return `<svg viewBox="0 0 80 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M40 43 C38 73 46 102 39 146" fill="none" stroke="#9DAA8F" stroke-width="2.5" stroke-linecap="round"/><path d="M40 89 C27 75 19 80 26 93 C31 99 37 96 40 89Z" fill="#B7C0A9"/><path d="M42 111 C54 96 62 100 54 113 C50 118 45 116 42 111Z" fill="#AEB99F"/><g>${petals}${centers}</g></svg>`;
-  };
-
-  flowerTypes.forEach((flower) => {
-    const choice = palette.querySelector(`[data-flower="${flower.name}"]`);
-    if (choice) choice.querySelector('.lune-builder__choice-icon').innerHTML = svgFor(flower);
-  });
-
-  const addFlower = (name, x, y) => {
-    const flower = flowerTypes.find((item) => item.name === name);
-    if (!flower) return;
-    const rect = stage.getBoundingClientRect();
-    const px = Math.max(38, Math.min(rect.width - 38, x));
-    const py = Math.max(64, Math.min(rect.height - 65, y));
-    const item = document.createElement('span');
-    item.className = 'lune-builder-flower';
-    item.innerHTML = svgFor(flower);
-    item.style.left = `${px}px`;
-    item.style.top = `${py}px`;
-    item.style.zIndex = String(2 + Math.round(py));
-    arrangement.append(item);
-    selected.push(name);
-    if (status) status.textContent = `В букете цветов: ${selected.length} · ${selected.join(', ')}`;
-  };
-
-  let pointer = null;
-  let ghost = null;
-  let didDrag = false;
-  palette.querySelectorAll('[data-flower]').forEach((choice) => {
-    const name = choice.dataset.flower;
-    choice.addEventListener('pointerdown', (event) => {
-      if (event.button !== 0 && event.pointerType === 'mouse') return;
-      pointer = { id: event.pointerId, name, x: event.clientX, y: event.clientY };
-      didDrag = false;
-      choice.setPointerCapture?.(event.pointerId);
-    });
-    choice.addEventListener('pointermove', (event) => {
-      if (!pointer || pointer.id !== event.pointerId) return;
-      if (!ghost && Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)>8) {
-        didDrag = true;
-        ghost = document.createElement('div');
-        ghost.className = 'lune-builder__ghost';
-        ghost.innerHTML = svgFor(flowerTypes.find((item) => item.name === name));
-        document.body.append(ghost);
-      }
-      if (ghost) {
-        ghost.style.left = `${event.clientX}px`;
-        ghost.style.top = `${event.clientY}px`;
-      }
-    });
-    const finish = (event) => {
-      if (!pointer || pointer.id !== event.pointerId) return;
-      if (ghost) {
-        const rect = stage.getBoundingClientRect();
-        if (event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom) {
-          addFlower(name, event.clientX-rect.left, event.clientY-rect.top);
-        }
-        ghost.remove();
-        ghost = null;
-      }
-      pointer = null;
-      setTimeout(() => {
-  const flowerTypes = [
-    { name: 'Роза', slot: 0 },
-    { name: 'Георгин', slot: 1 },
-    { name: 'Ранункулюс', slot: 2 },
-    { name: 'Нарцисс', slot: 3 },
-    { name: 'Гортензия', slot: 4 },
-    { name: 'Лизиантус', slot: 5 }
+    { name: 'Роза' },
+    { name: 'Георгин' },
+    { name: 'Ранункулюс' },
+    { name: 'Нарцисс' },
+    { name: 'Гортензия' },
+    { name: 'Лизиантус' }
   ];
   const palette = document.querySelector('.lune-builder__palette');
   const stage = document.querySelector('#bouquetStage');
@@ -320,16 +227,12 @@ if (luneAboutVideo) {
   const selected = [];
 
   const addFlower = (name, x, y) => {
-    const flower = flowerTypes.find((item) => item.name === name);
-    if (!flower) return;
     const rect = stage.getBoundingClientRect();
-    const px = Math.max(39, Math.min(rect.width - 39, x));
-    const py = Math.max(58, Math.min(rect.height - 58, y));
     const item = document.createElement('span');
     item.className = 'lune-builder-flower';
-    item.dataset.flower = flower.name;
-    item.style.left = `${px}px`;
-    item.style.top = `${py}px`;
+    item.dataset.flower = name;
+    item.style.left = `${Math.max(39, Math.min(rect.width - 39, x))}px`;
+    item.style.top = `${Math.max(58, Math.min(rect.height - 58, y))}px`;
     arrangement.append(item);
     selected.push(name);
     if (status) status.textContent = `В букете цветов: ${selected.length} · ${selected.join(', ')}`;
@@ -339,52 +242,52 @@ if (luneAboutVideo) {
   let ghost = null;
   let didDrag = false;
   palette.querySelectorAll('[data-flower]').forEach((choice) => {
-    const name = choice.dataset.flower;
     choice.addEventListener('pointerdown', (event) => {
       if (event.button !== 0 && event.pointerType === 'mouse') return;
-      pointer = { id: event.pointerId, name, x: event.clientX, y: event.clientY };
+      pointer = { id: event.pointerId, name: choice.dataset.flower, x: event.clientX, y: event.clientY };
       didDrag = false;
       choice.setPointerCapture?.(event.pointerId);
     });
-    choice.addEventListener('pointermove', (event) => {
-      if (!pointer || pointer.id !== event.pointerId) return;
-      if (!ghost && Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)>8) {
-        didDrag = true;
-        ghost = document.createElement('div');
-        ghost.className = 'lune-builder__ghost lune-builder-flower';
-        ghost.dataset.flower = name;
-        document.body.append(ghost);
-      }
-      if (ghost) {
-        ghost.style.left = `${event.clientX}px`;
-        ghost.style.top = `${event.clientY}px`;
-      }
-    });
-    const finish = (event) => {
-      if (!pointer || pointer.id !== event.pointerId) return;
-      if (ghost) {
-        const rect = stage.getBoundingClientRect();
-        if (event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom) {
-          addFlower(name, event.clientX-rect.left, event.clientY-rect.top);
-        }
-        ghost.remove();
-        ghost = null;
-      }
-      pointer = null;
-      setTimeout(() => { didDrag = false; }, 0);
-    };
-    choice.addEventListener('pointerup', finish);
-    choice.addEventListener('pointercancel', finish);
     choice.addEventListener('click', () => {
       if (didDrag) return;
-      addFlower(name, stage.clientWidth/2 + (Math.random()-.5)*95, Math.max(70,stage.clientHeight*.47 + (Math.random()-.5)*45));
+      addFlower(choice.dataset.flower, stage.clientWidth / 2 + (Math.random() - .5) * 90, stage.clientHeight * .42 + (Math.random() - .5) * 36);
     });
   });
 
+  document.addEventListener('pointermove', (event) => {
+    if (!pointer || pointer.id !== event.pointerId) return;
+    if (!ghost && Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) > 8) {
+      didDrag = true;
+      ghost = document.createElement('div');
+      ghost.className = 'lune-builder__ghost lune-builder-flower';
+      ghost.dataset.flower = pointer.name;
+      document.body.append(ghost);
+    }
+    if (ghost) {
+      ghost.style.left = `${event.clientX}px`;
+      ghost.style.top = `${event.clientY}px`;
+    }
+  });
+
+  const finishDrag = (event) => {
+    if (!pointer || pointer.id !== event.pointerId) return;
+    if (ghost) {
+      const rect = stage.getBoundingClientRect();
+      if (event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom) {
+        addFlower(pointer.name, event.clientX - rect.left, event.clientY - rect.top);
+      }
+      ghost.remove();
+      ghost = null;
+    }
+    pointer = null;
+    setTimeout(() => { didDrag = false; }, 0);
+  };
+  document.addEventListener('pointerup', finishDrag);
+  document.addEventListener('pointercancel', finishDrag);
+
   orderButton?.addEventListener('click', () => {
-    const selectedNames = [...new Set(selected)];
-    const description = selectedNames.length ? `Индивидуальный букет: ${selectedNames.join(', ')}` : 'Индивидуальный букет';
-    if (bouquetField) bouquetField.value = description;
+    const names = [...new Set(selected)];
+    if (bouquetField) bouquetField.value = names.length ? `Индивидуальный букет: ${names.join(', ')}` : 'Индивидуальный букет';
     const title = document.querySelector('#orderTitle');
     const text = document.querySelector('#orderDescription');
     if (title) title.textContent = 'Собрать индивидуальный заказ';
