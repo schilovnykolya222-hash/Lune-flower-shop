@@ -1717,3 +1717,10 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   background-color: var(--lune-cta-hover);
   border-color: var(--lune-cta-hover);
 }
+
+
+/* Keep the three custom-order chips in the site's base background color */
+.lune-custom__details li {
+  background-color: var(--lune-bg) !important;
+  border-color: var(--lune-bg) !important;
+}
