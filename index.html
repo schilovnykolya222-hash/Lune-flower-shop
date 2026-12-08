@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=custom-buttons-site-background-20261208">
+  <link rel="stylesheet" href="styles.css?v=custom-preference-inputs-20261208">
 </head>
 <body>
   <header class="lune-header" id="top">
@@ -151,11 +151,25 @@
       <div class="lune-custom__inner">
         <h2 id="customTitle">Мы собираем ваши ощущения</h2>
         <p class="lune-custom__text">Расскажите, кому предназначен букет и к какому событию. Мы подберём букет.</p>
-        <ul class="lune-custom__details" aria-label="Что учтём при создании букета">
-          <li>Повод и адресат</li>
-          <li>Любимые оттенки</li>
-          <li>Настроение композиции</li>
-        </ul>
+        <div class="lune-custom__details" role="group" aria-label="Пожелания к букету">
+          <button type="button" class="lune-custom__field-button" data-custom-field-toggle aria-expanded="false" aria-controls="customFieldOccasion">Повод и адресат</button>
+          <button type="button" class="lune-custom__field-button" data-custom-field-toggle aria-expanded="false" aria-controls="customFieldShades">Любимые оттенки</button>
+          <button type="button" class="lune-custom__field-button" data-custom-field-toggle aria-expanded="false" aria-controls="customFieldMood">Настроение композиции</button>
+        </div>
+        <div class="lune-custom__fields" aria-label="Введите пожелания">
+          <label class="lune-custom__field" id="customFieldOccasion" hidden>
+            <span>Повод и адресат</span>
+            <input type="text" data-custom-value="Повод и адресат" placeholder="Например, день рождения мамы">
+          </label>
+          <label class="lune-custom__field" id="customFieldShades" hidden>
+            <span>Любимые оттенки</span>
+            <input type="text" data-custom-value="Любимые оттенки" placeholder="Например, кремовый и пудровый">
+          </label>
+          <label class="lune-custom__field" id="customFieldMood" hidden>
+            <span>Настроение композиции</span>
+            <input type="text" data-custom-value="Настроение композиции" placeholder="Например, нежный и воздушный">
+          </label>
+        </div>
         <button type="button" class="lune-button lune-custom__action" data-order="Индивидуальный букет">Обсудить букет</button>
       </div>
     </section>
@@ -248,7 +262,7 @@
         <label>Телефон для связи<input name="phone" type="tel" autocomplete="tel" required placeholder="+375 (__) ___-__-__"></label>
         <label>Для кого букет<input name="recipient" required placeholder="Например, для мамы"></label>
         <label>К какой дате нужен букет<input name="date" id="orderDate" type="date" required></label>
-        <label class="lune-order-form__wide">Пожелания<textarea name="wishes" rows="2" placeholder="Повод, оттенки или детали"></textarea></label>
+        <label class="lune-order-form__wide">Пожелания<textarea name="wishes" id="orderWishes" rows="2" placeholder="Повод, оттенки или детали"></textarea></label>
         <button class="lune-button lune-order-form__submit" type="submit">Заказать</button>
       </form>
     </div>
@@ -289,7 +303,7 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=lune-contact-header-20261208" defer></script>
+  <script src="app.js?v=custom-preference-inputs-20261208" defer></script>
 </body>
 </html>
 

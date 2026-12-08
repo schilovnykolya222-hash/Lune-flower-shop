@@ -8,6 +8,23 @@ const productDialog = document.querySelector('#productDialog');
 const successDialog = document.querySelector('#successDialog');
 const orderForm = document.querySelector('#orderForm');
 let currentOrder = '';
+const customFieldButtons = [...document.querySelectorAll('[data-custom-field-toggle]')];
+const customPreferenceInputs = [...document.querySelectorAll('[data-custom-value]')];
+const collectCustomPreferences = () => customPreferenceInputs
+  .map((input) => input.value.trim() ? `${input.dataset.customValue}: ${input.value.trim()}` : '')
+  .filter(Boolean)
+  .join('\n');
+
+customFieldButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const field = document.getElementById(button.getAttribute('aria-controls'));
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    if (!field) return;
+    field.hidden = expanded;
+    button.setAttribute('aria-expanded', String(!expanded));
+    if (!expanded) field.querySelector('input')?.focus();
+  });
+});
 
 const openOrderDialog = (bouquet = '') => {
   currentOrder = bouquet;
@@ -16,6 +33,8 @@ const openOrderDialog = (bouquet = '') => {
   orderDescription.textContent = bouquet
     ? `Вы выбрали «${bouquet}». Заполните данные, и мы уточним состав и детали.`
     : 'Оставьте контакты и пожелания — мы поможем подобрать букет и уточним детали.';
+  const wishes = document.querySelector('#orderWishes');
+  if (wishes) wishes.value = bouquet === 'Индивидуальный букет' ? collectCustomPreferences() : '';
   orderDialog.showModal();
 };
 
@@ -48,6 +67,12 @@ orderForm?.addEventListener('submit', (event) => {
   orderDialog.close();
   successDialog.showModal();
   orderForm.reset();
+  customPreferenceInputs.forEach((input) => { input.value = ''; });
+  customFieldButtons.forEach((button) => {
+    button.setAttribute('aria-expanded', 'false');
+    const field = document.getElementById(button.getAttribute('aria-controls'));
+    if (field) field.hidden = true;
+  });
 });
 
 const orderDate = document.querySelector('#orderDate');
