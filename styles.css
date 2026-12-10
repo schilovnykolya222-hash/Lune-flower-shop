@@ -2153,7 +2153,7 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 /* Natural paper texture across the unique gift delivery block */
 .lune-delivery {
   background-color: #F7F2E8;
-  background-image: url("assets/delivery-paper-texture.png");
+  background-image: url("assets/delivery-paper-texture-enhanced.png");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
