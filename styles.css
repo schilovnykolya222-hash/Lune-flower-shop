@@ -2884,3 +2884,79 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   background-color: transparent !important;
   background-image: none !important;
 }
+
+
+/* Compact the experience section, remove its white panels, and keep CTA in the site palette */
+#custom {
+  display: block !important;
+  width: min(calc(100% - var(--lune-space) * 2), 820px) !important;
+  margin: 0 auto !important;
+  padding: 14px 0 24px !important;
+  background: var(--lune-bg) !important;
+  background-color: var(--lune-bg) !important;
+  background-image: none !important;
+}
+#custom .lune-custom__inner {
+  display: flex !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  background: transparent !important;
+}
+#custom .lune-custom__content,
+#custom .lune-custom__video-block,
+#custom .lune-custom__video {
+  background: var(--lune-bg) !important;
+  background-color: var(--lune-bg) !important;
+  background-image: none !important;
+}
+#custom .lune-custom__content {
+  position: sticky;
+  top: 70px;
+  width: 100% !important;
+  max-height: calc(100svh - 82px);
+  margin: 0 auto 8px !important;
+  padding: 0 !important;
+}
+#custom .lune-custom__content .lune-custom__intro {
+  width: min(100%, 680px);
+  margin: 0 auto 10px !important;
+}
+#custom .lune-custom__video-block {
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+#custom .lune-custom__video-block .lune-custom__video {
+  width: min(100%, 560px) !important;
+  aspect-ratio: 1 / 1 !important;
+  margin: 0 auto !important;
+}
+#custom .lune-custom__action {
+  min-height: 46px;
+  padding-inline: 26px;
+  border-color: var(--lune-cta) !important;
+  background: var(--lune-cta) !important;
+  color: var(--lune-ink) !important;
+}
+#custom .lune-custom__action:hover {
+  border-color: var(--lune-cta-hover) !important;
+  background: var(--lune-cta-hover) !important;
+}
+@media (max-width: 760px) {
+  #custom {
+    width: calc(100% - var(--lune-space) * 2) !important;
+    padding: 10px 0 20px !important;
+  }
+  #custom .lune-custom__content {
+    top: 62px;
+    max-height: calc(100svh - 70px);
+    margin-bottom: 6px !important;
+  }
+  #custom .lune-custom__video-block .lune-custom__video {
+    width: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+  }
+}
