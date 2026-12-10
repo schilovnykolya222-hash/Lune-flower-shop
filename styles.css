@@ -2241,3 +2241,26 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   width: min(100%, 420px);
   min-height: 54px;
 }
+
+
+/* Pin the FAQ heading to the upper-left corner of its section */
+.lune-faq {
+  align-items: start;
+  padding-top: 0;
+}
+.lune-faq__intro {
+  align-self: start;
+  justify-self: start;
+  align-items: flex-start;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+.lune-faq__intro h2 {
+  margin: 0;
+  text-align: left;
+}
+@media (max-width: 760px) {
+  .lune-faq { padding-top: 0; }
+}
