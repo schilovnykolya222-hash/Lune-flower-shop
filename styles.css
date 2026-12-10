@@ -2488,3 +2488,34 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   .lune-custom__text { font-size: 13px; }
   .lune-custom__video { aspect-ratio: 16 / 9; }
 }
+
+
+/* Scroll reveal for the experience copy; the revealed state persists while video loads */
+.lune-custom__intro > h2,
+.lune-custom__intro > .lune-custom__text,
+.lune-custom__intro > .lune-custom__action {
+  transition: opacity .95s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1);
+}
+.lune-custom__intro.is-reveal-pending > h2,
+.lune-custom__intro.is-reveal-pending > .lune-custom__text,
+.lune-custom__intro.is-reveal-pending > .lune-custom__action {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.lune-custom__intro.is-revealed > h2,
+.lune-custom__intro.is-revealed > .lune-custom__text,
+.lune-custom__intro.is-revealed > .lune-custom__action {
+  opacity: 1;
+  transform: translateY(0);
+}
+.lune-custom__intro > .lune-custom__text { transition-delay: .22s; }
+.lune-custom__intro > .lune-custom__action { transition-delay: .42s; }
+@media (prefers-reduced-motion: reduce) {
+  .lune-custom__intro > h2,
+  .lune-custom__intro > .lune-custom__text,
+  .lune-custom__intro > .lune-custom__action {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
