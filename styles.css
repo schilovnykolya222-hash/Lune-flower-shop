@@ -2190,3 +2190,114 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   transition: transform .2s ease;
 }
 .lune-delivery__cta:hover span { transform: translateX(3px); }
+
+
+/* Contact section: airy floral composition revealed one flower at a time */
+.lune-contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.lune-contact__inner {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+.lune-contact__cta {
+  display: inline-flex;
+  width: min(100%, 260px);
+  margin: 24px auto 0;
+  gap: 0;
+}
+.lune-contact__flowers {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lune-contact__flower {
+  position: absolute;
+  display: block;
+  width: clamp(150px, 20vw, 270px);
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transform: translate3d(0, 46px, 0) scale(.96) rotate(var(--flower-angle, 0deg));
+  transition: opacity 1.8s ease var(--contact-flower-delay, 0ms),
+              transform 2.2s cubic-bezier(.22, 1, .36, 1) var(--contact-flower-delay, 0ms);
+}
+.lune-contact__flower--one {
+  left: -3%;
+  bottom: -19%;
+  width: clamp(170px, 23vw, 300px);
+  --flower-angle: -10deg;
+}
+.lune-contact__flower--two {
+  left: 18%;
+  bottom: -28%;
+  width: clamp(130px, 16vw, 220px);
+  --flower-angle: -5deg;
+}
+.lune-contact__flower--three {
+  right: -2%;
+  bottom: -20%;
+  width: clamp(150px, 21vw, 280px);
+  --flower-angle: 12deg;
+}
+.lune-contact__flower--four {
+  right: 18%;
+  bottom: -25%;
+  width: clamp(120px, 15vw, 205px);
+  --flower-angle: 7deg;
+}
+.lune-contact__flower--five {
+  right: 3%;
+  top: 1%;
+  width: clamp(120px, 15vw, 205px);
+  --flower-angle: 16deg;
+}
+.lune-contact.is-visible .lune-contact__flower {
+  opacity: .94;
+  transform: translate3d(0, 0, 0) scale(1) rotate(var(--flower-angle, 0deg));
+}
+@media (max-width: 760px) {
+  .lune-contact {
+    padding: 64px 20px 92px;
+  }
+  .lune-contact__inner { width: min(100%, 430px); }
+  .lune-contact__flowers { inset: 0; }
+  .lune-contact__flower--one {
+    left: -20%;
+    bottom: -6%;
+    width: clamp(150px, 44vw, 205px);
+  }
+  .lune-contact__flower--two {
+    left: 4%;
+    bottom: -17%;
+    width: clamp(120px, 35vw, 165px);
+  }
+  .lune-contact__flower--three {
+    right: -21%;
+    bottom: -5%;
+    width: clamp(150px, 43vw, 200px);
+  }
+  .lune-contact__flower--four {
+    right: 3%;
+    bottom: -16%;
+    width: clamp(115px, 33vw, 155px);
+  }
+  .lune-contact__flower--five {
+    right: -9%;
+    top: 0;
+    width: clamp(105px, 30vw, 145px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lune-contact__flower {
+    transition-duration: .01ms;
+    transition-delay: 0ms;
+  }
+}
