@@ -2339,4 +2339,7 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 
 
 /* Keep the contact description readable over the photograph */
-.lune-contact > p:not(.lune-eyebrow) { color: #514743; }
+.lune-contact > p:not(.lune-eyebrow) {
+  color: #342D29;
+  font-weight: 500;
+}
