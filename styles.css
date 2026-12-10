@@ -2624,3 +2624,10 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   background: transparent;
 }
 .lune-custom__video { background: transparent; }
+
+
+/* Tone down the rosy tint of the experience panels */
+.lune-custom__content,
+.lune-custom__video-block {
+  background: #FCFAF8;
+}
