@@ -2631,3 +2631,11 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 .lune-custom__video-block {
   background: #FCFAF8;
 }
+
+
+/* Match both experience panels exactly to the site background */
+.lune-custom__content,
+.lune-custom__video-block,
+.lune-custom__video {
+  background: var(--lune-bg);
+}
