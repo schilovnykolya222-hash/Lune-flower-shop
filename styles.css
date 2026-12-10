@@ -2537,3 +2537,25 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   .lune-custom__intro { margin-bottom: 20px; }
   .lune-custom__actions { margin-bottom: 24px; }
 }
+
+
+/* Group the experience heading, description, and CTA in a panel above the video */
+.lune-custom__content {
+  width: min(100%, 560px);
+  margin: 0 auto clamp(28px, 5vw, 58px);
+  padding: clamp(24px, 4vw, 40px);
+  background: var(--lune-cta);
+}
+.lune-custom__content .lune-custom__intro {
+  width: min(100%, 360px);
+  margin: 0 auto 22px;
+}
+.lune-custom__content .lune-custom__actions { margin: 0; }
+@media (max-width: 760px) {
+  .lune-custom__content {
+    width: 100%;
+    margin-bottom: 24px;
+    padding: 22px 18px;
+  }
+  .lune-custom__content .lune-custom__intro { margin-bottom: 18px; }
+}
