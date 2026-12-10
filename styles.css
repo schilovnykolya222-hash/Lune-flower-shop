@@ -2338,27 +2338,9 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 }
 
 
-/* A translucent ivory text panel keeps the contact copy readable over the photo */
-.lune-contact__copy {
-  width: min(100%, 900px);
-  margin: 0 auto;
-  padding: clamp(20px, 3.2vw, 36px);
-  background: rgba(250, 247, 244, .72);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+/* Keep contact text directly over the photograph with a subtle light halo */
+.lune-contact h2,
+.lune-contact > p:not(.lune-eyebrow) {
+  text-shadow: 0 1px 6px rgba(250, 247, 244, .86);
 }
-.lune-contact__copy > p {
-  max-width: 58ch;
-  margin: 18px auto 0;
-  color: #514743;
-  font-size: 15px;
-  line-height: 1.7;
-}
-@media (max-width: 760px) {
-  .lune-contact__copy {
-    padding: 20px 16px;
-    background: rgba(250, 247, 244, .78);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-  }
-}
+.lune-contact > p:not(.lune-eyebrow) { color: #514743; }
