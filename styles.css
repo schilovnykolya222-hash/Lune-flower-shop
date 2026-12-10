@@ -2067,10 +2067,12 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   .lune-steps__list article { opacity: 1; transform: none; transition: none; }
 }
 
-/* Make the three value cards unfold more slowly on hover */
-#about .lune-values-showcase__grid { transition-duration: 1.9s; }
-#about .lune-value-card__image img { transition-duration: 1.7s, .9s; }
-#about .lune-value-card__description { transition-duration: 1.25s, 1.35s; }
+/* Slower, smooth reveal of the three value cards on hover */
+#about .lune-values-showcase__grid { transition-duration: 2.8s; }
+#about .lune-value-card { transition-duration: 1.25s, 1.25s; }
+#about .lune-value-card__title { transition-duration: 1.5s; }
+#about .lune-value-card__image img { transition-duration: 2.5s, 1s; }
+#about .lune-value-card__description { transition-duration: 1.8s, 2s; }
 @media (prefers-reduced-motion: reduce) {
   #about .lune-values-showcase__grid,
   #about .lune-value-card,
