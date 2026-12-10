@@ -2092,3 +2092,8 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 .lune-steps__photo-title h2 {
   text-shadow: 0 1px 8px rgba(245, 241, 238, .6);
 }
+
+
+/* Center the flowers in the order photo and remove the colored steps panel */
+.lune-steps__photo > img { object-position: center center; }
+.lune-steps__content { background: transparent; }
