@@ -2366,3 +2366,27 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   padding-inline: 20px;
   white-space: nowrap;
 }
+
+
+/* Keep the homepage CTA inside the colored copy panel */
+.lune-hero__copy .lune-button {
+  position: static;
+  left: auto;
+  bottom: auto;
+  align-self: center;
+  width: min(100%, 220px);
+  min-width: 180px;
+  min-height: 48px;
+  margin: 22px auto 0;
+  padding-inline: 20px;
+  transform: none;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .lune-hero__copy {
+    aspect-ratio: auto;
+    min-height: 0;
+    padding: 28px 22px;
+  }
+  .lune-hero__copy .lune-button { margin-top: 20px; }
+}
