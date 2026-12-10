@@ -2309,3 +2309,19 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     white-space: normal;
   }
 }
+
+
+/* Horizontal bouquet photograph behind the contact block copy */
+.lune-contact {
+  background-color: #F3EEE8;
+  background-image: linear-gradient(rgba(250, 247, 244, .68), rgba(250, 247, 244, .68)), url("assets/contact-bouquets.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+@media (max-width: 760px) {
+  .lune-contact {
+    background-image: linear-gradient(rgba(250, 247, 244, .76), rgba(250, 247, 244, .76)), url("assets/contact-bouquets.jpg");
+    background-position: center;
+  }
+}
