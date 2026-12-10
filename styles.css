@@ -2301,3 +2301,18 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     transition-delay: 0ms;
   }
 }
+
+
+/* Center the hero eyebrow and headline in the text panel */
+.lune-hero__copy {
+  align-items: center;
+  text-align: center;
+}
+.lune-hero__copy .lune-eyebrow,
+.lune-hero__copy h1 {
+  margin-inline: auto;
+  text-align: center;
+}
+.lune-hero__copy .lune-button {
+  align-self: center;
+}
