@@ -2868,3 +2868,19 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   }
   #custom .lune-custom__content .lune-custom__action { min-height: 42px; }
 }
+
+
+/* Remove the white inner cards; let the site background show through */
+#custom {
+  background: var(--lune-bg) !important;
+  background-color: var(--lune-bg) !important;
+  background-image: none !important;
+}
+#custom .lune-custom__inner,
+#custom .lune-custom__content,
+#custom .lune-custom__video-block,
+#custom .lune-custom__video {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
