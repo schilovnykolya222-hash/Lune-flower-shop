@@ -2559,3 +2559,19 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   }
   .lune-custom__content .lune-custom__intro { margin-bottom: 18px; }
 }
+
+
+/* Give the experience video its own framed block below the copy panel */
+.lune-custom__video-block {
+  width: min(100%, 1140px);
+  margin: 0 auto;
+  padding: clamp(12px, 2vw, 22px);
+  background: #F4EFEA;
+}
+.lune-custom__video-block .lune-custom__video {
+  width: 100%;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .lune-custom__video-block { padding: 10px; }
+}
