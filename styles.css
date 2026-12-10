@@ -1846,3 +1846,36 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   .lune-product-dialog__gallery-label { margin-top: 10px; }
   .lune-product-dialog__copy h2 { font-size: clamp(30px, 8vw, 40px); }
 }
+
+
+/* Slow, fluid hover and tap expansion in the bouquet values section */
+#about .lune-values-showcase__grid {
+  transition: grid-template-columns 1.35s cubic-bezier(.22, 1, .36, 1);
+}
+#about .lune-value-card {
+  transition: box-shadow .8s cubic-bezier(.22, 1, .36, 1), background-color .8s ease;
+}
+#about .lune-value-card__title {
+  transition: font-size .9s cubic-bezier(.22, 1, .36, 1);
+}
+#about .lune-value-card__image img {
+  transition: transform 1.2s cubic-bezier(.22, 1, .36, 1), filter .9s ease;
+}
+#about .lune-value-card__description {
+  transition: opacity .7s ease .06s, transform .9s cubic-bezier(.22, 1, .36, 1);
+}
+@media (max-width: 700px) {
+  #about .lune-values-showcase__grid:has(.lune-value-card.is-active) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .lune-values-showcase__grid,
+  #about .lune-value-card,
+  #about .lune-value-card__title,
+  #about .lune-value-card__image img,
+  #about .lune-value-card__description {
+    transition-duration: .01ms;
+    transition-delay: 0s;
+  }
+}
