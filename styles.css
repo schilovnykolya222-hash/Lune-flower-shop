@@ -2316,3 +2316,98 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 .lune-hero__copy .lune-button {
   align-self: center;
 }
+
+
+/* Let the cutout flowers rise from the footer and keep the last surfaces seamless */
+.lune-contact {
+  z-index: 2;
+  overflow: visible;
+  padding-bottom: clamp(190px, 21vw, 270px);
+  background: #F4EFEA;
+}
+.lune-contact__flowers { overflow: visible; }
+.lune-contact__flower {
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transform: translate3d(0, 68px, 0) scale(.96) rotate(var(--flower-angle, 0deg));
+  transition: opacity 2.2s ease var(--contact-flower-delay, 0ms),
+              transform 2.8s cubic-bezier(.22, 1, .36, 1) var(--contact-flower-delay, 0ms);
+}
+.lune-contact__flower--one {
+  left: -6%;
+  bottom: -155px;
+  width: clamp(250px, 32vw, 420px);
+  --flower-angle: -13deg;
+}
+.lune-contact__flower--two {
+  left: 16%;
+  bottom: -280px;
+  width: clamp(175px, 18vw, 240px);
+  --flower-angle: -5deg;
+}
+.lune-contact__flower--three {
+  right: -5%;
+  bottom: -245px;
+  width: clamp(230px, 28vw, 360px);
+  --flower-angle: 13deg;
+}
+.lune-contact__flower--four {
+  right: 18%;
+  bottom: -70px;
+  width: clamp(240px, 28vw, 340px);
+  --flower-angle: 6deg;
+}
+.lune-contact__flower--five {
+  right: 5%;
+  bottom: -250px;
+  top: auto;
+  width: clamp(180px, 19vw, 250px);
+  --flower-angle: 17deg;
+}
+.lune-contact.is-visible .lune-contact__flower {
+  opacity: .96;
+  transform: translate3d(0, 0, 0) scale(1) rotate(var(--flower-angle, 0deg));
+}
+.lune-footer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: none;
+  padding: 30px var(--lune-space);
+  border-top: 0;
+  background: #F4EFEA;
+}
+@media (max-width: 760px) {
+  .lune-contact { padding: 64px 20px 220px; }
+  .lune-contact__flower--one {
+    left: -20%;
+    bottom: -150px;
+    width: clamp(210px, 58vw, 300px);
+  }
+  .lune-contact__flower--two {
+    left: 0%;
+    bottom: -275px;
+    width: clamp(150px, 42vw, 220px);
+  }
+  .lune-contact__flower--three {
+    right: -22%;
+    bottom: -225px;
+    width: clamp(205px, 57vw, 295px);
+  }
+  .lune-contact__flower--four {
+    right: 1%;
+    bottom: -85px;
+    width: clamp(190px, 54vw, 280px);
+  }
+  .lune-contact__flower--five {
+    right: -12%;
+    bottom: -250px;
+    width: clamp(150px, 42vw, 220px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lune-contact__flower {
+    transition-duration: .01ms;
+    transition-delay: 0ms;
+  }
+}
