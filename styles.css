@@ -1879,3 +1879,13 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     transition-delay: 0s;
   }
 }
+
+
+/* Keep the homepage hero order button flat in every interaction state */
+.lune-hero .lune-button,
+.lune-hero .lune-button:hover,
+.lune-hero .lune-button:focus,
+.lune-hero .lune-button:focus-visible,
+.lune-hero .lune-button:active {
+  box-shadow: none;
+}
