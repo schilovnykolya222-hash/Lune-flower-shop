@@ -2160,10 +2160,19 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 }
 
 
-/* Match the delivery action to the site's filled buttons */
+/* White, narrower delivery action in the site's button style */
 .lune-delivery__cta {
+  width: fit-content;
+  max-width: 100%;
   margin-top: 26px;
+  padding-inline: 18px;
   gap: 12px;
+  background: #fff;
+  border-color: #fff;
+}
+.lune-delivery__cta:hover {
+  background: #F7F2EE;
+  border-color: #F7F2EE;
 }
 .lune-delivery__cta span {
   transition: transform .2s ease;
