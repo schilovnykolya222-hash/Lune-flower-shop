@@ -2809,3 +2809,14 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     margin-bottom: 4px;
   }
 }
+
+
+/* Remove every rose fill in the experience text/video section */
+#custom,
+#custom .lune-custom__content,
+#custom .lune-custom__video-block,
+#custom .lune-custom__video {
+  background: var(--lune-bg) !important;
+  background-color: var(--lune-bg) !important;
+  background-image: none !important;
+}
