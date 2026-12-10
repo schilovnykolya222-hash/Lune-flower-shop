@@ -2338,9 +2338,5 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 }
 
 
-/* Keep contact text directly over the photograph with a subtle light halo */
-.lune-contact h2,
-.lune-contact > p:not(.lune-eyebrow) {
-  text-shadow: 0 1px 6px rgba(250, 247, 244, .86);
-}
+/* Keep the contact description readable over the photograph */
 .lune-contact > p:not(.lune-eyebrow) { color: #514743; }
