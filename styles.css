@@ -2158,3 +2158,14 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   background-size: cover;
   background-repeat: no-repeat;
 }
+
+
+/* Match the delivery action to the site's filled buttons */
+.lune-delivery__cta {
+  margin-top: 26px;
+  gap: 12px;
+}
+.lune-delivery__cta span {
+  transition: transform .2s ease;
+}
+.lune-delivery__cta:hover span { transform: translateX(3px); }
