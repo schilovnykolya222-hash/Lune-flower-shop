@@ -275,3 +275,22 @@ valueCards.forEach((card) => {
     }
   });
 });
+
+
+/* Reveal the ordering steps as they enter the viewport */
+const orderSteps = [...document.querySelectorAll('[data-step-reveal]')];
+if ('IntersectionObserver' in window) {
+  const orderStepsObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+  orderSteps.forEach((step, index) => {
+    step.style.setProperty('--step-reveal-delay', `${index * 150}ms`);
+    orderStepsObserver.observe(step);
+  });
+} else {
+  orderSteps.forEach((step) => step.classList.add('is-visible'));
+}
