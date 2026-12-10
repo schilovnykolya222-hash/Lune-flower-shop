@@ -2440,3 +2440,16 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   }
   .lune-hero__copy .lune-button { bottom: 20px; }
 }
+
+
+/* Keep the descriptive second line at the site's regular text size */
+.lune-hero__headline-note {
+  display: block;
+  margin-top: 10px;
+  color: var(--lune-ink);
+  font-family: var(--lune-font-ui);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
