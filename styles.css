@@ -2431,3 +2431,10 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     background: rgba(244, 231, 229, .72);
   }
 }
+
+
+/* Bring the hero video closer to the site header */
+.lune-hero { padding-top: clamp(12px, 1.4vw, 18px); }
+@media (max-width: 760px) {
+  .lune-hero { padding-top: 8px; }
+}
