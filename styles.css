@@ -2080,3 +2080,15 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   #about .lune-value-card__image img,
   #about .lune-value-card__description { transition-duration: .01ms; transition-delay: 0s; }
 }
+
+
+/* Keep the order title directly over the photo without a white caption panel */
+.lune-steps__photo-title {
+  padding: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.lune-steps__photo-title h2 {
+  text-shadow: 0 1px 8px rgba(245, 241, 238, .6);
+}
