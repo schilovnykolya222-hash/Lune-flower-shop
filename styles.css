@@ -2390,3 +2390,12 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   }
   .lune-hero__copy .lune-button { margin-top: 20px; }
 }
+
+
+/* Slightly reduce the homepage headline size while retaining its hierarchy */
+.lune-hero h1 {
+  font-size: clamp(40px, 4.3vw, 58px);
+}
+@media (max-width: 760px) {
+  .lune-hero h1 { font-size: clamp(34px, 8.5vw, 42px); }
+}
