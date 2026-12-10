@@ -2385,3 +2385,49 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     transform: none;
   }
 }
+
+
+/* Extend the hero video under both homepage panels */
+.lune-hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+}
+.lune-hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  margin: 0;
+}
+.lune-hero__photo video {
+  object-position: center;
+}
+.lune-hero__copy {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  margin: 0;
+  background: rgba(244, 231, 229, .68);
+}
+@media (max-width: 760px) {
+  .lune-hero__inner {
+    display: block;
+    aspect-ratio: auto;
+    min-height: clamp(360px, 100vw, 440px);
+  }
+  .lune-hero__copy {
+    width: 100%;
+    height: auto;
+    min-height: clamp(360px, 100vw, 440px);
+    padding: 28px 20px 88px;
+    background: rgba(244, 231, 229, .72);
+  }
+}
