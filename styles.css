@@ -2616,3 +2616,11 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   .lune-custom__video-block { padding: 20px; }
   .lune-custom__video-block .lune-custom__video { aspect-ratio: 16 / 10; }
 }
+
+
+/* Remove white card fills from the experience copy and video panels */
+.lune-custom__content,
+.lune-custom__video-block {
+  background: transparent;
+}
+.lune-custom__video { background: transparent; }
