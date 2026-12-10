@@ -2356,3 +2356,13 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 }
 
 
+
+
+/* Keep the homepage order button compact so it does not split the panel */
+.lune-hero .lune-button {
+  width: min(100%, 220px);
+  min-width: 180px;
+  min-height: 48px;
+  padding-inline: 20px;
+  white-space: nowrap;
+}
