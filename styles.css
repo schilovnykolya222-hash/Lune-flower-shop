@@ -1889,3 +1889,21 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 .lune-hero .lune-button:active {
   box-shadow: none;
 }
+
+
+/* Soft staggered entry when selecting a bouquet catalog category */
+@keyframes lune-bouquet-card-enter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.lune-card.is-entering {
+  animation: lune-bouquet-card-enter .72s cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: var(--card-enter-delay, 0ms);
+}
+.lune-card__image img {
+  transition: transform .9s cubic-bezier(.22, 1, .36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lune-card.is-entering { animation: none; }
+  .lune-card__image img { transition: none; }
+}

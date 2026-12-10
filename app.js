@@ -192,8 +192,19 @@ filters.forEach((filter) => {
       item.classList.toggle('is-active', active);
       item.setAttribute('aria-pressed', String(active));
     });
+    cards.forEach((card) => card.classList.remove('is-entering'));
+    if (bouquetGrid) void bouquetGrid.offsetWidth;
+    let visibleIndex = 0;
     cards.forEach((card) => {
-      card.hidden = selected !== 'all' && card.dataset.category !== selected;
+      const show = selected === 'all' || card.dataset.category === selected;
+      card.hidden = !show;
+      if (show) {
+        card.style.setProperty('--card-enter-delay', `${visibleIndex * 90}ms`);
+        card.classList.add('is-entering');
+        visibleIndex += 1;
+      } else {
+        card.style.removeProperty('--card-enter-delay');
+      }
     });
     if (bouquetGrid) bouquetGrid.scrollTo({ left: 0, behavior: 'smooth' });
     scheduleCarouselUpdate();
