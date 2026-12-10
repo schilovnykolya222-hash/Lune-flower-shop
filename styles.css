@@ -2740,3 +2740,72 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     aspect-ratio: 16 / 9;
   }
 }
+
+
+/* Compact square video stage, site-colored background, and no text highlight */
+#custom {
+  width: 100%;
+  padding: clamp(32px, 5vw, 56px) var(--lune-space);
+  background: var(--lune-bg) !important;
+  background-color: var(--lune-bg) !important;
+}
+#custom .lune-custom__inner {
+  width: min(100%, 1100px);
+  gap: 0;
+}
+#custom .lune-custom__content {
+  position: sticky;
+  top: 76px;
+  z-index: 3;
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 18px 0;
+  background: transparent !important;
+}
+#custom .lune-custom__content .lune-custom__intro {
+  width: min(100%, 680px);
+  margin: 0 auto 14px;
+}
+#custom .lune-custom__content h2,
+#custom .lune-custom__content .lune-custom__text {
+  text-shadow: none !important;
+}
+#custom .lune-custom__video-block {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: 0;
+  background: transparent !important;
+}
+#custom .lune-custom__video-block .lune-custom__video {
+  width: min(100%, 560px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  background: transparent;
+}
+#custom .lune-custom__video video {
+  object-fit: cover;
+  object-position: center;
+}
+.lune-hero__flower {
+  display: block;
+  align-self: center;
+  width: clamp(56px, 6vw, 82px);
+  height: clamp(78px, 9vw, 118px);
+  margin: 0 auto 6px;
+  object-fit: contain;
+}
+@media (max-width: 760px) {
+  #custom { padding: 30px var(--lune-space); }
+  #custom .lune-custom__content {
+    top: 66px;
+    width: 100%;
+    padding: 12px 0;
+  }
+  #custom .lune-custom__video-block { width: 100%; }
+  #custom .lune-custom__video-block .lune-custom__video { width: min(100%, 560px); }
+  .lune-hero__flower {
+    width: 54px;
+    height: 76px;
+    margin-bottom: 4px;
+  }
+}
