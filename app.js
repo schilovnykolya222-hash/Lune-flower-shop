@@ -250,3 +250,23 @@ if ('IntersectionObserver' in window) {
 }
 
 
+
+
+/* Reveal the experience heading and copy once when the section enters the viewport */
+const experienceIntro = document.querySelector('[data-experience-reveal]');
+if (experienceIntro) {
+  if ('IntersectionObserver' in window) {
+    experienceIntro.classList.add('is-reveal-pending');
+    const experienceIntroObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        experienceIntro.classList.remove('is-reveal-pending');
+        experienceIntro.classList.add('is-revealed');
+        observer.unobserve(experienceIntro);
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    experienceIntroObserver.observe(experienceIntro);
+  } else {
+    experienceIntro.classList.add('is-revealed');
+  }
+}
