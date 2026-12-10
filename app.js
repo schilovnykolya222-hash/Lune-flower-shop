@@ -211,37 +211,6 @@ filters.forEach((filter) => {
   });
 });
 
-document.querySelectorAll('.lune-faq details').forEach((item) => {
-  const summary = item.querySelector('summary');
-  let openedByHover = false;
-  let pinnedOpen = false;
-  item.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse' && !item.open) {
-      item.open = true;
-      openedByHover = true;
-    }
-  });
-  item.addEventListener('pointerleave', () => {
-    if (openedByHover && !pinnedOpen) item.open = false;
-    openedByHover = false;
-  });
-  summary?.addEventListener('click', (event) => {
-    if (openedByHover) {
-      event.preventDefault();
-      pinnedOpen = true;
-      openedByHover = false;
-      return;
-    }
-    if (pinnedOpen) {
-      event.preventDefault();
-      pinnedOpen = false;
-      item.open = false;
-      return;
-    }
-    requestAnimationFrame(() => { pinnedOpen = item.open; });
-  });
-});
-
 [orderDialog, productDialog, successDialog, infoDialog].forEach((dialog) => {
   dialog?.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
