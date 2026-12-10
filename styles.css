@@ -2411,3 +2411,32 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     transition-delay: 0ms;
   }
 }
+
+
+/* Center the homepage title in its panel while keeping the CTA at the bottom */
+.lune-hero__copy {
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.lune-hero__copy .lune-eyebrow,
+.lune-hero__copy h1 {
+  width: 100%;
+  margin-inline: auto;
+  text-align: center;
+}
+.lune-hero__copy .lune-button {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(24px, 3.8vw, 48px);
+  margin: 0;
+  transform: translateX(-50%);
+}
+@media (max-width: 760px) {
+  .lune-hero__copy {
+    min-height: 330px;
+    padding: 28px 20px 88px;
+  }
+  .lune-hero__copy .lune-button { bottom: 20px; }
+}
