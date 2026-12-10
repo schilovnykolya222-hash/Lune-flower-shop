@@ -2150,15 +2150,27 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 }
 
 
-/* Natural paper texture across the unique gift delivery block */
+/* Use the site's plain background in the delivery block */
 .lune-delivery {
-  background-color: #F7F2E8;
-  background-image: url("assets/delivery-paper-texture-enhanced.png");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+  background-color: #F4EFEA;
+  background-image: none;
 }
 
+/* Place the FAQ title at the upper-left edge of its block */
+.lune-faq__intro {
+  align-self: start;
+  justify-self: start;
+}
+.lune-faq__intro h2 {
+  margin: 0;
+  text-align: left;
+}
+@media (min-width: 761px) {
+  .lune-faq {
+    transform: none;
+    padding-top: clamp(28px, 3.5vw, 48px);
+  }
+}
 
 /* White, narrower delivery action in the site's button style */
 .lune-delivery__cta {
