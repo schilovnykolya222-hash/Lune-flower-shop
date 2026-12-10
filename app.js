@@ -266,3 +266,21 @@ if ('IntersectionObserver' in window) {
 } else {
   orderRevealItems.forEach((item) => item.classList.add('is-visible'));
 }
+
+
+const contactSection = document.querySelector('#contacts');
+if (contactSection) {
+  if ('IntersectionObserver' in window) {
+    const contactFlowerObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          contactSection.classList.add('is-visible');
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    contactFlowerObserver.observe(contactSection);
+  } else {
+    contactSection.classList.add('is-visible');
+  }
+}
