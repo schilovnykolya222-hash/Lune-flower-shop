@@ -277,8 +277,10 @@ valueCards.forEach((card) => {
 });
 
 
-/* Reveal the ordering steps as they enter the viewport */
+/* Reveal the title first, then the order steps one by one on scroll */
+const orderStepsTitle = document.querySelector('[data-step-title]');
 const orderSteps = [...document.querySelectorAll('[data-step-reveal]')];
+const orderRevealItems = [orderStepsTitle, ...orderSteps].filter(Boolean);
 if ('IntersectionObserver' in window) {
   const orderStepsObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
@@ -287,10 +289,11 @@ if ('IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     });
   }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
-  orderSteps.forEach((step, index) => {
-    step.style.setProperty('--step-reveal-delay', `${index * 750}ms`);
-    orderStepsObserver.observe(step);
+  orderRevealItems.forEach((item, index) => {
+    const delay = index === 0 ? 0 : 1450 + (index - 1) * 1150;
+    item.style.setProperty('--step-reveal-delay', `${delay}ms`);
+    orderStepsObserver.observe(item);
   });
 } else {
-  orderSteps.forEach((step) => step.classList.add('is-visible'));
+  orderRevealItems.forEach((item) => item.classList.add('is-visible'));
 }

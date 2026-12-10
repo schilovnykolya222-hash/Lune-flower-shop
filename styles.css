@@ -2097,3 +2097,54 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 /* Center the flowers in the order photo and remove the colored steps panel */
 .lune-steps__photo > img { object-position: center center; }
 .lune-steps__content { background: transparent; }
+
+
+/* Reveal the order heading before its steps and anchor the homepage CTA low */
+.lune-steps__content {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+}
+.lune-steps__content > h2[data-step-title] {
+  margin: 0 0 clamp(16px, 2vw, 24px);
+  text-align: left;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.05;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 1.15s ease var(--step-reveal-delay, 0ms),
+              transform 1.3s cubic-bezier(.22, 1, .36, 1) var(--step-reveal-delay, 0ms);
+}
+.lune-steps__content > h2[data-step-title].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.lune-steps__list { flex: 1 1 auto; }
+@media (max-width: 760px) {
+  .lune-steps__content > h2[data-step-title] {
+    margin-bottom: 14px;
+    font-size: clamp(26px, 7vw, 34px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lune-steps__content > h2[data-step-title] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Put the homepage order button at the bottom of its square and make it longer */
+.lune-hero .lune-button {
+  align-self: center;
+  width: min(100%, 420px);
+  min-height: 54px;
+  margin: auto auto 0;
+}
+@media (max-width: 760px) {
+  .lune-hero .lune-button {
+    width: min(100%, 420px);
+    min-height: 54px;
+    margin: auto auto 0;
+  }
+}
