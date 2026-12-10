@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=experience-original-video-20261209">
+  <link rel="stylesheet" href="styles.css?v=hero-and-product-gallery-20261210">
 </head>
 <body>
   <header class="lune-header" id="top">
@@ -38,7 +38,7 @@
       <div class="lune-hero__inner">
         <div class="lune-hero__copy">
           <p class="lune-eyebrow">Цветочная мастерская Lune</p>
-          <h1 id="heroTitle">Lune — цветы,<br class="desktop-break"> которые хочется подарить</h1>
+          <h1 id="heroTitle">Цветы,<br class="desktop-break"> которые хочется подарить</h1>
           <button class="lune-button" type="button" data-order="">Сделать заказ</button>
         </div>
         <div class="lune-hero__photo">
@@ -282,9 +282,14 @@
     <div class="lune-dialog__inner">
       <button class="lune-dialog__close" type="button" aria-label="Закрыть окно" data-dialog-close>Закрыть</button>
       <div class="lune-product-dialog__layout">
-        <div class="lune-product-dialog__photo"><img id="productImage" src="" alt=""></div>
+        <div class="lune-product-dialog__gallery">
+          <div class="lune-product-dialog__photo"><img id="productImage" src="" alt=""></div>
+          <div class="lune-product-dialog__gallery-label">Другие букеты</div>
+          <div class="lune-product-dialog__thumbnails" id="productGalleryThumbs" aria-label="Фотографии букетов"></div>
+        </div>
         <div class="lune-product-dialog__copy">
           <h2 id="productTitle"></h2>
+          <p class="lune-product-dialog__description" id="productDescription"></p>
           <h3>Состав букета</h3>
           <p class="lune-product-dialog__composition" id="productComposition"></p>
           <p class="lune-card__price" id="productPrice"></p>

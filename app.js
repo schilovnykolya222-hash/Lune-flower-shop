@@ -42,17 +42,40 @@ document.querySelectorAll('[data-order]').forEach((button) => {
   button.addEventListener('click', () => openOrderDialog(button.dataset.order || ''));
 });
 
-document.querySelectorAll('[data-product]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const card = button.closest('.lune-card');
+const productCards = [...document.querySelectorAll('.lune-card')];
+const setProductCard = (card) => {
+  const image = card.querySelector('.lune-card__image img');
+  const name = card.querySelector('.lune-card__title-button span:last-child').textContent.trim();
+  document.querySelector('#productImage').src = image.src;
+  document.querySelector('#productImage').alt = image.alt;
+  document.querySelector('#productTitle').textContent = name;
+  document.querySelector('#productDescription').textContent =
+    card.querySelector('.lune-card__tag')?.textContent.replace(/[()]/g, '').trim() || 'Композиция Lune из сезонных цветов.';
+  document.querySelector('#productComposition').textContent = card.dataset.composition;
+  document.querySelector('#productPrice').textContent = card.querySelector('.lune-card__price').textContent;
+  currentOrder = name;
+  document.querySelectorAll('.lune-product-dialog__thumbnail').forEach((thumb) => {
+    thumb.setAttribute('aria-current', String(thumb.dataset.productName === name));
+  });
+};
+const productGalleryThumbs = document.querySelector('#productGalleryThumbs');
+if (productGalleryThumbs) {
+  productCards.forEach((card) => {
     const image = card.querySelector('.lune-card__image img');
     const name = card.querySelector('.lune-card__title-button span:last-child').textContent.trim();
-    document.querySelector('#productImage').src = image.src;
-    document.querySelector('#productImage').alt = image.alt;
-    document.querySelector('#productTitle').textContent = name;
-    document.querySelector('#productComposition').textContent = card.dataset.composition;
-    document.querySelector('#productPrice').textContent = card.querySelector('.lune-card__price').textContent;
-    currentOrder = name;
+    const thumb = document.createElement('button');
+    thumb.type = 'button';
+    thumb.className = 'lune-product-dialog__thumbnail';
+    thumb.dataset.productName = name;
+    thumb.setAttribute('aria-label', `Показать букет «${name}»`);
+    thumb.innerHTML = `<img src="${image.getAttribute('src')}" alt="" loading="lazy">`;
+    productGalleryThumbs.append(thumb);
+    thumb.addEventListener('click', () => setProductCard(card));
+  });
+}
+document.querySelectorAll('[data-product]').forEach((button) => {
+  button.addEventListener('click', () => {
+    setProductCard(button.closest('.lune-card'));
     productDialog.showModal();
   });
 });
