@@ -2399,3 +2399,14 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 @media (max-width: 760px) {
   .lune-hero h1 { font-size: clamp(34px, 8.5vw, 42px); }
 }
+
+
+/* Mobile hero headline: keep the full phrase readable inside the card */
+@media (max-width: 760px) {
+  .lune-hero h1 {
+    font-size: clamp(27px, 7.6vw, 31px);
+    line-height: 1.22;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
