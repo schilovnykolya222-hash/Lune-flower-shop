@@ -288,7 +288,7 @@ if ('IntersectionObserver' in window) {
     });
   }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
   orderSteps.forEach((step, index) => {
-    step.style.setProperty('--step-reveal-delay', `${index * 150}ms`);
+    step.style.setProperty('--step-reveal-delay', `${index * 750}ms`);
     orderStepsObserver.observe(step);
   });
 } else {
