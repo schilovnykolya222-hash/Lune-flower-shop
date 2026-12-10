@@ -2519,3 +2519,21 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     transform: none;
   }
 }
+
+
+/* Keep the experience action in its own centered row above the video */
+.lune-custom__intro { margin-bottom: clamp(20px, 3vw, 32px); }
+.lune-custom__actions {
+  display: flex;
+  width: min(100%, 1100px);
+  justify-content: center;
+  margin: 0 auto clamp(28px, 5vw, 58px);
+}
+.lune-custom__actions .lune-custom__action {
+  align-self: auto;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .lune-custom__intro { margin-bottom: 20px; }
+  .lune-custom__actions { margin-bottom: 24px; }
+}
