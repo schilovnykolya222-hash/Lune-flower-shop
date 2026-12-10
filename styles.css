@@ -2192,7 +2192,7 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 .lune-delivery__cta:hover span { transform: translateX(3px); }
 
 
-.lune-footer { border-top: 0; background: #F4EFEA; }
+.lune-footer { border-top: 0; background: var(--lune-bg); }
 
 /* Center the homepage title in its panel while keeping the CTA at the bottom */
 .lune-hero__copy {
@@ -2311,42 +2311,18 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 }
 
 
-/* Horizontal bouquet photograph behind the contact block copy */
-.lune-contact {
-  background-color: #F3EEE8;
-  background-image: linear-gradient(rgba(250, 247, 244, .20), rgba(250, 247, 244, .20)), url("assets/contact-bouquets.jpg");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+
+
+/* Keep both lines of the homepage headline at one moderate size */
+.lune-hero__copy h1 {
+  font-size: clamp(34px, 3.5vw, 44px);
+  line-height: 1.08;
+}
+.lune-hero__headline-note {
+  margin-top: 0;
+  font-size: inherit;
+  line-height: inherit;
 }
 @media (max-width: 760px) {
-  .lune-contact {
-    background-image: linear-gradient(rgba(250, 247, 244, .28), rgba(250, 247, 244, .28)), url("assets/contact-bouquets.jpg");
-    background-position: center;
-  }
-}
-
-
-/* Soft ivory contact cards over the bouquet background */
-.lune-contact .lune-contact__item {
-  border-color: rgba(250, 247, 244, .9);
-  background-color: rgba(250, 247, 244, .86);
-}
-.lune-contact a.lune-contact__item:hover {
-  border-color: rgba(250, 247, 244, .98);
-  background-color: rgba(250, 247, 244, .96);
-}
-
-
-/* Keep the contact description readable over the photograph */
-.lune-contact > p:not(.lune-eyebrow) {
-  color: #342D29;
-  font-weight: 500;
-}
-
-
-/* A restrained letter shadow keeps dark copy readable over the brighter photo */
-.lune-contact h2,
-.lune-contact > p:not(.lune-eyebrow) {
-  text-shadow: 0 1px 3px rgba(250, 247, 244, .58);
+  .lune-hero__copy h1 { font-size: clamp(29px, 7vw, 34px); }
 }
