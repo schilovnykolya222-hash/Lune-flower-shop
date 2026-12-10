@@ -2264,3 +2264,48 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 @media (max-width: 760px) {
   .lune-faq { padding-top: 0; }
 }
+
+
+/* Compact footer bar aligned to the same width as the header */
+.lune-footer {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 28px);
+  width: min(100% - var(--lune-space) * 2, var(--lune-wrap));
+  min-height: 62px;
+  margin: 0 auto;
+  padding: 8px 0;
+}
+.lune-footer nav,
+.lune-footer__links {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: clamp(10px, 1.5vw, 18px);
+}
+.lune-footer > p {
+  flex: 0 1 auto;
+  margin: 0;
+  font-size: 10px;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .lune-footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+    min-height: 0;
+    padding: 14px var(--lune-space);
+    text-align: center;
+  }
+  .lune-footer nav,
+  .lune-footer__links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+  }
+  .lune-footer > p {
+    flex-basis: 100%;
+    white-space: normal;
+  }
+}
