@@ -284,7 +284,8 @@ if (flowerRevealSection && flowerLayer && revealFlowers.length) {
     const mobile = window.matchMedia('(max-width: 760px)').matches;
     revealFlowers.forEach((flower) => {
       const x = spread ? Number(mobile ? flower.dataset.mobileX : flower.dataset.endX) : Number(flower.dataset.startX);
-      const y = spread ? Number(mobile ? flower.dataset.mobileY : flower.dataset.endY) : Number(flower.dataset.startY);
+      // Keep the vertical row fixed; unfold the flowers sideways without a downward slide.
+      const y = Number(mobile ? flower.dataset.mobileY : flower.dataset.endY);
       const rotation = spread ? Number(flower.dataset.turn || 0) : 0;
       flower.style.left = `${x}%`;
       flower.style.top = `${y}%`;
