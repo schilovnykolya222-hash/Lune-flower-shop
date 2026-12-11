@@ -3503,7 +3503,7 @@ html, body {
 /* Start all decorative flowers together in the center, then unfold them gently */
 #custom .lune-custom__flower {
   opacity: 0;
-  transition: left 2.45s cubic-bezier(.16, 1, .3, 1), top 2.45s cubic-bezier(.16, 1, .3, 1), transform 2.45s cubic-bezier(.16, 1, .3, 1), opacity 1.3s ease .12s;
+  transition: left 2.45s cubic-bezier(.16, 1, .3, 1), transform 2.45s cubic-bezier(.16, 1, .3, 1), opacity 1.3s ease .12s;
 }
 #custom .lune-custom__flowers.is-spreading .lune-custom__flower { opacity: .98; }
 #custom .lune-custom__flower--extra { width: clamp(88px, 8.5vw, 122px); }
@@ -3556,7 +3556,6 @@ html, body {
   opacity: 0;
   transition:
     left 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
-    top 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
     transform 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
     opacity 1.8s ease-in-out var(--flower-delay, 0ms);
 }
