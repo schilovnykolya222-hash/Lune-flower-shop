@@ -3538,3 +3538,27 @@ html, body {
 @media (max-width: 760px) {
   .lune-contact--photo { background-size: cover; background-position: 56% 52%; }
 }
+
+
+/* Slow, staggered flower expansion after the copy appears */
+#custom .lune-custom__flower {
+  width: clamp(88px, 8.5vw, 122px) !important;
+  height: clamp(130px, 14vw, 176px) !important;
+  object-fit: contain;
+  opacity: 0;
+  transition:
+    left 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+    top 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+    transform 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+    opacity 1.8s ease-in-out var(--flower-delay, 0ms);
+}
+#custom .lune-custom__flowers.is-spreading .lune-custom__flower { opacity: .98; }
+@media (max-width: 760px) {
+  #custom .lune-custom__flower {
+    width: 52px !important;
+    height: 88px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #custom .lune-custom__flower { transition: none !important; opacity: .98; }
+}
