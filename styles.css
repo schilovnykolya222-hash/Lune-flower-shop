@@ -4303,3 +4303,17 @@ html, body {
 #about .lune-value-card__description {
   transition: opacity .85s ease-in-out, transform .95s cubic-bezier(.4, 0, .2, 1) !important;
 }
+
+
+/* Align all copy and the delivery button along the left edge. */
+#delivery .lune-delivery__copy,
+#delivery .lune-delivery__copy h2,
+#delivery .lune-delivery__copy p {
+  text-align: left !important;
+}
+#delivery .lune-delivery__cta {
+  display: flex !important;
+  align-self: flex-start !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
