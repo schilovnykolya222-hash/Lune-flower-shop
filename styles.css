@@ -4380,3 +4380,26 @@ html, body {
     transition: none !important;
   }
 }
+
+
+/* Smooth out the hover response without adding a start delay. */
+@media (hover: hover) and (pointer: fine) {
+  #about .lune-values-showcase__grid,
+  #about .lune-value-card,
+  #about .lune-value-card__title,
+  #about .lune-value-card__image img,
+  #about .lune-value-card__description {
+    transition-duration: .24s !important;
+    transition-timing-function: cubic-bezier(.22, 1, .36, 1) !important;
+    transition-delay: 0s !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .lune-values-showcase__grid,
+  #about .lune-value-card,
+  #about .lune-value-card__title,
+  #about .lune-value-card__image img,
+  #about .lune-value-card__description {
+    transition: none !important;
+  }
+}
