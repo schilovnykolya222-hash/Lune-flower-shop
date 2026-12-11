@@ -3609,3 +3609,36 @@ html, body {
   #about .lune-value-card { transition: none !important; opacity: 1 !important; transform: none !important; }
 }
 
+
+
+/* Borderless section; copy stays clear while flowers orbit around it */
+#custom {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: var(--lune-bg) !important;
+  overflow: visible !important;
+}
+#custom .lune-custom__flowers { overflow: visible !important; }
+#custom .lune-custom__flower {
+  width: clamp(76px, 7vw, 100px) !important;
+  height: clamp(92px, 8.5vw, 116px) !important;
+  object-fit: contain;
+  opacity: 0;
+  transition:
+    left 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+    top 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+    transform 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+    opacity 1.8s ease-in-out var(--flower-delay, 0ms);
+}
+#custom .lune-custom__flowers.is-spreading .lune-custom__flower { opacity: .98; }
+@media (max-width: 760px) {
+  #custom .lune-custom__content { width: 76%; }
+  #custom .lune-custom__flower {
+    width: 36px !important;
+    height: 44px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #custom .lune-custom__flower { transition: none !important; opacity: .98; }
+}
