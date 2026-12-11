@@ -3750,3 +3750,15 @@ html, body {
   #custom .lune-custom__flower { width: 28px !important; height: 34px !important; }
   #custom .lune-custom__flower:nth-child(n + 13) { display: none !important; }
 }
+
+
+/* A few flowers sit below the CTA; the next section follows immediately */
+#custom {
+  height: auto !important;
+  min-height: 0 !important;
+  padding-block: 34px 112px !important;
+}
+@media (max-width: 760px) {
+  #custom { padding-block: 24px 84px !important; }
+  #custom .lune-custom__flower:nth-child(n + 15) { display: none !important; }
+}
