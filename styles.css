@@ -4288,3 +4288,18 @@ html, body {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
+
+
+/* Shorten hover animation while keeping the expansion smooth and consistent. */
+#about .lune-values-showcase__grid {
+  transition: grid-template-columns 1.15s cubic-bezier(.4, 0, .2, 1) !important;
+}
+#about .lune-value-card__title {
+  transition: font-size 1s cubic-bezier(.4, 0, .2, 1) !important;
+}
+#about .lune-value-card__image img {
+  transition: transform 1.05s ease-in-out, filter 1s ease-in-out !important;
+}
+#about .lune-value-card__description {
+  transition: opacity .85s ease-in-out, transform .95s cubic-bezier(.4, 0, .2, 1) !important;
+}
