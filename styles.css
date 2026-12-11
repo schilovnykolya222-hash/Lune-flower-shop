@@ -3627,7 +3627,7 @@ html, body {
   transition:
     left 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
     transform 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
-    opacity 1.8s ease-in-out var(--flower-delay, 0ms);
+    opacity 1.2s ease-in-out calc(1.9s + var(--flower-delay, 0ms));
 }
 #custom .lune-custom__flowers.is-spreading .lune-custom__flower { opacity: .98; }
 @media (max-width: 760px) {
