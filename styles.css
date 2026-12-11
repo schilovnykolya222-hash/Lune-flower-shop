@@ -3429,3 +3429,17 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   }
   .lune-contact--photo .lune-contact__details { margin-top: 18px; }
 }
+
+
+/* Slightly larger slow-spinning blush carnation */
+.lune-contact--photo .lune-contact__flower {
+  width: 72px;
+  height: 72px;
+  animation-duration: 24s;
+}
+@media (max-width: 700px) {
+  .lune-contact--photo .lune-contact__flower {
+    width: 60px;
+    height: 60px;
+  }
+}
