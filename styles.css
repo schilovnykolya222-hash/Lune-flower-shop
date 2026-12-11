@@ -2994,3 +2994,102 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   grid-row: auto;
   text-align: left !important;
 }
+
+
+/* Centered experience card inspired by the supplied layout */
+#custom {
+  width: 100% !important;
+  padding: clamp(24px, 4vw, 42px) var(--lune-space) !important;
+  background: var(--lune-bg) !important;
+}
+#custom .lune-custom__inner {
+  width: min(100%, 820px) !important;
+  margin: 0 auto !important;
+  align-items: center !important;
+}
+#custom .lune-custom__content {
+  position: relative !important;
+  top: auto !important;
+  width: min(100%, 768px) !important;
+  min-height: 440px;
+  max-height: none !important;
+  margin: 0 auto !important;
+  padding: clamp(38px, 6vw, 54px) clamp(24px, 8vw, 92px) 56px !important;
+  background: var(--lune-paper) !important;
+  text-align: center;
+}
+#custom .lune-custom__content .lune-custom__intro {
+  width: min(100%, 480px) !important;
+  margin: 0 auto !important;
+  text-align: left;
+}
+#custom .lune-custom__content .lune-custom__intro h2 {
+  margin: 0;
+  color: var(--lune-ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(27px, 3.4vw, 32px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: 0;
+  text-align: center;
+  text-wrap: initial;
+}
+#custom .lune-custom__content .lune-custom__intro h2 span,
+#custom .lune-custom__content .lune-custom__intro h2 em {
+  display: block;
+}
+#custom .lune-custom__content .lune-custom__intro h2 em {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto 30px;
+  color: #77706C;
+  font-size: .86em;
+  font-weight: 300;
+  line-height: 1.4;
+}
+#custom .lune-custom__content .lune-custom__intro h2 em::after {
+  content: "";
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  bottom: -7px;
+  height: 9px;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0 0 50% 50%;
+  transform: rotate(-1deg);
+}
+#custom .lune-custom__content .lune-custom__text {
+  max-width: 480px;
+  margin: 0 auto;
+  color: #5E5753;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(16px, 2vw, 20px);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.35;
+  text-align: left;
+}
+#custom .lune-custom__content .lune-custom__actions {
+  display: flex;
+  justify-content: center !important;
+  margin-top: clamp(36px, 6vw, 56px) !important;
+}
+#custom .lune-custom__content .lune-custom__action {
+  width: min(100%, 220px);
+  min-height: 58px !important;
+  margin: 0 !important;
+  padding-inline: 20px;
+}
+@media (max-width: 760px) {
+  #custom { padding: 22px var(--lune-space) !important; }
+  #custom .lune-custom__content {
+    width: 100% !important;
+    min-height: 0;
+    padding: 34px 22px 40px !important;
+  }
+  #custom .lune-custom__content .lune-custom__intro { width: 100% !important; }
+  #custom .lune-custom__content .lune-custom__intro h2 { font-size: clamp(25px, 7vw, 30px); }
+  #custom .lune-custom__content .lune-custom__intro h2 em { margin-bottom: 26px; }
+  #custom .lune-custom__content .lune-custom__text { font-size: 16px; }
+  #custom .lune-custom__content .lune-custom__actions { margin-top: 36px !important; }
+}
