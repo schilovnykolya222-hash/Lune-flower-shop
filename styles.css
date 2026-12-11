@@ -4554,3 +4554,18 @@ body :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--lune-font-display) !important;
   font-size: var(--lune-heading-size) !important;
 }
+
+
+/* Slightly lower and lengthen the homepage order button. */
+.lune-hero__copy .lune-button {
+  width: min(100%, 250px);
+  min-width: 200px;
+  margin-top: 34px;
+}
+@media (max-width: 760px) {
+  .lune-hero__copy .lune-button {
+    width: min(100%, 250px);
+    min-width: 200px;
+    margin-top: 30px;
+  }
+}
