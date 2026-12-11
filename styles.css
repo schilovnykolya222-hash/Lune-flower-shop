@@ -3642,3 +3642,36 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   #custom .lune-custom__flower { transition: none !important; opacity: .98; }
 }
+
+
+/* Full-width flower canvas with a narrower, clear copy column */
+#custom {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: var(--lune-bg) !important;
+  overflow: visible !important;
+}
+#custom .lune-custom__flowers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: visible !important;
+}
+#custom .lune-custom__inner {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+}
+#custom .lune-custom__content {
+  width: min(calc(100% - 48px), 620px) !important;
+  margin-inline: auto;
+}
+@media (max-width: 760px) {
+  #custom .lune-custom__content {
+    width: min(76%, 620px) !important;
+  }
+}
