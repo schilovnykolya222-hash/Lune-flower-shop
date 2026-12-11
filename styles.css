@@ -3400,3 +3400,32 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   #about .lune-value-card__image img,
   #about .lune-value-card__description { transition-duration: .01ms; }
 }
+
+
+/* Smaller information card and watercolor flower icon */
+.lune-contact--photo .lune-contact__panel {
+  width: min(100%, 440px);
+  padding: clamp(24px, 3.8vw, 38px);
+}
+.lune-contact--photo .lune-contact__flower {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 10px;
+  animation: lune-contact-flower-turn 24s linear infinite;
+}
+.lune-contact--photo .lune-contact__details {
+  width: 100%;
+  gap: 6px;
+  margin-top: 20px;
+}
+@media (max-width: 700px) {
+  .lune-contact--photo .lune-contact__panel {
+    width: min(100%, 360px);
+    padding: 22px 18px;
+  }
+  .lune-contact--photo .lune-contact__flower {
+    width: 48px;
+    height: 48px;
+  }
+  .lune-contact--photo .lune-contact__details { margin-top: 18px; }
+}
