@@ -280,15 +280,15 @@ if (flowerRevealSection && flowerLayer && revealFlowers.length) {
   let flowersHaveSpread = false;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   revealFlowers.forEach((flower, index) => flower.style.setProperty('--flower-delay', `${index * 85}ms`));
-  const setFlowerPositions = (spread = false) => {
-    const mobile = window.matchMedia('(max-width: 760px)').matches;
+  const mobileFlowerLayout = window.matchMedia('(max-width: 760px)');
+  const setFlowerPositions = (spread = false, repositionRows = false) => {
+    const mobile = mobileFlowerLayout.matches;
     revealFlowers.forEach((flower) => {
       const x = spread ? Number(mobile ? flower.dataset.mobileX : flower.dataset.endX) : Number(flower.dataset.startX);
       // Keep the vertical row fixed; unfold the flowers sideways without a downward slide.
-      const y = Number(mobile ? flower.dataset.mobileY : flower.dataset.endY);
+      if (repositionRows) flower.style.top = `${Number(mobile ? flower.dataset.mobileY : flower.dataset.endY)}%`;
       const rotation = spread ? Number(flower.dataset.turn || 0) : 0;
       flower.style.left = `${x}%`;
-      flower.style.top = `${y}%`;
       flower.style.transform = `translate(-50%, -50%) rotate(${rotation}deg) scale(${spread ? 1 : .72})`;
       flower.style.opacity = spread ? '.98' : '0';
     });
@@ -299,7 +299,7 @@ if (flowerRevealSection && flowerLayer && revealFlowers.length) {
     flowerLayer.classList.add('is-spreading');
     setFlowerPositions(true);
   };
-  setFlowerPositions(false);
+  setFlowerPositions(false, true);
   if ('IntersectionObserver' in window) {
     const flowerObserver = new IntersectionObserver((entries, observer) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
@@ -310,7 +310,7 @@ if (flowerRevealSection && flowerLayer && revealFlowers.length) {
   } else {
     spreadFlowers();
   }
-  window.addEventListener('resize', () => setFlowerPositions(flowersHaveSpread), { passive: true });
+  mobileFlowerLayout.addEventListener('change', () => setFlowerPositions(flowersHaveSpread, true));
 }
 
 /* Stagger the three bouquet-value cards as they enter the viewport. */
