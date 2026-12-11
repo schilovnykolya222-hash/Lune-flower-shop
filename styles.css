@@ -4488,29 +4488,37 @@ html, body {
   }
 }
 
-
-/* Use matching fractional grid tracks so card expansion interpolates smoothly. */
+/* Keep cards fixed in place; smoothly glide and zoom only the photo on hover. */
 #about .lune-values-showcase__grid {
-  grid-template-columns: 1fr 1fr 1fr !important;
-  transition: grid-template-columns .9s ease-in-out !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  transition: none !important;
+}
+#about .lune-value-card__image {
+  overflow: hidden !important;
 }
 #about .lune-value-card__image img {
-  transform: scale(1);
-  transition: transform .9s ease-in-out !important;
+  transform: scale(1) translateY(0);
+  transition: transform 1.15s cubic-bezier(.22, 1, .36, 1) !important;
+  will-change: transform;
 }
 @media (hover: hover) and (pointer: fine) {
-  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(1):hover) {
-    grid-template-columns: 1.35fr .825fr .825fr !important;
-  }
-  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(2):hover) {
-    grid-template-columns: .825fr 1.35fr .825fr !important;
-  }
+  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(1):hover),
+  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(2):hover),
   #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(3):hover) {
-    grid-template-columns: .825fr .825fr 1.35fr !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
   #about .lune-value-card:hover .lune-value-card__image img {
-    transform: scale(1.035);
+    transform: scale(1.075) translateY(-2px);
   }
+  #about .lune-value-card:hover .lune-value-card__description {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .55s ease, transform .7s cubic-bezier(.22, 1, .36, 1), visibility 0s !important;
+  }
+}
+#about .lune-value-card__description {
+  transition: opacity .55s ease, transform .7s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .7s !important;
 }
 @media (max-width: 700px) {
   #about .lune-values-showcase__grid {
@@ -4520,7 +4528,8 @@ html, body {
 }
 @media (prefers-reduced-motion: reduce) {
   #about .lune-values-showcase__grid,
-  #about .lune-value-card__image img {
+  #about .lune-value-card__image img,
+  #about .lune-value-card__description {
     transition: none !important;
   }
 }
