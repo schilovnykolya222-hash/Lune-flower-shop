@@ -272,39 +272,63 @@ if (experienceIntro) {
 }
 
 
-/* Move the decorative flowers outwards as the experience block enters view. */
+/* Reveal the copy first, then let the flowers unfold from the center. */
 const flowerRevealSection = document.querySelector('#custom');
-const revealFlowers = [...document.querySelectorAll('#custom [data-start-x]')];
-if (flowerRevealSection && revealFlowers.length) {
-  let flowerFrame = 0;
-  const clamp01 = (value) => Math.min(1, Math.max(0, value));
-  const updateFlowerReveal = () => {
-    flowerFrame = 0;
-    const rect = flowerRevealSection.getBoundingClientRect();
-    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const progress = reducedMotion
-      ? 1
-      : clamp01((viewportHeight * 0.84 - rect.top) / (viewportHeight * 0.78));
+const flowerLayer = flowerRevealSection?.querySelector('.lune-custom__flowers');
+const revealFlowers = flowerLayer ? [...flowerLayer.querySelectorAll('[data-start-x]')] : [];
+if (flowerRevealSection && flowerLayer && revealFlowers.length) {
+  let flowersHaveSpread = false;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const setFlowerPositions = (spread = false) => {
     const mobile = window.matchMedia('(max-width: 760px)').matches;
     revealFlowers.forEach((flower) => {
-      const startX = Number(flower.dataset.startX);
-      const startY = Number(flower.dataset.startY);
-      const endX = Number(mobile ? flower.dataset.mobileX : flower.dataset.endX);
-      const endY = Number(mobile ? flower.dataset.mobileY : flower.dataset.endY);
-      const x = startX + (endX - startX) * progress;
-      const y = startY + (endY - startY) * progress;
-      const rotation = Number(flower.dataset.turn || 0) * progress;
-      const scale = 1.12 - 0.12 * progress;
+      const x = spread ? Number(mobile ? flower.dataset.mobileX : flower.dataset.endX) : Number(flower.dataset.startX);
+      const y = spread ? Number(mobile ? flower.dataset.mobileY : flower.dataset.endY) : Number(flower.dataset.startY);
+      const rotation = spread ? Number(flower.dataset.turn || 0) : 0;
       flower.style.left = `${x}%`;
       flower.style.top = `${y}%`;
-      flower.style.transform = `translate(-50%, -50%) rotate(${rotation}deg) scale(${scale})`;
+      flower.style.transform = `translate(-50%, -50%) rotate(${rotation}deg) scale(${spread ? 1 : .72})`;
+      flower.style.opacity = spread ? '.98' : '0';
     });
   };
-  const scheduleFlowerReveal = () => {
-    if (!flowerFrame) flowerFrame = requestAnimationFrame(updateFlowerReveal);
+  const spreadFlowers = () => {
+    if (flowersHaveSpread) return;
+    flowersHaveSpread = true;
+    flowerLayer.classList.add('is-spreading');
+    setFlowerPositions(true);
   };
-  window.addEventListener('scroll', scheduleFlowerReveal, { passive: true });
-  window.addEventListener('resize', scheduleFlowerReveal, { passive: true });
-  scheduleFlowerReveal();
+  setFlowerPositions(false);
+  if ('IntersectionObserver' in window) {
+    const flowerObserver = new IntersectionObserver((entries, observer) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.unobserve(flowerRevealSection);
+      window.setTimeout(spreadFlowers, reducedMotion ? 0 : 1750);
+    }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    flowerObserver.observe(flowerRevealSection);
+  } else {
+    spreadFlowers();
+  }
+  window.addEventListener('resize', () => setFlowerPositions(flowersHaveSpread), { passive: true });
+}
+
+/* Stagger the three bouquet-value cards as they enter the viewport. */
+const valuesGrid = document.querySelector('#about .lune-values-showcase__grid');
+if (valuesGrid) {
+  const valueCards = [...valuesGrid.querySelectorAll('.lune-value-card')];
+  valueCards.forEach((card, index) => card.style.setProperty('--value-reveal-delay', `${index * 190}ms`));
+  valuesGrid.classList.add('is-scroll-reveal-pending');
+  const revealValueCards = () => {
+    valuesGrid.classList.remove('is-scroll-reveal-pending');
+    valuesGrid.classList.add('is-scroll-revealed');
+  };
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const valuesObserver = new IntersectionObserver((entries, observer) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      revealValueCards();
+      observer.unobserve(valuesGrid);
+    }, { threshold: 0.14, rootMargin: '0px 0px -7% 0px' });
+    valuesObserver.observe(valuesGrid);
+  } else {
+    revealValueCards();
+  }
 }
