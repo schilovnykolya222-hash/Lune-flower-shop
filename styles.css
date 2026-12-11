@@ -4244,3 +4244,21 @@ html, body {
 #contacts.lune-contact--photo .lune-contact__item strong {
   text-align: center !important;
 }
+
+/* Match the reference: centered, equal contact pills and one shared vertical rhythm. */
+#contacts.lune-contact--photo .lune-contact__panel {
+  gap: 16px !important;
+}
+#contacts.lune-contact--photo .lune-contact__details {
+  width: min(100%, 270px) !important;
+  gap: 16px !important;
+  grid-auto-rows: minmax(44px, auto) !important;
+}
+#contacts.lune-contact--photo .lune-contact__item {
+  width: 100% !important;
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+  justify-items: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
