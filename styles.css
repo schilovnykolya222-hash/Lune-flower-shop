@@ -4178,3 +4178,27 @@ html, body {
     transform: translateX(-50%) !important;
   }
 }
+
+/* Give the contact panel one consistent vertical spacing rhythm. */
+#contacts.lune-contact--photo .lune-contact__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#contacts.lune-contact--photo .lune-contact__flower {
+  margin: 0 auto;
+}
+#contacts.lune-contact--photo h2,
+#contacts.lune-contact--photo > .lune-contact__panel > p,
+#contacts.lune-contact--photo .lune-contact__cta,
+#contacts.lune-contact--photo .lune-contact__details {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+#contacts.lune-contact--photo .lune-contact__cta {
+  align-self: center;
+}
+#contacts.lune-contact--photo .lune-contact__details {
+  display: grid;
+  gap: 14px !important;
+}
