@@ -4556,16 +4556,16 @@ body :is(h1, h2, h3, h4, h5, h6) {
 }
 
 
-/* Slightly lower and lengthen the homepage order button. */
+/* Keep the homepage order button at its original width and slightly lower it. */
 .lune-hero__copy .lune-button {
-  width: min(100%, 250px);
-  min-width: 200px;
+  width: min(100%, 220px);
+  min-width: 180px;
   margin-top: 34px;
 }
 @media (max-width: 760px) {
   .lune-hero__copy .lune-button {
-    width: min(100%, 250px);
-    min-width: 200px;
+    width: min(100%, 220px);
+    min-width: 180px;
     margin-top: 30px;
   }
 }
