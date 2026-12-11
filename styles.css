@@ -3093,3 +3093,56 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   #custom .lune-custom__content .lune-custom__text { font-size: 16px; }
   #custom .lune-custom__content .lune-custom__actions { margin-top: 36px !important; }
 }
+
+
+/* Keep the experience section on the site background and use the shared type styles */
+#custom {
+  background: var(--lune-bg) !important;
+  background-color: var(--lune-bg) !important;
+}
+#custom .lune-custom__inner,
+#custom .lune-custom__content,
+#custom .lune-custom__content .lune-custom__intro,
+#custom .lune-custom__content .lune-custom__actions {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+#custom .lune-custom__content {
+  min-height: 0;
+  padding: clamp(24px, 4vw, 42px) 0 !important;
+}
+#custom .lune-custom__content .lune-custom__intro {
+  width: min(100%, 680px) !important;
+  text-align: center;
+}
+#custom .lune-custom__content .lune-custom__intro h2 {
+  font-family: var(--lune-font-display) !important;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+}
+#custom .lune-custom__content .lune-custom__intro h2 em {
+  color: var(--lune-ink);
+  font-family: var(--lune-font-display);
+}
+#custom .lune-custom__content .lune-custom__text {
+  max-width: 680px;
+  margin: 22px auto 0;
+  color: var(--lune-muted);
+  font-family: var(--lune-font-ui);
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.7;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  #custom .lune-custom__content {
+    padding: 18px 0 !important;
+  }
+  #custom .lune-custom__content .lune-custom__text {
+    margin-top: 16px;
+    font-size: 14px;
+  }
+}
