@@ -3464,3 +3464,9 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   .lune-contact--photo .lune-contact__details { margin-top: 10px; gap: 5px; }
   .lune-contact--photo .lune-contact__item { padding: 9px 12px; }
 }
+
+
+/* Keep the experience heading clear of the sticky mobile navigation on anchor entry */
+@media (max-width: 760px) {
+  #custom { scroll-margin-top: 56px; }
+}
