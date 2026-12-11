@@ -4229,7 +4229,7 @@ html, body {
 
 /* Keep contact rows moderately wide, compact, and centered without stacking text. */
 #contacts.lune-contact--photo .lune-contact__details {
-  width: min(100%, 320px) !important;
+  width: min(100%, 270px) !important;
 }
 #contacts.lune-contact--photo .lune-contact__item {
   display: grid !important;
