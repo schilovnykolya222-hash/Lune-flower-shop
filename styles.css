@@ -3762,3 +3762,8 @@ html, body {
   #custom { padding-block: 24px 84px !important; }
   #custom .lune-custom__flower:nth-child(n + 15) { display: none !important; }
 }
+
+@media (max-width: 760px) {
+  #custom .lune-custom__flower:nth-child(13),
+  #custom .lune-custom__flower:nth-child(14) { display: block !important; }
+}
