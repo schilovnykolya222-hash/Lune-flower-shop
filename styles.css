@@ -3894,3 +3894,31 @@ html, body {
   #custom .lune-custom__content { width: 70% !important; }
   #custom .lune-custom__flower { width: 28px !important; height: 34px !important; }
 }
+
+
+/* Let the petals fan out from the center of the copy after the CTA appears. */
+#custom .lune-custom__flower {
+  transition:
+    top 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+    left 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+    transform 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+    opacity 1.2s ease-in-out var(--flower-delay, 0ms) !important;
+}
+@media (max-width: 760px) {
+  #custom {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 22px 0 48px !important;
+  }
+  #custom .lune-custom__inner {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  #custom .lune-custom__flower {
+    transition:
+      top 2.8s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+      left 2.8s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+      transform 2.8s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+      opacity 1s ease-in-out var(--flower-delay, 0ms) !important;
+  }
+}
