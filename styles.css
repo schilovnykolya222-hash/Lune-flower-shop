@@ -4546,3 +4546,25 @@ html, body {
     font-size: 13px;
   }
 }
+
+
+/* Put each bouquet price directly below its name and tag, left-aligned. */
+#catalog .lune-card__body {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+#catalog .lune-card__meta {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+}
+#catalog .lune-card__price {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  justify-self: start !important;
+  margin: 0 !important;
+  text-align: left !important;
+}
+#catalog .lune-card__action {
+  grid-column: 1 / -1 !important;
+  grid-row: 3 !important;
+  margin-top: 6px !important;
+}
