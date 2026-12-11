@@ -3688,3 +3688,42 @@ html, body {
   height: 100% !important;
   transform: none !important;
 }
+
+
+/* Compact experience section with a clear center and scattered flowers */
+#custom {
+  min-height: clamp(560px, 42vw, 660px) !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-block: 36px !important;
+}
+#custom .lune-custom__flowers {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+}
+#custom .lune-custom__content {
+  width: min(calc(100% - 48px), 620px) !important;
+}
+#custom .lune-custom__flower {
+  width: clamp(76px, 6vw, 100px) !important;
+  height: clamp(86px, 7vw, 110px) !important;
+}
+#custom .lune-custom__content h2 {
+  transition: opacity 1.05s ease, transform 1.05s cubic-bezier(.22,1,.36,1) !important;
+  transition-delay: 0s !important;
+}
+#custom .lune-custom__content .lune-custom__text {
+  transition: opacity 1.05s ease, transform 1.05s cubic-bezier(.22,1,.36,1) !important;
+  transition-delay: .65s !important;
+}
+#custom .lune-custom__content .lune-custom__action {
+  transition: opacity 1.05s ease, transform 1.05s cubic-bezier(.22,1,.36,1) !important;
+  transition-delay: 1.3s !important;
+}
+@media (max-width: 760px) {
+  #custom { min-height: 620px !important; padding-block: 24px !important; }
+  #custom .lune-custom__content { width: 76% !important; }
+  #custom .lune-custom__flower { width: 30px !important; height: 36px !important; }
+}
