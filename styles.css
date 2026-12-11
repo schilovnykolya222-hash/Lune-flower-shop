@@ -4535,26 +4535,15 @@ html, body {
 }
 
 
-/* Shared site typography: one scale for headings and one for all supporting text. */
-:root {
-  --lune-font-display: "Playfair Display", Georgia, serif;
-  --lune-font-ui: "Playfair Display", Georgia, serif;
-  --lune-heading-size: clamp(29px, 2.7vw, 36px);
-  --lune-copy-size: clamp(16px, 1.05vw, 18px);
+/* Align catalog card bottoms while preserving the original type scale. */
+.lune-grid { align-items: stretch; }
+.lune-card { display: flex; flex-direction: column; }
+.lune-card__image { flex: 0 0 auto; }
+.lune-card__body {
+  flex: 1 1 auto;
+  grid-template-rows: minmax(0, 1fr) auto;
 }
-body {
-  font-family: var(--lune-font-ui) !important;
-  font-size: var(--lune-copy-size) !important;
-}
-body *:not(h1):not(h2):not(h3):not(h4):not(h5):not(h6):not(h1 *):not(h2 *):not(h3 *):not(h4 *):not(h5 *):not(h6 *) {
-  font-family: var(--lune-font-ui) !important;
-  font-size: var(--lune-copy-size) !important;
-}
-body :is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--lune-font-display) !important;
-  font-size: var(--lune-heading-size) !important;
-}
-
+.lune-card__price { align-self: start; }
 
 /* Keep the homepage order button at its original width and lower it further. */
 .lune-hero__copy .lune-button {
