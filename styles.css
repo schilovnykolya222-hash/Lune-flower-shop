@@ -3540,6 +3540,24 @@ html, body {
 }
 
 
+/* Slow, staggered entrance: copy first, then flowers */
+#custom .lune-custom__content h2 {
+  transition: opacity 1.45s ease-in-out, transform 1.55s cubic-bezier(.42, 0, .22, 1);
+}
+#custom .lune-custom__content .lune-custom__text {
+  transition: opacity 1.55s ease-in-out, transform 1.65s cubic-bezier(.42, 0, .22, 1);
+  transition-delay: .4s !important;
+}
+#custom .lune-custom__content .lune-custom__action {
+  transition: opacity 1.5s ease-in-out, transform 1.6s cubic-bezier(.42, 0, .22, 1);
+  transition-delay: .85s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #custom .lune-custom__content h2,
+  #custom .lune-custom__content .lune-custom__text,
+  #custom .lune-custom__content .lune-custom__action { transition: none !important; }
+}
+
 /* Slow, staggered flower expansion after the copy appears */
 #custom .lune-custom__flower {
   width: clamp(88px, 8.5vw, 122px) !important;
