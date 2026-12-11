@@ -3290,3 +3290,25 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   transform: rotate(1.2deg) skewX(4deg);
   pointer-events: none;
 }
+
+
+/* Keep the reference flower order clear of the copy, especially on phones. */
+@media (max-width: 760px) {
+  #custom .lune-custom__flower {
+    width: clamp(54px, 17vw, 72px);
+  }
+  #custom .lune-custom__flower--lisianthus {
+    width: clamp(66px, 19vw, 80px);
+  }
+  #custom .lune-custom__flower--white-left,
+  #custom .lune-custom__flower--white-right {
+    width: clamp(66px, 18vw, 76px);
+  }
+  #custom .lune-custom__flower--peach,
+  #custom .lune-custom__flower--anthurium {
+    width: clamp(58px, 16vw, 70px);
+  }
+  #custom .lune-custom__flower--ranunculus-bottom {
+    width: clamp(54px, 15vw, 64px);
+  }
+}
