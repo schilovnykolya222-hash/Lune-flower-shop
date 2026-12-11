@@ -3264,3 +3264,29 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     margin-top: 50px !important;
   }
 }
+
+
+/* Hand-drawn rose underline below “ощущения” */
+#custom .lune-custom__content .lune-custom__intro h2 em::after {
+  left: -16%;
+  right: -16%;
+  bottom: -9px;
+  height: 11px;
+  border: 0 !important;
+  border-bottom: 2px solid #D89EA5 !important;
+  border-radius: 0 0 46% 31%;
+  transform: rotate(-1.8deg) skewX(-5deg);
+  opacity: .94;
+}
+#custom .lune-custom__content .lune-custom__intro h2 em::before {
+  content: "";
+  position: absolute;
+  left: 3%;
+  right: -9%;
+  bottom: -7px;
+  height: 8px;
+  border-bottom: 1px solid rgba(216, 158, 165, .62);
+  border-radius: 0 0 35% 58%;
+  transform: rotate(1.2deg) skewX(4deg);
+  pointer-events: none;
+}
