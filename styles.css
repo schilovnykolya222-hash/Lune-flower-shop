@@ -4332,3 +4332,26 @@ html, body {
 #about .lune-value-card__description {
   transition: opacity .30s ease-in-out, transform .30s cubic-bezier(.4, 0, .2, 1) !important;
 }
+
+
+/* Set flower showcase hover transitions to 0.15 seconds. */
+#about .lune-values-showcase__grid {
+  transition: grid-template-columns .15s ease-in-out !important;
+}
+#about .lune-value-card__title {
+  transition: font-size .15s ease-in-out !important;
+}
+#about .lune-value-card__image img {
+  transition: transform .15s ease-in-out, filter .15s ease-in-out !important;
+}
+#about .lune-value-card__description {
+  transition: opacity .15s ease-in-out, transform .15s ease-in-out !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .lune-values-showcase__grid,
+  #about .lune-value-card__title,
+  #about .lune-value-card__image img,
+  #about .lune-value-card__description {
+    transition: none !important;
+  }
+}
