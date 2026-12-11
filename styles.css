@@ -3626,7 +3626,6 @@ html, body {
   opacity: 0;
   transition:
     left 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
-    top 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
     transform 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
     opacity 1.8s ease-in-out var(--flower-delay, 0ms);
 }
