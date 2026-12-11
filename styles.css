@@ -4272,3 +4272,19 @@ html, body {
   white-space: nowrap !important;
   font-size: 12px !important;
 }
+
+
+/* Make the contact action more compact while preserving the shared 16px rhythm. */
+#contacts.lune-contact--photo .lune-contact__cta {
+  min-height: 44px !important;
+  padding-inline: 20px !important;
+  font-size: 13px !important;
+  margin: 0 !important;
+}
+#contacts.lune-contact--photo .lune-contact__panel {
+  gap: 16px !important;
+}
+#contacts.lune-contact--photo .lune-contact__details {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
