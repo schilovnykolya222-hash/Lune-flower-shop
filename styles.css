@@ -3146,3 +3146,62 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     font-size: 14px;
   }
 }
+
+
+/* Scroll-linked flower reveal in the experience section */
+#custom {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(580px, 58vw, 780px);
+  display: grid;
+  align-items: center;
+  background: var(--lune-bg) !important;
+}
+#custom .lune-custom__flowers {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#custom .lune-custom__flower {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: clamp(76px, 11vw, 148px);
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+  opacity: .98;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  will-change: left, top, transform;
+  user-select: none;
+}
+#custom .lune-custom__flower--lisianthus {
+  width: clamp(68px, 9.5vw, 126px);
+}
+#custom .lune-custom__inner,
+#custom .lune-custom__content {
+  position: relative;
+  z-index: 2;
+}
+#custom .lune-custom__content {
+  width: min(100%, 768px);
+}
+@media (max-width: 760px) {
+  #custom {
+    min-height: max(620px, 82svh);
+  }
+  #custom .lune-custom__flower {
+    width: clamp(64px, 20vw, 92px);
+  }
+  #custom .lune-custom__flower--lisianthus {
+    width: clamp(60px, 17vw, 82px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #custom .lune-custom__flower { will-change: auto; }
+}

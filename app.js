@@ -270,3 +270,41 @@ if (experienceIntro) {
     experienceIntro.classList.add('is-revealed');
   }
 }
+
+
+/* Move the decorative flowers outwards as the experience block enters view. */
+const flowerRevealSection = document.querySelector('#custom');
+const revealFlowers = [...document.querySelectorAll('#custom [data-start-x]')];
+if (flowerRevealSection && revealFlowers.length) {
+  let flowerFrame = 0;
+  const clamp01 = (value) => Math.min(1, Math.max(0, value));
+  const updateFlowerReveal = () => {
+    flowerFrame = 0;
+    const rect = flowerRevealSection.getBoundingClientRect();
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const progress = reducedMotion
+      ? 1
+      : clamp01((viewportHeight * 0.84 - rect.top) / (viewportHeight * 0.78));
+    const mobile = window.matchMedia('(max-width: 760px)').matches;
+    revealFlowers.forEach((flower) => {
+      const startX = Number(flower.dataset.startX);
+      const startY = Number(flower.dataset.startY);
+      const endX = Number(mobile ? flower.dataset.mobileX : flower.dataset.endX);
+      const endY = Number(mobile ? flower.dataset.mobileY : flower.dataset.endY);
+      const x = startX + (endX - startX) * progress;
+      const y = startY + (endY - startY) * progress;
+      const rotation = Number(flower.dataset.turn || 0) * progress;
+      const scale = 1.12 - 0.12 * progress;
+      flower.style.left = `${x}%`;
+      flower.style.top = `${y}%`;
+      flower.style.transform = `translate(-50%, -50%) rotate(${rotation}deg) scale(${scale})`;
+    });
+  };
+  const scheduleFlowerReveal = () => {
+    if (!flowerFrame) flowerFrame = requestAnimationFrame(updateFlowerReveal);
+  };
+  window.addEventListener('scroll', scheduleFlowerReveal, { passive: true });
+  window.addEventListener('resize', scheduleFlowerReveal, { passive: true });
+  scheduleFlowerReveal();
+}
