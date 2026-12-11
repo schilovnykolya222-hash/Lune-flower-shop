@@ -3752,6 +3752,7 @@ html, body {
 
 /* A few flowers sit below the CTA; the next section follows immediately */
 #custom {
+  position: relative !important;
   height: auto !important;
   min-height: 0 !important;
   padding-block: 34px 40px !important;
@@ -3760,6 +3761,8 @@ html, body {
   #custom { padding-block: 24px 36px !important; }
   #custom .lune-custom__flower:nth-child(n + 15) { display: none !important; }
 }
+#custom .lune-custom__flowers { position: absolute !important; inset: 0 !important; z-index: 0; pointer-events: none; }
+#custom .lune-custom__inner { position: relative; z-index: 1; }
 
 @media (max-width: 760px) {
   #custom .lune-custom__flower:nth-child(13),
