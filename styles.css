@@ -4355,3 +4355,28 @@ html, body {
     transition: none !important;
   }
 }
+
+
+/* Make the hover response immediate; remove any reveal delay from the hovered cards. */
+@media (hover: hover) and (pointer: fine) {
+  #about .lune-values-showcase__grid {
+    transition-duration: .05s !important;
+    transition-delay: 0s !important;
+  }
+  #about .lune-value-card,
+  #about .lune-value-card__title,
+  #about .lune-value-card__image img,
+  #about .lune-value-card__description {
+    transition-duration: .05s !important;
+    transition-delay: 0s !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .lune-values-showcase__grid,
+  #about .lune-value-card,
+  #about .lune-value-card__title,
+  #about .lune-value-card__image img,
+  #about .lune-value-card__description {
+    transition: none !important;
+  }
+}
