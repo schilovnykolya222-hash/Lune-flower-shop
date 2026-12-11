@@ -4403,3 +4403,59 @@ html, body {
     transition: none !important;
   }
 }
+
+
+/* Expand the hovered flower photo and reveal its caption at the bottom. */
+#about .lune-values-showcase__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  transition: grid-template-columns .32s cubic-bezier(.22, 1, .36, 1) !important;
+}
+#about .lune-value-card__image img {
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1) !important;
+}
+#about .lune-value-card__description {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .24s ease, transform .32s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .32s !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(1):hover) {
+    grid-template-columns: 1.5fr .75fr .75fr !important;
+  }
+  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(2):hover) {
+    grid-template-columns: .75fr 1.5fr .75fr !important;
+  }
+  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(3):hover) {
+    grid-template-columns: .75fr .75fr 1.5fr !important;
+  }
+  #about .lune-value-card:hover .lune-value-card__image img {
+    transform: scale(1.025);
+  }
+  #about .lune-value-card:hover .lune-value-card__description {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .24s ease, transform .32s cubic-bezier(.22, 1, .36, 1), visibility 0s !important;
+  }
+}
+#about .lune-value-card:focus-visible .lune-value-card__description,
+#about .lune-value-card.is-active .lune-value-card__description {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .24s ease, transform .32s cubic-bezier(.22, 1, .36, 1), visibility 0s !important;
+}
+@media (max-width: 700px) {
+  #about .lune-values-showcase__grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .lune-values-showcase__grid,
+  #about .lune-value-card__image img,
+  #about .lune-value-card__description {
+    transition: none !important;
+  }
+}
