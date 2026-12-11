@@ -4262,3 +4262,13 @@ html, body {
   align-items: center !important;
   text-align: center !important;
 }
+
+
+/* Keep the schedule value on one line within the compact contact pill. */
+#contacts.lune-contact--photo .lune-contact__item {
+  grid-template-columns: 76px minmax(0, 1fr) !important;
+}
+#contacts.lune-contact--photo .lune-contact__item strong {
+  white-space: nowrap !important;
+  font-size: 12px !important;
+}
