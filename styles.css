@@ -4162,3 +4162,19 @@ html, body {
     transform: none !important;
   }
 }
+
+/* Center the mobile contact panel by its midpoint, independent of grid alignment. */
+@media (max-width: 760px) {
+  #contacts.lune-contact--photo {
+    display: block !important;
+    padding-inline: var(--lune-space) !important;
+  }
+  #contacts.lune-contact--photo .lune-contact__panel {
+    position: relative !important;
+    left: 50% !important;
+    right: auto !important;
+    width: min(100%, 480px) !important;
+    margin: 0 !important;
+    transform: translateX(-50%) !important;
+  }
+}
