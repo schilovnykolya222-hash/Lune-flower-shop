@@ -4132,3 +4132,17 @@ html, body {
     margin-left: 0;
   }
 }
+
+/* Center the contact panel on phones and lighten its surface on every screen. */
+.lune-contact--photo .lune-contact__panel {
+  background: rgba(252, 248, 245, .82) !important;
+}
+@media (max-width: 760px) {
+  .lune-contact--photo {
+    place-items: center center;
+  }
+  .lune-contact--photo .lune-contact__panel {
+    justify-self: center;
+    margin-inline: auto;
+  }
+}
