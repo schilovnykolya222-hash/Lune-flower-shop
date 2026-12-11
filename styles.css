@@ -3722,7 +3722,7 @@ html, body {
 }
 @media (max-width: 760px) {
   #custom { min-height: 620px !important; padding-block: 24px !important; }
-  #custom .lune-custom__content { width: 76% !important; }
+  #custom .lune-custom__content { width: 72% !important; }
   #custom .lune-custom__flower { width: 30px !important; height: 36px !important; }
 }
 
