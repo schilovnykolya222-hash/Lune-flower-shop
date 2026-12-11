@@ -3768,3 +3768,35 @@ html, body {
   #custom .lune-custom__flower:nth-child(13),
   #custom .lune-custom__flower:nth-child(14) { display: block !important; }
 }
+
+
+/* Lock the decorative flower canvas to the experience section's own box. */
+#custom {
+  position: relative !important;
+  min-height: 640px !important;
+  height: auto !important;
+  overflow: clip !important;
+}
+#custom .lune-custom__flowers {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  transform: none !important;
+  overflow: clip !important;
+  pointer-events: none !important;
+}
+#custom .lune-custom__flower {
+  position: absolute !important;
+  top: 50%;
+  will-change: left, transform, opacity !important;
+}
+#custom .lune-custom__inner {
+  position: relative !important;
+  z-index: 2 !important;
+}
+@media (max-width: 760px) {
+  #custom { min-height: max(680px, 92svh) !important; }
+  #custom .lune-custom__flowers { height: auto !important; }
+}
