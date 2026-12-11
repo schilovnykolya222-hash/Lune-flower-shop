@@ -2960,3 +2960,25 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     aspect-ratio: 1 / 1 !important;
   }
 }
+
+
+/* Reveal the hero copy in a calm one-second sequence on page load */
+.lune-hero [data-hero-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: lune-hero-reveal .7s cubic-bezier(.22, 1, .36, 1) both;
+}
+.lune-hero [data-hero-reveal="eyebrow"] { animation-delay: 0s; }
+.lune-hero [data-hero-reveal="title"] { animation-delay: 1s; }
+.lune-hero [data-hero-reveal="flower"] { animation-delay: 1.8s; }
+.lune-hero [data-hero-reveal="button"] { animation-delay: 2s; }
+@keyframes lune-hero-reveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lune-hero [data-hero-reveal] {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
