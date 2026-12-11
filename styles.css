@@ -97,7 +97,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .lune-about__video { min-width: 0; aspect-ratio: 9 / 16; max-height: 640px; overflow: hidden; background: #EEE7E0; }
 .lune-about__video-player { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; object-position: center; }
 .lune-values { margin-top: 30px; border-top: 1px solid #DCD1C8; }
-.lune-values > div { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid #DCD1C8; }
+.lune-values > div { display: grid; grid-template-columns: 38px 1fr; gap: 18px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid #DCD1C8; }
 .lune-values span { color: #9C7B79; font-size: 11px; letter-spacing: .08em; }
 .lune-values p { margin: 0; color: var(--lune-muted); font-size: 13px; }
 .lune-values strong { color: var(--lune-ink); font-weight: 600; }
@@ -4200,5 +4200,5 @@ html, body {
 }
 #contacts.lune-contact--photo .lune-contact__details {
   display: grid;
-  gap: 14px !important;
+  gap: 18px !important;
 }
