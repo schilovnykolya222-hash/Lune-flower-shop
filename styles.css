@@ -3851,3 +3851,11 @@ html, body {
     width: 76% !important;
   }
 }
+
+
+/* The removed video left a square aspect ratio on the copy wrapper. */
+#custom .lune-custom__inner {
+  aspect-ratio: auto !important;
+  width: 100% !important;
+  height: auto !important;
+}
