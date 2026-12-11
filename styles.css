@@ -3880,3 +3880,17 @@ html, body {
     height: 34px !important;
   }
 }
+
+
+/* Match the marked scatter layout while keeping the copy zone clear. */
+#custom .lune-custom__content {
+  width: min(50%, 620px) !important;
+}
+#custom .lune-custom__flower {
+  width: clamp(62px, 5vw, 74px) !important;
+  height: clamp(76px, 6vw, 88px) !important;
+}
+@media (max-width: 760px) {
+  #custom .lune-custom__content { width: 70% !important; }
+  #custom .lune-custom__flower { width: 28px !important; height: 34px !important; }
+}
