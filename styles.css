@@ -2982,3 +2982,15 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     animation: none;
   }
 }
+
+
+/* Keep the composition price below all product text, aligned to the left */
+#productDialog #productPrice {
+  display: block;
+  width: 100%;
+  align-self: flex-start;
+  margin: 22px 0 18px;
+  grid-column: auto;
+  grid-row: auto;
+  text-align: left !important;
+}
