@@ -3557,7 +3557,7 @@ html, body {
   transition:
     left 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
     transform 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
-    opacity 1.8s ease-in-out var(--flower-delay, 0ms);
+    opacity 1.2s ease-in-out calc(1.9s + var(--flower-delay, 0ms));
 }
 #custom .lune-custom__flowers.is-spreading .lune-custom__flower { opacity: .98; }
 #custom .lune-custom__content h2 {
@@ -3754,10 +3754,10 @@ html, body {
 #custom {
   height: auto !important;
   min-height: 0 !important;
-  padding-block: 34px 112px !important;
+  padding-block: 34px 40px !important;
 }
 @media (max-width: 760px) {
-  #custom { padding-block: 24px 84px !important; }
+  #custom { padding-block: 24px 36px !important; }
   #custom .lune-custom__flower:nth-child(n + 15) { display: none !important; }
 }
 
