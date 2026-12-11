@@ -4062,3 +4062,26 @@ html, body {
     transition: none !important;
   }
 }
+
+/* Pin the FAQ title to the upper-left corner of its intro panel. */
+#faq {
+  align-items: start !important;
+}
+#faq .lune-faq__intro {
+  display: flex !important;
+  align-self: start !important;
+  justify-self: start !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+#faq .lune-faq__intro h2 {
+  align-self: start !important;
+  margin: 0 !important;
+  text-align: left !important;
+}
+@media (max-width: 760px) {
+  #faq .lune-faq__intro { width: 100%; }
+}
