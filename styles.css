@@ -3345,7 +3345,7 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   isolation: isolate;
   background:
     linear-gradient(rgba(50, 42, 37, .1), rgba(50, 42, 37, .1)),
-    url("assets/lune-contacts-background-natural-left.png") center 52% / cover no-repeat;
+    url("assets/contact-bouquet-banner.jpg") center 52% / cover no-repeat;
 }
 .lune-contact--photo .lune-contact__panel {
   position: relative;
@@ -4109,5 +4109,26 @@ html, body {
   #faq {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 20px !important;
+  }
+}
+
+/* Place the contact information on the open left side of the bouquet banner. */
+.lune-contact--photo {
+  place-items: center start;
+  background-position: center, 68% center !important;
+  background-size: cover, cover !important;
+}
+.lune-contact--photo .lune-contact__panel {
+  justify-self: start;
+  margin-left: clamp(0px, 5vw, 84px);
+}
+@media (max-width: 700px) {
+  .lune-contact--photo {
+    place-items: center start;
+    background-position: center, 76% center !important;
+  }
+  .lune-contact--photo .lune-contact__panel {
+    width: min(calc(100vw - 2 * var(--lune-space)), 480px);
+    margin-left: 0;
   }
 }
