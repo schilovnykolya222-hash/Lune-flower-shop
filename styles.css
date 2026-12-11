@@ -4404,20 +4404,20 @@ html, body {
   }
 }
 
-
-/* Expand the hovered flower photo and reveal its caption at the bottom. */
+/* Restore the in-card photo fan on hover without opening a full-screen viewer. */
 #about .lune-values-showcase__grid {
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  transition: grid-template-columns .32s cubic-bezier(.22, 1, .36, 1) !important;
+  transition: grid-template-columns .42s cubic-bezier(.22, 1, .36, 1) !important;
 }
 #about .lune-value-card__image img {
-  transition: transform .32s cubic-bezier(.22, 1, .36, 1) !important;
+  transform: scale(1);
+  transition: transform .42s cubic-bezier(.22, 1, .36, 1) !important;
 }
 #about .lune-value-card__description {
   visibility: hidden;
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity .24s ease, transform .32s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .32s !important;
+  transform: translateY(8px);
+  transition: opacity .28s ease, transform .38s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .38s !important;
 }
 @media (hover: hover) and (pointer: fine) {
   #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(1):hover) {
@@ -4436,7 +4436,7 @@ html, body {
     visibility: visible;
     opacity: 1;
     transform: translateY(0);
-    transition: opacity .24s ease, transform .32s cubic-bezier(.22, 1, .36, 1), visibility 0s !important;
+    transition: opacity .28s ease, transform .38s cubic-bezier(.22, 1, .36, 1), visibility 0s !important;
   }
 }
 #about .lune-value-card:focus-visible .lune-value-card__description,
@@ -4444,7 +4444,7 @@ html, body {
   visibility: visible;
   opacity: 1;
   transform: translateY(0);
-  transition: opacity .24s ease, transform .32s cubic-bezier(.22, 1, .36, 1), visibility 0s !important;
+  transition: opacity .28s ease, transform .38s cubic-bezier(.22, 1, .36, 1), visibility 0s !important;
 }
 @media (max-width: 700px) {
   #about .lune-values-showcase__grid {
@@ -4458,126 +4458,4 @@ html, body {
   #about .lune-value-card__description {
     transition: none !important;
   }
-}
-
-
-/* Full-screen viewer for flower photos with the caption anchored at the bottom. */
-.lune-photo-viewer {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  background: #2f2926;
-  color: #fffaf7;
-}
-.lune-photo-viewer::backdrop {
-  background: rgba(31, 26, 23, .94);
-}
-.lune-photo-viewer__figure {
-  position: relative;
-  display: grid;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  place-items: center;
-}
-.lune-photo-viewer__image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  padding: clamp(20px, 4vw, 56px);
-  object-fit: contain;
-}
-.lune-photo-viewer__caption {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  display: grid;
-  gap: 5px;
-  padding: 38px clamp(22px, 6vw, 84px) 28px;
-  background: linear-gradient(transparent, rgba(28, 23, 21, .78));
-  text-align: center;
-}
-.lune-photo-viewer__title {
-  font: 500 clamp(22px, 3vw, 34px)/1.15 var(--lune-font-display);
-}
-.lune-photo-viewer__description {
-  font-size: 14px;
-  line-height: 1.45;
-}
-.lune-photo-viewer__close {
-  position: absolute;
-  z-index: 1;
-  top: max(16px, env(safe-area-inset-top));
-  right: max(16px, env(safe-area-inset-right));
-  display: grid;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  place-items: center;
-  border: 1px solid rgba(255,255,255,.55);
-  border-radius: 50%;
-  background: rgba(35,30,27,.38);
-  color: white;
-  font: 300 30px/1 Arial, sans-serif;
-  cursor: pointer;
-}
-.lune-photo-viewer__close:hover {
-  background: rgba(35,30,27,.7);
-}
-@media (max-width: 700px) {
-  .lune-photo-viewer__image {
-    padding: 12px 12px 96px;
-  }
-  .lune-photo-viewer__caption {
-    padding: 28px 20px max(20px, env(safe-area-inset-bottom));
-  }
-  .lune-photo-viewer__description {
-    font-size: 13px;
-  }
-}
-
-
-/* Put each bouquet price directly below its name and tag, left-aligned. */
-#catalog .lune-card__body {
-  grid-template-columns: minmax(0, 1fr) !important;
-}
-#catalog .lune-card__meta {
-  grid-column: 1 !important;
-  grid-row: 1 !important;
-}
-#catalog .lune-card__price {
-  grid-column: 1 !important;
-  grid-row: 2 !important;
-  justify-self: start !important;
-  margin: 0 !important;
-  text-align: left !important;
-}
-#catalog .lune-card__action {
-  grid-column: 1 / -1 !important;
-  grid-row: 3 !important;
-  margin-top: 6px !important;
-}
-
-
-/* Keep bouquet names and prices on the same left edge. */
-#catalog .lune-card__meta,
-#catalog .lune-card__meta h3,
-#catalog .lune-card__price {
-  justify-self: start !important;
-  text-align: left !important;
-}
-#catalog .lune-card__title-button {
-  justify-content: flex-start !important;
-  text-align: left !important;
 }
