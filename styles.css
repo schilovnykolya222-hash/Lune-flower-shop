@@ -3470,3 +3470,19 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
 @media (max-width: 760px) {
   #custom { scroll-margin-top: 56px; }
 }
+
+
+/* Match the visible length of all lower floating flowers on desktop and mobile */
+#custom .lune-custom__flower--peach,
+#custom .lune-custom__flower--anthurium,
+#custom .lune-custom__flower--ranunculus-bottom {
+  width: auto !important;
+  height: clamp(190px, 20vw, 230px) !important;
+}
+@media (max-width: 760px) {
+  #custom .lune-custom__flower--peach,
+  #custom .lune-custom__flower--anthurium,
+  #custom .lune-custom__flower--ranunculus-bottom {
+    height: 150px !important;
+  }
+}
