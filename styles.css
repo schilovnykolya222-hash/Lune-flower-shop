@@ -4459,3 +4459,31 @@ html, body {
     transition: none !important;
   }
 }
+
+
+/* Softer hover glide and image zoom for bouquet cards. */
+#about .lune-values-showcase__grid {
+  transition: grid-template-columns .72s cubic-bezier(.4, 0, .2, 1) !important;
+}
+#about .lune-value-card__image img {
+  transition: transform .72s cubic-bezier(.4, 0, .2, 1) !important;
+  will-change: transform;
+}
+#about .lune-value-card__description {
+  transition: opacity .42s ease-in-out, transform .55s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .55s !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  #about .lune-value-card:hover .lune-value-card__image img {
+    transform: scale(1.045) translateY(-2px);
+  }
+  #about .lune-value-card:hover .lune-value-card__description {
+    transition: opacity .42s ease-in-out, transform .55s cubic-bezier(.4, 0, .2, 1), visibility 0s !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .lune-values-showcase__grid,
+  #about .lune-value-card__image img,
+  #about .lune-value-card__description {
+    transition: none !important;
+  }
+}
