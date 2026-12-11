@@ -4202,3 +4202,10 @@ html, body {
   display: grid;
   gap: 18px !important;
 }
+
+/* Shorter centered contact rows inside the information panel. */
+#contacts.lune-contact--photo .lune-contact__details {
+  width: min(100%, 320px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
