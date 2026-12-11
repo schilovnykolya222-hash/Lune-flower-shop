@@ -3984,3 +3984,45 @@ html, body {
     transition: none !important;
   }
 }
+
+/* Use matching, interpolable grid tracks to prevent the hover expansion snap. */
+#about .lune-values-showcase__grid {
+  grid-template-columns: 1fr 1fr 1fr;
+  transition: grid-template-columns 2.4s cubic-bezier(.4, 0, .2, 1) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(1):hover),
+  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(1):focus-visible),
+  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(1).is-active) {
+    grid-template-columns: 1.35fr .825fr .825fr;
+  }
+  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(2):hover),
+  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(2):focus-visible),
+  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(2).is-active) {
+    grid-template-columns: .825fr 1.35fr .825fr;
+  }
+  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(3):hover),
+  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(3):focus-visible),
+  #about .lune-values-showcase__grid:has(.lune-value-card:nth-child(3).is-active) {
+    grid-template-columns: .825fr .825fr 1.35fr;
+  }
+}
+#about .lune-value-card__image img {
+  transition: transform 2s cubic-bezier(.4, 0, .2, 1), filter 1.8s ease-in-out !important;
+}
+#about .lune-value-card__description {
+  transition: opacity 1.4s ease-in-out, transform 1.7s cubic-bezier(.4, 0, .2, 1) !important;
+}
+@media (max-width: 700px) {
+  #about .lune-values-showcase__grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .lune-values-showcase__grid,
+  #about .lune-value-card__image img,
+  #about .lune-value-card__description {
+    transition: none !important;
+  }
+}
