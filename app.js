@@ -304,7 +304,7 @@ if (flowerRevealSection && flowerLayer && revealFlowers.length) {
     const flowerObserver = new IntersectionObserver((entries, observer) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.unobserve(flowerRevealSection);
-      window.setTimeout(spreadFlowers, reducedMotion ? 0 : 3350);
+      window.setTimeout(spreadFlowers, reducedMotion ? 0 : 2400);
     }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
     flowerObserver.observe(flowerRevealSection);
   } else {
