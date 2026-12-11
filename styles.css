@@ -4539,7 +4539,7 @@ html, body {
 :root {
   --lune-font-display: "Playfair Display", Georgia, serif;
   --lune-font-ui: "Playfair Display", Georgia, serif;
-  --lune-heading-size: clamp(32px, 3vw, 40px);
+  --lune-heading-size: clamp(29px, 2.7vw, 36px);
   --lune-copy-size: clamp(16px, 1.05vw, 18px);
 }
 body {
