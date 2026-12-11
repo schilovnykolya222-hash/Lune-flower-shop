@@ -4135,7 +4135,7 @@ html, body {
 
 /* Center the contact panel on phones and lighten its surface on every screen. */
 .lune-contact--photo .lune-contact__panel {
-  background: rgba(252, 248, 245, .82) !important;
+  background: rgba(252, 248, 245, .68) !important;
 }
 @media (max-width: 760px) {
   .lune-contact--photo {
