@@ -3345,7 +3345,7 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
   isolation: isolate;
   background:
     linear-gradient(rgba(50, 42, 37, .1), rgba(50, 42, 37, .1)),
-    url("assets/lune-contacts-background-left.png") center 52% / cover no-repeat;
+    url("assets/lune-contacts-background-natural-left.png") center 52% / cover no-repeat;
 }
 .lune-contact--photo .lune-contact__panel {
   position: relative;
@@ -3535,3 +3535,77 @@ html, body {
 
 /* The contact background already places the bouquet on the left. */
 .lune-contact--photo { background-size: cover; background-position: center 52%; }
+
+
+/* Narrow the custom section and reserve the center for the copy */
+#custom {
+  width: min(calc(100% - 2 * var(--lune-space)), 1360px);
+  margin-inline: auto;
+  overflow: visible !important;
+  min-height: clamp(580px, 58vw, 780px);
+}
+#custom .lune-custom__flowers { inset: 0; overflow: visible !important; }
+#custom .lune-custom__content {
+  width: min(54%, 680px);
+  margin-inline: auto;
+}
+#custom .lune-custom__flower {
+  width: clamp(76px, 7vw, 100px) !important;
+  height: clamp(92px, 8.5vw, 116px) !important;
+  object-fit: contain;
+  opacity: 0;
+  transition:
+    left 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+    top 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+    transform 3.6s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+    opacity 1.8s ease-in-out var(--flower-delay, 0ms);
+}
+#custom .lune-custom__flowers.is-spreading .lune-custom__flower { opacity: .98; }
+#custom .lune-custom__content h2 {
+  transition: opacity 1.45s ease-in-out, transform 1.55s cubic-bezier(.42, 0, .22, 1);
+}
+#custom .lune-custom__content .lune-custom__text {
+  transition: opacity 1.55s ease-in-out, transform 1.65s cubic-bezier(.42, 0, .22, 1);
+  transition-delay: .4s !important;
+}
+#custom .lune-custom__content .lune-custom__action {
+  transition: opacity 1.5s ease-in-out, transform 1.6s cubic-bezier(.42, 0, .22, 1);
+  transition-delay: .85s !important;
+}
+@media (max-width: 760px) {
+  #custom {
+    width: calc(100% - 24px);
+    min-height: 580px;
+  }
+  #custom .lune-custom__content { width: 76%; }
+  #custom .lune-custom__flower {
+    width: 36px !important;
+    height: 44px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #custom .lune-custom__flower,
+  #custom .lune-custom__content h2,
+  #custom .lune-custom__content .lune-custom__text,
+  #custom .lune-custom__content .lune-custom__action {
+    transition: none !important;
+  }
+  #custom .lune-custom__flower { opacity: .98; }
+}
+
+/* Keep the gentle staggered scroll reveal on the value cards */
+#about .lune-values-showcase__grid.is-scroll-reveal-pending .lune-value-card {
+  opacity: 0;
+  transform: translateY(24px) scale(.985);
+}
+#about .lune-value-card {
+  transition: opacity 1.2s ease var(--value-reveal-delay, 0ms), transform 1.65s cubic-bezier(.22, 1, .36, 1) var(--value-reveal-delay, 0ms);
+}
+#about .lune-values-showcase__grid.is-scroll-revealed .lune-value-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .lune-value-card { transition: none !important; opacity: 1 !important; transform: none !important; }
+}
+
