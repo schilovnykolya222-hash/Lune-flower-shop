@@ -281,14 +281,25 @@ if (flowerRevealSection && flowerLayer && revealFlowers.length) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   revealFlowers.forEach((flower, index) => flower.style.setProperty('--flower-delay', `${index * 85}ms`));
   const mobileFlowerLayout = window.matchMedia('(max-width: 760px)');
-  const setFlowerPositions = (spread = false, repositionRows = false) => {
+  const getTextOrigin = () => {
+    const intro = flowerRevealSection.querySelector('.lune-custom__intro');
+    const layerBox = flowerLayer.getBoundingClientRect();
+    const textBox = intro?.getBoundingClientRect();
+    if (!textBox || !layerBox.width || !layerBox.height) return { x: 50, y: 44 };
+    return {
+      x: Math.max(10, Math.min(90, ((textBox.left + textBox.width / 2 - layerBox.left) / layerBox.width) * 100)),
+      y: Math.max(18, Math.min(70, ((textBox.top + textBox.height / 2 - layerBox.top) / layerBox.height) * 100))
+    };
+  };
+  const setFlowerPositions = (spread = false) => {
     const mobile = mobileFlowerLayout.matches;
+    const origin = getTextOrigin();
     revealFlowers.forEach((flower) => {
-      const x = spread ? Number(mobile ? flower.dataset.mobileX : flower.dataset.endX) : Number(flower.dataset.startX);
-      // Keep the vertical row fixed; unfold the flowers sideways without a downward slide.
-      if (repositionRows) flower.style.top = `${Number(mobile ? flower.dataset.mobileY : flower.dataset.endY)}%`;
+      const x = spread ? Number(mobile ? flower.dataset.mobileX : flower.dataset.endX) : origin.x;
+      const y = spread ? Number(mobile ? flower.dataset.mobileY : flower.dataset.endY) : origin.y;
       const rotation = spread ? Number(flower.dataset.turn || 0) : 0;
       flower.style.left = `${x}%`;
+      flower.style.top = `${y}%`;
       flower.style.transform = `translate(-50%, -50%) rotate(${rotation}deg) scale(${spread ? 1 : .72})`;
       flower.style.opacity = spread ? '.98' : '0';
     });
@@ -299,7 +310,7 @@ if (flowerRevealSection && flowerLayer && revealFlowers.length) {
     flowerLayer.classList.add('is-spreading');
     setFlowerPositions(true);
   };
-  setFlowerPositions(false, true);
+  setFlowerPositions(false);
   if ('IntersectionObserver' in window) {
     const flowerObserver = new IntersectionObserver((entries, observer) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
@@ -310,7 +321,7 @@ if (flowerRevealSection && flowerLayer && revealFlowers.length) {
   } else {
     spreadFlowers();
   }
-  mobileFlowerLayout.addEventListener('change', () => setFlowerPositions(flowersHaveSpread, true));
+  mobileFlowerLayout.addEventListener('change', () => setFlowerPositions(flowersHaveSpread));
 }
 
 /* Stagger the three bouquet-value cards as they enter the viewport. */
