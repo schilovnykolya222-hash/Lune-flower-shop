@@ -4146,3 +4146,19 @@ html, body {
     margin-inline: auto;
   }
 }
+
+/* Force the contact information window to the true horizontal center on phones. */
+@media (max-width: 760px) {
+  #contacts.lune-contact--photo {
+    justify-items: center !important;
+    place-items: center center !important;
+  }
+  #contacts.lune-contact--photo .lune-contact__panel {
+    justify-self: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+  }
+}
