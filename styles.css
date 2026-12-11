@@ -3922,3 +3922,28 @@ html, body {
       opacity 1s ease-in-out var(--flower-delay, 0ms) !important;
   }
 }
+
+
+/* Compact mobile composition: keep the fan close to the copy and CTA. */
+@media (max-width: 760px) {
+  #custom {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 14px 0 28px !important;
+  }
+  #custom .lune-custom__inner {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  #custom .lune-custom__content {
+    width: min(74%, 440px) !important;
+  }
+  #custom .lune-custom__flowers {
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+  #custom .lune-custom__flower {
+    width: 25px !important;
+    height: 31px !important;
+  }
+}
