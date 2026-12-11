@@ -4568,3 +4568,16 @@ html, body {
   grid-row: 3 !important;
   margin-top: 6px !important;
 }
+
+
+/* Keep bouquet names and prices on the same left edge. */
+#catalog .lune-card__meta,
+#catalog .lune-card__meta h3,
+#catalog .lune-card__price {
+  justify-self: start !important;
+  text-align: left !important;
+}
+#catalog .lune-card__title-button {
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
