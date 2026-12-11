@@ -3675,3 +3675,16 @@ html, body {
     width: min(76%, 620px) !important;
   }
 }
+
+
+/* Override the legacy 760px flower-layer limit so marked side areas are reachable */
+#custom .lune-custom__flowers {
+  position: absolute !important;
+  inset: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  transform: none !important;
+}
