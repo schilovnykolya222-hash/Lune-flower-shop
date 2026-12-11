@@ -12,8 +12,8 @@
   --lune-ink: #403A37;
   --lune-muted: #746C66;
   --lune-line: #E6DED6;
-  --lune-font-display: "Lora", Georgia, serif;
-  --lune-font-ui: "Cormorant Garamond", Georgia, serif;
+  --lune-font-display: "Playfair Display", Georgia, serif;
+  --lune-font-ui: "Playfair Display", Georgia, serif;
   --lune-space: clamp(24px, 5vw, 72px);
   --lune-wrap: 1320px;
 }
@@ -4537,8 +4537,8 @@ html, body {
 
 /* Shared site typography: one scale for headings and one for all supporting text. */
 :root {
-  --lune-font-display: "Lora", Georgia, serif;
-  --lune-font-ui: "Cormorant Garamond", Georgia, serif;
+  --lune-font-display: "Playfair Display", Georgia, serif;
+  --lune-font-ui: "Playfair Display", Georgia, serif;
   --lune-heading-size: clamp(32px, 3vw, 40px);
   --lune-copy-size: clamp(14px, 1vw, 16px);
 }
