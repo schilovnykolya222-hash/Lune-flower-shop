@@ -333,12 +333,13 @@ if (flowerRevealSection && flowerLayer && revealFlowers.length) {
   };
   setFlowerPositions(false);
   if ('IntersectionObserver' in window) {
+    const flowerObserverTarget = flowerButton || flowerRevealSection;
     const flowerObserver = new IntersectionObserver((entries, observer) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.unobserve(flowerRevealSection);
+      observer.unobserve(flowerObserverTarget);
       spreadAfterButton();
     }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
-    flowerObserver.observe(flowerRevealSection);
+    flowerObserver.observe(flowerObserverTarget);
   } else {
     spreadFlowers();
   }
