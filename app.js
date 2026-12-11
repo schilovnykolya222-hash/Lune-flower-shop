@@ -241,7 +241,7 @@ if ('IntersectionObserver' in window) {
     });
   }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
   orderRevealItems.forEach((item, index) => {
-    const delay = index === 0 ? 0 : 300 + (index - 1) * 320;
+    const delay = index === 0 ? 0 : 200 + (index - 1) * 200;
     item.style.setProperty('--step-reveal-delay', `${delay}ms`);
     orderStepsObserver.observe(item);
   });
