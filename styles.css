@@ -4540,7 +4540,7 @@ html, body {
   --lune-font-display: "Playfair Display", Georgia, serif;
   --lune-font-ui: "Playfair Display", Georgia, serif;
   --lune-heading-size: clamp(32px, 3vw, 40px);
-  --lune-copy-size: clamp(14px, 1vw, 16px);
+  --lune-copy-size: clamp(16px, 1.05vw, 18px);
 }
 body {
   font-family: var(--lune-font-ui) !important;
