@@ -4226,3 +4226,21 @@ html, body {
 #contacts.lune-contact--photo .lune-contact__item strong {
   text-align: center !important;
 }
+
+/* Keep contact rows moderately wide, compact, and centered without stacking text. */
+#contacts.lune-contact--photo .lune-contact__details {
+  width: min(100%, 320px) !important;
+}
+#contacts.lune-contact--photo .lune-contact__item {
+  display: grid !important;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr) !important;
+  justify-items: center !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 12px !important;
+  text-align: center !important;
+}
+#contacts.lune-contact--photo .lune-contact__item span,
+#contacts.lune-contact--photo .lune-contact__item strong {
+  text-align: center !important;
+}
