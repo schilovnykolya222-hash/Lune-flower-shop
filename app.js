@@ -279,6 +279,7 @@ const revealFlowers = flowerLayer ? [...flowerLayer.querySelectorAll('[data-star
 if (flowerRevealSection && flowerLayer && revealFlowers.length) {
   let flowersHaveSpread = false;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  revealFlowers.forEach((flower, index) => flower.style.setProperty('--flower-delay', `${index * 85}ms`));
   const setFlowerPositions = (spread = false) => {
     const mobile = window.matchMedia('(max-width: 760px)').matches;
     revealFlowers.forEach((flower) => {
@@ -302,7 +303,7 @@ if (flowerRevealSection && flowerLayer && revealFlowers.length) {
     const flowerObserver = new IntersectionObserver((entries, observer) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.unobserve(flowerRevealSection);
-      window.setTimeout(spreadFlowers, reducedMotion ? 0 : 1750);
+      window.setTimeout(spreadFlowers, reducedMotion ? 0 : 2200);
     }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
     flowerObserver.observe(flowerRevealSection);
   } else {
