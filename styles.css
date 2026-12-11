@@ -3486,3 +3486,15 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     height: 112px !important;
   }
 }
+
+
+/* Let scroll-positioned flowers extend beyond the custom section vertically */
+#custom {
+  overflow: visible !important;
+}
+#custom .lune-custom__flowers {
+  overflow: visible !important;
+}
+html, body {
+  overflow-x: clip;
+}
