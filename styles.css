@@ -4317,3 +4317,18 @@ html, body {
   margin-left: 0 !important;
   margin-right: auto !important;
 }
+
+
+/* Set the flower showcase hover transitions to 0.30 seconds. */
+#about .lune-values-showcase__grid {
+  transition: grid-template-columns .30s cubic-bezier(.4, 0, .2, 1) !important;
+}
+#about .lune-value-card__title {
+  transition: font-size .30s cubic-bezier(.4, 0, .2, 1) !important;
+}
+#about .lune-value-card__image img {
+  transition: transform .30s ease-in-out, filter .30s ease-in-out !important;
+}
+#about .lune-value-card__description {
+  transition: opacity .30s ease-in-out, transform .30s cubic-bezier(.4, 0, .2, 1) !important;
+}
