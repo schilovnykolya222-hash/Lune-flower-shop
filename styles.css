@@ -3312,3 +3312,91 @@ button.lune-builder-flower:focus-visible { outline: 2px solid #B78989; outline-o
     width: clamp(54px, 15vw, 64px);
   }
 }
+
+
+/* One calm, consistent hover motion across the three bouquet value cards */
+#about .lune-values-showcase__grid {
+  transition: grid-template-columns 1.6s cubic-bezier(.22, 1, .36, 1);
+}
+#about .lune-value-card__image img {
+  transform: scale(1);
+  transition: transform 1.6s cubic-bezier(.22, 1, .36, 1), filter 1.2s ease;
+  will-change: transform;
+}
+#about .lune-value-card__description {
+  transition: opacity 1s ease, transform 1.2s cubic-bezier(.22, 1, .36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  #about .lune-value-card:hover .lune-value-card__image img,
+  #about .lune-value-card:focus-visible .lune-value-card__image img,
+  #about .lune-value-card.is-active .lune-value-card__image img {
+    transform: scale(1.045);
+  }
+}
+
+/* Photo-backed contact panel */
+.lune-contact--photo {
+  position: relative;
+  display: grid;
+  min-height: clamp(620px, 56vw, 820px);
+  place-items: center;
+  padding: clamp(38px, 6vw, 72px) var(--lune-space);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(rgba(50, 42, 37, .1), rgba(50, 42, 37, .1)),
+    url("assets/lune-contacts-background.jpg") center 52% / cover no-repeat;
+}
+.lune-contact--photo .lune-contact__panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  padding: clamp(30px, 5vw, 54px);
+  background: rgba(252, 248, 245, .94);
+  text-align: center;
+}
+.lune-contact--photo .lune-contact__flower {
+  display: block;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
+  object-fit: contain;
+  transform-origin: 50% 50%;
+  animation: lune-contact-flower-turn 22s linear infinite;
+}
+@keyframes lune-contact-flower-turn {
+  to { transform: rotate(360deg); }
+}
+.lune-contact--photo h2 {
+  margin: 0;
+  font-family: var(--lune-font-display);
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 400;
+  line-height: 1.06;
+}
+.lune-contact--photo > .lune-contact__panel > p {
+  max-width: 46ch;
+  margin: 18px auto 0;
+  color: var(--lune-muted);
+  font-family: var(--lune-font-ui);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.lune-contact--photo .lune-contact__cta { margin-top: 24px; }
+.lune-contact--photo .lune-contact__details { margin-top: 28px; }
+@media (max-width: 700px) {
+  .lune-contact--photo {
+    min-height: 0;
+    padding-block: 34px;
+    background-position: 54% center;
+  }
+  .lune-contact--photo .lune-contact__panel { padding: 28px 22px; }
+  .lune-contact--photo h2 { font-size: clamp(30px, 8vw, 38px); }
+  .lune-contact--photo > .lune-contact__panel > p { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lune-contact--photo .lune-contact__flower { animation: none; }
+  #about .lune-values-showcase__grid,
+  #about .lune-value-card__image img,
+  #about .lune-value-card__description { transition-duration: .01ms; }
+}
