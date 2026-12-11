@@ -4209,3 +4209,20 @@ html, body {
   margin-left: auto !important;
   margin-right: auto !important;
 }
+
+/* Compact contact cards with centered labels and values. */
+#contacts.lune-contact--photo .lune-contact__details {
+  width: min(100%, 260px) !important;
+  margin-inline: auto !important;
+}
+#contacts.lune-contact--photo .lune-contact__item {
+  grid-template-columns: minmax(0, 1fr) !important;
+  justify-items: center;
+  gap: 5px !important;
+  padding: 10px 12px;
+  text-align: center !important;
+}
+#contacts.lune-contact--photo .lune-contact__item span,
+#contacts.lune-contact--photo .lune-contact__item strong {
+  text-align: center !important;
+}
