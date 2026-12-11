@@ -3859,3 +3859,24 @@ html, body {
   width: 100% !important;
   height: auto !important;
 }
+
+
+/* Scatter flower cutouts in clear side lanes around the custom-order copy. */
+#custom .lune-custom__content {
+  width: min(52%, 620px) !important;
+  z-index: 2 !important;
+}
+#custom .lune-custom__flower {
+  width: clamp(64px, 5.2vw, 78px) !important;
+  height: clamp(78px, 6.2vw, 94px) !important;
+  object-fit: contain !important;
+}
+@media (max-width: 760px) {
+  #custom .lune-custom__content {
+    width: 70% !important;
+  }
+  #custom .lune-custom__flower {
+    width: 28px !important;
+    height: 34px !important;
+  }
+}
