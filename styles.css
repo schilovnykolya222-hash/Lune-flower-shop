@@ -4608,3 +4608,21 @@ html, body {
     transition: none !important;
   }
 }
+
+
+/* Center the homepage headline and order button on mobile. */
+@media (max-width: 760px) {
+  .lune-hero__copy {
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .lune-hero__copy h1 {
+    align-self: center !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+  .lune-hero__copy .lune-button {
+    align-self: center !important;
+    margin-inline: auto !important;
+  }
+}
