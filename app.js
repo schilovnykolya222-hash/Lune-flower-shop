@@ -272,9 +272,10 @@ if (experienceIntro) {
 }
 
 
-/* Reveal the copy first, then let the flowers unfold from the center. */
+/* Reveal the copy first, then spread the flowers as soon as the CTA finishes appearing. */
 const flowerRevealSection = document.querySelector('#custom');
 const flowerLayer = flowerRevealSection?.querySelector('.lune-custom__flowers');
+const flowerButton = flowerRevealSection?.querySelector('.lune-custom__action');
 const revealFlowers = flowerLayer ? [...flowerLayer.querySelectorAll('[data-start-x]')] : [];
 if (flowerRevealSection && flowerLayer && revealFlowers.length) {
   let flowersHaveSpread = false;
@@ -310,12 +311,32 @@ if (flowerRevealSection && flowerLayer && revealFlowers.length) {
     flowerLayer.classList.add('is-spreading');
     setFlowerPositions(true);
   };
+  const spreadAfterButton = () => {
+    if (reducedMotion || !flowerButton) {
+      spreadFlowers();
+      return;
+    }
+    let fallbackTimer;
+    const onButtonShown = (event) => {
+      if (event.target !== flowerButton || event.propertyName !== 'opacity') return;
+      if (window.getComputedStyle(flowerButton).opacity !== '1') return;
+      flowerButton.removeEventListener('transitionend', onButtonShown);
+      window.clearTimeout(fallbackTimer);
+      window.setTimeout(spreadFlowers, 0);
+    };
+    flowerButton.addEventListener('transitionend', onButtonShown);
+    // Fallback for browsers that skip transition events while the tab is inactive.
+    fallbackTimer = window.setTimeout(() => {
+      flowerButton.removeEventListener('transitionend', onButtonShown);
+      spreadFlowers();
+    }, 3200);
+  };
   setFlowerPositions(false);
   if ('IntersectionObserver' in window) {
     const flowerObserver = new IntersectionObserver((entries, observer) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.unobserve(flowerRevealSection);
-      window.setTimeout(spreadFlowers, reducedMotion ? 0 : 2400);
+      spreadAfterButton();
     }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
     flowerObserver.observe(flowerRevealSection);
   } else {
