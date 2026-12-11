@@ -4085,3 +4085,29 @@ html, body {
 @media (max-width: 760px) {
   #faq .lune-faq__intro { width: 100%; }
 }
+
+/* FAQ reference layout only: heading on the left, existing question list on the right. */
+#faq {
+  display: grid !important;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr) !important;
+  align-items: start !important;
+  gap: clamp(32px, 6vw, 84px) !important;
+}
+#faq .lune-faq__intro {
+  align-self: start !important;
+  justify-self: start !important;
+  width: 100% !important;
+}
+#faq .lune-faq__intro h2 {
+  text-align: left !important;
+}
+#faq .lune-faq__list {
+  align-self: start !important;
+  width: 100% !important;
+}
+@media (max-width: 760px) {
+  #faq {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+}
