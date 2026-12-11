@@ -3727,3 +3727,26 @@ html, body {
   #custom .lune-custom__content { width: 76% !important; }
   #custom .lune-custom__flower { width: 30px !important; height: 36px !important; }
 }
+
+
+/* Compact the section so it ends just below the order button */
+#custom {
+  height: auto !important;
+  min-height: 0 !important;
+  padding-block: 34px 20px !important;
+  overflow: visible !important;
+}
+#custom .lune-custom__inner,
+#custom .lune-custom__content {
+  height: auto !important;
+  min-height: 0 !important;
+}
+#custom .lune-custom__flower {
+  width: clamp(68px, 5.5vw, 88px) !important;
+  height: clamp(76px, 6vw, 96px) !important;
+}
+@media (max-width: 760px) {
+  #custom { padding-block: 24px 16px !important; }
+  #custom .lune-custom__flower { width: 28px !important; height: 34px !important; }
+  #custom .lune-custom__flower:nth-child(n + 13) { display: none !important; }
+}
