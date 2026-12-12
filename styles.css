@@ -4897,3 +4897,16 @@ html, body {
     margin-inline-end: 14px !important;
   }
 }
+
+
+/* Preserve the same leading gap as the card-to-card gap, even at scroll start. */
+@media (max-width: 760px) {
+  #about .lune-values-showcase__grid {
+    border-inline: 14px solid transparent !important;
+    padding-inline: 0 !important;
+    scroll-padding-inline: 0 !important;
+  }
+  #about .lune-value-card:first-child {
+    margin-inline-start: 0 !important;
+  }
+}
