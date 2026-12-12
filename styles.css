@@ -4950,3 +4950,11 @@ html, body {
     transform 2.8s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
     opacity .85s ease-in-out 0s !important;
 }
+
+
+/* Keep the delivery headline compact so it wraps in about three lines. */
+#delivery .lune-delivery__copy h2 {
+  max-width: 18ch !important;
+  font-size: clamp(30px, 3.2vw, 42px) !important;
+  line-height: 1.08 !important;
+}
