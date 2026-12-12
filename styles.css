@@ -5244,3 +5244,11 @@ h1, h2, h3, h4, h5, h6 {
 #contacts.lune-contact--photo .lune-contact__details {
   margin-top: 64px !important;
 }
+
+
+/* Keep 80px between content blocks on mobile: 40px on each adjoining section. */
+@media (max-width: 768px) {
+  main > section {
+    padding-block: 40px !important;
+  }
+}
