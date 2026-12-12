@@ -5014,3 +5014,94 @@ html, body, body * {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--lune-font-display) !important;
 }
+
+
+/* Lune spacing scale: 8px rhythm, with semantic spacing roles. */
+:root {
+  --lune-space-1: 8px;
+  --lune-space-2: 16px;
+  --lune-space-3: 24px;
+  --lune-space-4: 32px;
+  --lune-space-5: 40px;
+  --lune-space-6: 48px;
+  --lune-space-7: 64px;
+  --lune-space-8: 80px;
+  --lune-space-9: 96px;
+  --lune-space-10: 128px;
+
+  --lune-space-related: var(--lune-space-1);
+  --lune-space-heading-text: var(--lune-space-2);
+  --lune-space-heading-content: var(--lune-space-4);
+  --lune-space-section-gap: var(--lune-space-9);
+  --lune-space-section-pad: var(--lune-space-6);
+  --lune-space-page-gutter: var(--lune-space-5);
+  --lune-space: var(--lune-space-page-gutter);
+}
+
+/* Equal half-padding creates the full section-to-section rhythm. */
+#catalog.lune-catalog,
+#about.lune-values-showcase,
+#how-to-order.lune-steps,
+#delivery.lune-delivery,
+#faq.lune-faq,
+#contacts.lune-contact {
+  padding-block: var(--lune-space-section-pad) !important;
+}
+
+.lune-hero__inner { gap: var(--lune-space-4) !important; }
+.lune-custom,
+.lune-delivery { gap: var(--lune-space-6) !important; }
+.lune-about__inner { gap: var(--lune-space-7) !important; }
+.lune-catalog__heading { margin-bottom: var(--lune-space-heading-content) !important; }
+.lune-catalog__intro { margin-top: var(--lune-space-related) !important; }
+.lune-grid { column-gap: var(--lune-space-3) !important; row-gap: var(--lune-space-4) !important; }
+.lune-card__body { row-gap: var(--lune-space-related) !important; column-gap: var(--lune-space-2) !important; }
+.lune-custom__copy > p:not(.lune-eyebrow),
+.lune-about__copy > p:not(.lune-eyebrow),
+.lune-delivery__copy > p:not(.lune-eyebrow),
+.lune-contact > p:not(.lune-eyebrow) {
+  margin-top: var(--lune-space-heading-text) !important;
+}
+.lune-steps h2 { margin-bottom: var(--lune-space-heading-content) !important; }
+.lune-steps__grid { gap: var(--lune-space-3) !important; }
+.lune-steps h3 { margin: var(--lune-space-2) 0 var(--lune-space-related) !important; }
+.lune-values > div { gap: var(--lune-space-2) !important; padding-block: var(--lune-space-2) !important; }
+.lune-faq { column-gap: var(--lune-space-7) !important; row-gap: var(--lune-space-4) !important; }
+.lune-faq summary { padding-block: var(--lune-space-2) !important; }
+.lune-faq details p { padding-bottom: var(--lune-space-2) !important; }
+.lune-contact .lune-contact__details { gap: var(--lune-space-related) !important; }
+
+@media (max-width: 768px) {
+  :root {
+    --lune-space-page-gutter: var(--lune-space-3);
+    --lune-space-section-pad: var(--lune-space-4);
+    --lune-space-heading-content: var(--lune-space-3);
+    --lune-space-7: 48px;
+    --lune-space: var(--lune-space-page-gutter);
+  }
+  #catalog.lune-catalog,
+  #about.lune-values-showcase,
+  #how-to-order.lune-steps,
+  #delivery.lune-delivery,
+  #faq.lune-faq,
+  #contacts.lune-contact {
+    padding-block: var(--lune-space-section-pad) !important;
+  }
+  .lune-hero__inner,
+  .lune-custom,
+  .lune-delivery,
+  .lune-about__inner {
+    gap: var(--lune-space-3) !important;
+  }
+  .lune-catalog__heading { margin-bottom: var(--lune-space-3) !important; }
+  .lune-grid { column-gap: var(--lune-space-2) !important; row-gap: var(--lune-space-3) !important; }
+  .lune-steps__grid { gap: var(--lune-space-2) !important; }
+  .lune-faq { row-gap: var(--lune-space-3) !important; }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --lune-space-page-gutter: var(--lune-space-2);
+    --lune-space: var(--lune-space-page-gutter);
+  }
+}
