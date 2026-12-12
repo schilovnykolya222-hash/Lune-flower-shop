@@ -5228,3 +5228,8 @@ h1, h2, h3, h4, h5, h6 {
 #about .lune-value-card__title {
   font-family: var(--lune-font-display) !important;
 }
+
+/* Give the FAQ section a 120px gap from neighboring sections on every screen. */
+#faq.lune-faq {
+  padding-block: 120px !important;
+}
