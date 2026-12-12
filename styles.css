@@ -4874,3 +4874,26 @@ html, body {
     opacity: 0 !important;
   }
 }
+
+
+/* Mobile value-card carousel: equal outer spacing and reliable finger swipe. */
+@media (max-width: 760px) {
+  #about .lune-values-showcase__grid {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    gap: 14px !important;
+    padding: 0 0 8px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-padding-inline: 14px;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  #about .lune-value-card:first-child {
+    margin-inline-start: 14px !important;
+  }
+  #about .lune-value-card:last-child {
+    margin-inline-end: 14px !important;
+  }
+}
