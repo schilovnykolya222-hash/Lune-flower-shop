@@ -5107,3 +5107,10 @@ h1, h2, h3, h4, h5, h6 {
     --lune-space: var(--lune-space-page-gutter);
   }
 }
+
+
+/* Enforce the smallest spacing token for neighboring photo cards. */
+#catalog .lune-grid,
+#about .lune-values-showcase__grid {
+  gap: var(--lune-space-related) !important;
+}
