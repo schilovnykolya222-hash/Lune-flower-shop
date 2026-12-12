@@ -5267,3 +5267,12 @@ h1, h2, h3, h4, h5, h6 {
     padding-block: 40px !important;
   }
 }
+
+
+/* Center the catalog description under its heading on mobile. */
+@media (max-width: 768px) {
+  .lune-catalog__intro {
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+}
