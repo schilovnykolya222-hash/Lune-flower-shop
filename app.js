@@ -40,8 +40,8 @@ const openOrderDialog = (bouquet = '') => {
   document.querySelector('#orderBouquet').value = bouquet;
   orderTitle.textContent = bouquet ? 'Оформить заказ' : 'Обсудим ваш букет';
   orderDescription.textContent = bouquet
-    ? `Вы выбрали «${bouquet}». Заполните данные, и мы уточним состав и детали.`
-    : 'Оставьте контакты и пожелания — мы поможем подобрать букет и уточним детали.';
+    ? `Вы выбрали «${bouquet}». Заполните данные, и мы уточним состав и детали.`
+    : 'Оставьте контакты и пожелания — мы поможем подобрать букет и уточним детали.';
   const wishes = document.querySelector('#orderWishes');
   if (wishes) wishes.value = '';
   orderDialog.showModal();
@@ -59,7 +59,7 @@ const setProductCard = (card) => {
   document.querySelector('#productImage').alt = image.alt;
   document.querySelector('#productTitle').textContent = name;
   document.querySelector('#productDescription').textContent =
-    card.querySelector('.lune-card__tag')?.textContent.replace(/[()]/g, '').trim() || 'Композиция Lune из сезонных цветов.';
+    card.querySelector('.lune-card__tag')?.textContent.replace(/[()]/g, '').trim() || 'Композиция Lune из сезонных цветов.';
   document.querySelector('#productComposition').textContent = card.dataset.composition;
   document.querySelector('#productPrice').textContent = card.querySelector('.lune-card__price').textContent;
   currentOrder = name;
@@ -115,9 +115,9 @@ if (orderDate) {
 }
 
 const infoCopy = {
-  delivery: ['Доставка', 'Доступные способы получения, срок и стоимость доставки подтвердим индивидуально до оформления заказа.'],
-  social: ['Соцсети Lune', 'Ссылки на аккаунты магазина не указаны в материалах. Добавьте подтверждённые ссылки перед публикацией.'],
-  contacts: ['Контакты Lune', 'Телефон: +375 29 355-55-55. Адрес: ул. Гагарина, 40. Ежедневно с 9:00 до 21:00.']
+  delivery: ['Доставка', 'Доступные способы получения, срок и стоимость доставки подтвердим индивидуально до оформления заказа.'],
+  social: ['Соцсети Lune', 'Ссылки на аккаунты магазина не указаны в материалах. Добавьте подтверждённые ссылки перед публикацией.'],
+  contacts: ['Контакты Lune', 'Телефон: +375 29 355-55-55. Адрес: ул. Гагарина, 40. Ежедневно с 9:00 до 21:00.']
 };
 document.querySelectorAll('[data-info]').forEach((button) => {
   button.addEventListener('click', () => {
