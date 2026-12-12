@@ -5302,3 +5302,11 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.33 !important;
   }
 }
+
+
+/* Match mobile delivery copy to the 133% body-text rhythm. */
+@media (max-width: 768px) {
+  #delivery .lune-delivery__copy > p:not(.lune-eyebrow) {
+    line-height: 1.33 !important;
+  }
+}
