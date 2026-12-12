@@ -4644,3 +4644,12 @@ html, body {
     text-align: center !important;
   }
 }
+
+
+/* Keep mobile flowers separated in slim side lanes. */
+@media (max-width: 760px) {
+  #custom .lune-custom__flower {
+    width: 22px !important;
+    height: 27px !important;
+  }
+}
