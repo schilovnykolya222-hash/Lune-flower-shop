@@ -5345,3 +5345,18 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.33 !important;
   }
 }
+
+
+/* Mobile swipe cue centered below the flower category photos. */
+@media (max-width: 760px) {
+  #about .lune-values-showcase__inner::after {
+    content: "Листай вправо →";
+    display: block;
+    margin: 12px auto 0;
+    color: var(--lune-muted);
+    font-family: var(--lune-font-ui);
+    font-size: 12px;
+    line-height: 1.33;
+    text-align: center;
+  }
+}
