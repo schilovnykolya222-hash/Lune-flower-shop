@@ -322,20 +322,8 @@ if (flowerRevealSection && flowerLayer && revealFlowers.length) {
       spreadFlowers();
       return;
     }
-    let fallbackTimer;
-    const onButtonShown = (event) => {
-      if (event.target !== flowerButton || event.propertyName !== 'opacity') return;
-      if (window.getComputedStyle(flowerButton).opacity !== '1') return;
-      flowerButton.removeEventListener('transitionend', onButtonShown);
-      window.clearTimeout(fallbackTimer);
-      window.setTimeout(spreadFlowers, 0);
-    };
-    flowerButton.addEventListener('transitionend', onButtonShown);
-    // Fallback for browsers that skip transition events while the tab is inactive.
-    fallbackTimer = window.setTimeout(() => {
-      flowerButton.removeEventListener('transitionend', onButtonShown);
-      spreadFlowers();
-    }, 3200);
+    // Start the flower spread as the button's 0.85s delay and 1.5s fade finish.
+    window.setTimeout(spreadFlowers, 2400);
   };
   setFlowerPositions(false);
   if ('IntersectionObserver' in window) {
