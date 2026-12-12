@@ -4626,3 +4626,21 @@ html, body {
     margin-inline: auto !important;
   }
 }
+
+
+/* Center the hero title and eyebrow inside the copy panel on wide screens. */
+@media (min-width: 761px) {
+  .lune-hero__copy {
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  .lune-hero__copy .lune-eyebrow,
+  .lune-hero__copy h1 {
+    align-self: center !important;
+    width: 100% !important;
+    max-width: 620px !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+}
