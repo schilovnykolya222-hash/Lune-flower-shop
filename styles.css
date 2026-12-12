@@ -4994,3 +4994,7 @@ html, body {
   justify-self: start !important;
   margin-left: 0 !important;
 }
+
+
+/* Remove the showcase's own side padding so its inner column begins at x=40px. */
+#about.lune-values-showcase { padding-inline: 0 !important; }
