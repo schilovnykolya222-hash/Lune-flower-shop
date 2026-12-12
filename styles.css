@@ -5360,3 +5360,21 @@ h1, h2, h3, h4, h5, h6 {
     text-align: center;
   }
 }
+
+
+/* Equal top/bottom breathing room and number alignment for order steps. */
+#how-to-order .lune-steps__list article {
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
+}
+#how-to-order .lune-steps__list article > span {
+  grid-row: 1 !important;
+  align-self: center !important;
+  padding-top: 0 !important;
+}
+@media (max-width: 760px) {
+  #how-to-order .lune-steps__list article {
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+  }
+}
