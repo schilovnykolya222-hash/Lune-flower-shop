@@ -12,7 +12,7 @@
   --lune-ink: #403A37;
   --lune-muted: #746C66;
   --lune-line: #E6DED6;
-  --lune-font-display: "Playfair Display", Georgia, serif;
+  --lune-font-display: "Lora", Georgia, serif;
   --lune-font-ui: "Playfair Display", Georgia, serif;
   --lune-space: clamp(24px, 5vw, 72px);
   --lune-wrap: 1320px;
