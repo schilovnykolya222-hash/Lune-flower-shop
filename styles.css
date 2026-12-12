@@ -5276,3 +5276,29 @@ h1, h2, h3, h4, h5, h6 {
     text-align: center !important;
   }
 }
+
+
+/* Mobile custom-order heading and shared body-copy rhythm. */
+@media (max-width: 768px) {
+  #custom .lune-custom__content {
+    width: min(88%, 520px) !important;
+  }
+  #custom .lune-custom__content .lune-custom__intro h2 {
+    width: 100% !important;
+    max-width: none !important;
+    font-size: clamp(26px, 7.6vw, 32px) !important;
+    line-height: 1.08 !important;
+    text-wrap: nowrap !important;
+  }
+  #custom .lune-custom__content .lune-custom__intro h2 span {
+    white-space: nowrap !important;
+  }
+  #custom .lune-custom__content .lune-custom__text {
+    width: 100% !important;
+    max-width: none !important;
+    line-height: 1.33 !important;
+  }
+  main p:not(.lune-eyebrow) {
+    line-height: 1.33 !important;
+  }
+}
