@@ -296,8 +296,14 @@ if (flowerRevealSection && flowerLayer && revealFlowers.length) {
     const mobile = mobileFlowerLayout.matches;
     const origin = getTextOrigin();
     revealFlowers.forEach((flower) => {
-      const x = spread ? Number(mobile ? flower.dataset.mobileX : flower.dataset.endX) : origin.x;
-      const y = spread ? Number(mobile ? flower.dataset.mobileY : flower.dataset.endY) : origin.y;
+      // On phones, keep each flower at its own side position even before reveal;
+      // this avoids the pile-up caused by animating all of them from one center point.
+      const x = (spread || mobile)
+        ? Number(mobile ? flower.dataset.mobileX : flower.dataset.endX)
+        : origin.x;
+      const y = (spread || mobile)
+        ? Number(mobile ? flower.dataset.mobileY : flower.dataset.endY)
+        : origin.y;
       const rotation = spread ? Number(flower.dataset.turn || 0) : 0;
       flower.style.left = `${x}%`;
       flower.style.top = `${y}%`;
