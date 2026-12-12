@@ -5335,3 +5335,13 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.33 !important;
   }
 }
+
+
+/* Extend the shared mobile description rhythm to captions and card copy. */
+@media (max-width: 768px) {
+  .lune-hero__caption,
+  #about .lune-value-card__description,
+  .lune-product-dialog__description {
+    line-height: 1.33 !important;
+  }
+}
