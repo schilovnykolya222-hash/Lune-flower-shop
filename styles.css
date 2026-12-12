@@ -5054,7 +5054,7 @@ h1, h2, h3, h4, h5, h6 {
 .lune-about__inner { gap: var(--lune-space-7) !important; }
 .lune-catalog__heading { margin-bottom: var(--lune-space-heading-content) !important; }
 .lune-catalog__intro { margin-top: var(--lune-space-related) !important; }
-.lune-grid { column-gap: var(--lune-space-3) !important; row-gap: var(--lune-space-4) !important; }
+.lune-grid { gap: var(--lune-space-related) !important; }
 .lune-card__body { row-gap: var(--lune-space-related) !important; column-gap: var(--lune-space-2) !important; }
 .lune-custom__copy > p:not(.lune-eyebrow),
 .lune-about__copy > p:not(.lune-eyebrow),
@@ -5070,6 +5070,7 @@ h1, h2, h3, h4, h5, h6 {
 .lune-faq summary { padding-block: var(--lune-space-2) !important; }
 .lune-faq details p { padding-bottom: var(--lune-space-2) !important; }
 .lune-contact .lune-contact__details { gap: var(--lune-space-related) !important; }
+.lune-values-showcase__grid { gap: var(--lune-space-related) !important; }
 
 @media (max-width: 768px) {
   :root {
@@ -5094,7 +5095,8 @@ h1, h2, h3, h4, h5, h6 {
     gap: var(--lune-space-3) !important;
   }
   .lune-catalog__heading { margin-bottom: var(--lune-space-3) !important; }
-  .lune-grid { column-gap: var(--lune-space-2) !important; row-gap: var(--lune-space-3) !important; }
+  .lune-grid,
+  .lune-values-showcase__grid { gap: var(--lune-space-related) !important; }
   .lune-steps__grid { gap: var(--lune-space-2) !important; }
   .lune-faq { row-gap: var(--lune-space-3) !important; }
 }
