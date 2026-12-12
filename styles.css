@@ -5170,3 +5170,28 @@ h1, h2, h3, h4, h5, h6 {
 #contacts.lune-contact--photo .lune-contact__details {
   gap: 8px !important;
 }
+
+/* Match the contact action and pills to the blush reference button, sharing one left edge and text grid. */
+#contacts.lune-contact--photo .lune-contact__cta,
+#contacts.lune-contact--photo .lune-contact__item {
+  background-color: #F4E7E5 !important;
+  border-color: #F4E7E5 !important;
+}
+#contacts.lune-contact--photo .lune-contact__cta {
+  align-self: center !important;
+  width: min(100%, 270px) !important;
+}
+#contacts.lune-contact--photo .lune-contact__details {
+  width: min(100%, 270px) !important;
+}
+#contacts.lune-contact--photo .lune-contact__item {
+  grid-template-columns: 84px minmax(0, 1fr) !important;
+  justify-items: stretch !important;
+  gap: 8px !important;
+  text-align: left !important;
+}
+#contacts.lune-contact--photo .lune-contact__item span,
+#contacts.lune-contact--photo .lune-contact__item strong {
+  justify-self: start !important;
+  text-align: left !important;
+}
