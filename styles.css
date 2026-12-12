@@ -5223,3 +5223,8 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 10px !important;
   }
 }
+
+/* Use the site's display heading typeface for the three flower feature titles. */
+#about .lune-value-card__title {
+  font-family: var(--lune-font-display) !important;
+}
