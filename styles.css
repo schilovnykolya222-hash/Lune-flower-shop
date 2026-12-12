@@ -5195,3 +5195,31 @@ h1, h2, h3, h4, h5, h6 {
   justify-self: start !important;
   text-align: left !important;
 }
+
+/* Keep schedule and other contact values inside the pills on narrow screens. */
+@media (max-width: 760px) {
+  #contacts.lune-contact--photo .lune-contact__item {
+    grid-template-columns: 58px minmax(0, 1fr) !important;
+    column-gap: 6px !important;
+    padding-inline: 10px !important;
+  }
+  #contacts.lune-contact--photo .lune-contact__item span {
+    font-size: 9px !important;
+    letter-spacing: .06em !important;
+  }
+  #contacts.lune-contact--photo .lune-contact__item strong {
+    min-width: 0 !important;
+    font-size: clamp(10px, 2.8vw, 11px) !important;
+    letter-spacing: -.02em !important;
+    white-space: nowrap !important;
+  }
+}
+@media (max-width: 360px) {
+  #contacts.lune-contact--photo .lune-contact__item {
+    grid-template-columns: 54px minmax(0, 1fr) !important;
+    column-gap: 5px !important;
+  }
+  #contacts.lune-contact--photo .lune-contact__item strong {
+    font-size: 10px !important;
+  }
+}
