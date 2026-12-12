@@ -13,7 +13,7 @@
   --lune-muted: #746C66;
   --lune-line: #E6DED6;
   --lune-font-display: "Lora", Georgia, serif;
-  --lune-font-ui: "Playfair Display", Georgia, serif;
+  --lune-font-ui: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --lune-space: clamp(24px, 5vw, 72px);
   --lune-wrap: 1320px;
 }
@@ -5113,4 +5113,13 @@ h1, h2, h3, h4, h5, h6 {
 #catalog .lune-grid,
 #about .lune-values-showcase__grid {
   gap: var(--lune-space-related) !important;
+}
+
+
+/* Use Helvetica for all interface copy while preserving display headings in Lora. */
+.lune-logo,
+.lune-builder__drop-hint,
+.lune-value-card__title,
+.lune-hero__headline-note {
+  font-family: var(--lune-font-ui) !important;
 }
