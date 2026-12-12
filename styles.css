@@ -4958,3 +4958,39 @@ html, body {
   font-size: clamp(30px, 3.2vw, 42px) !important;
   line-height: 1.08 !important;
 }
+
+
+/* Align page sections to the shared 40px first-column gutter; keep delivery centered. */
+.lune-hero {
+  padding-inline: 40px !important;
+}
+.lune-hero__inner,
+.lune-hero__caption {
+  width: min(100%, var(--lune-wrap)) !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+.lune-catalog,
+.lune-steps,
+#faq {
+  width: min(calc(100% - 80px), var(--lune-wrap)) !important;
+  margin-left: 40px !important;
+  margin-right: auto !important;
+}
+#faq {
+  max-width: 1120px;
+}
+#custom .lune-custom__inner,
+#about .lune-values-showcase__inner {
+  width: min(calc(100% - 80px), var(--lune-wrap)) !important;
+  margin-left: 40px !important;
+  margin-right: auto !important;
+}
+.lune-contact--photo {
+  padding-inline: 40px !important;
+  justify-items: start !important;
+}
+.lune-contact--photo .lune-contact__panel {
+  justify-self: start !important;
+  margin-left: 0 !important;
+}
