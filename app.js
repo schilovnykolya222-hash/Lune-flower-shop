@@ -327,7 +327,7 @@ if (flowerRevealSection && flowerLayer && revealFlowers.length) {
   };
   setFlowerPositions(false);
   if ('IntersectionObserver' in window) {
-    const flowerObserverTarget = flowerButton || flowerRevealSection;
+    const flowerObserverTarget = flowerRevealSection;
     const flowerObserver = new IntersectionObserver((entries, observer) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.unobserve(flowerObserverTarget);
