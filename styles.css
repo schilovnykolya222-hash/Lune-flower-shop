@@ -4941,3 +4941,12 @@ html, body {
     margin-top: 12px !important;
   }
 }
+
+
+/* Start custom-section flowers shortly after the order button finishes fading in. */
+#custom .lune-custom__flower {
+  transition:
+    left 2.8s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+    transform 2.8s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
+    opacity .85s ease-in-out calc(.15s + var(--flower-delay, 0ms)) !important;
+}
