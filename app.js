@@ -8,6 +8,33 @@ const productDialog = document.querySelector('#productDialog');
 const successDialog = document.querySelector('#successDialog');
 const orderForm = document.querySelector('#orderForm');
 let currentOrder = '';
+
+const setMenuOpen = (open) => {
+  if (!menuToggle || !nav) return;
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  nav.classList.toggle('is-open', open);
+};
+
+menuToggle?.addEventListener('click', () => {
+  setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+});
+
+nav?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => setMenuOpen(false));
+});
+
+document.addEventListener('click', (event) => {
+  if (nav?.classList.contains('is-open')
+    && !nav.contains(event.target)
+    && !menuToggle?.contains(event.target)) {
+    setMenuOpen(false);
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') setMenuOpen(false);
+});
 const openOrderDialog = (bouquet = '') => {
   currentOrder = bouquet;
   document.querySelector('#orderBouquet').value = bouquet;
@@ -98,8 +125,7 @@ document.querySelectorAll('[data-info]').forEach((button) => {
     document.querySelector('#infoTitle').textContent = title;
     document.querySelector('#infoDescription').textContent = description;
     infoDialog.showModal();
-    nav?.classList.remove('is-open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
+    setMenuOpen(false);
   });
 });
 
