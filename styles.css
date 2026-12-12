@@ -5233,3 +5233,14 @@ h1, h2, h3, h4, h5, h6 {
 #faq.lune-faq {
   padding-block: 120px !important;
 }
+
+/* Set the requested breathing room between contact copy, CTA, and contact rows. */
+#contacts.lune-contact--photo .lune-contact__panel {
+  gap: 16px !important;
+}
+#contacts.lune-contact--photo .lune-contact__cta {
+  margin-top: 24px !important;
+}
+#contacts.lune-contact--photo .lune-contact__details {
+  margin-top: 64px !important;
+}
