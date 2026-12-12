@@ -5008,3 +5008,9 @@ html, body {
 html, body, body * {
   cursor: url("assets/flower-cursor.svg?v=flower-cursor-static-20261212") 32 32, auto !important;
 }
+
+
+/* Use the selected Lora typeface consistently for every heading level. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--lune-font-display) !important;
+}
