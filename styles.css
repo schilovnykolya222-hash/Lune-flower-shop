@@ -5318,3 +5318,12 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.33 !important;
   }
 }
+
+
+/* Keep bouquet composition copy on the same mobile 133% line-height. */
+@media (max-width: 768px) {
+  #catalog .lune-card__tag,
+  .lune-product-dialog__composition {
+    line-height: 1.33 !important;
+  }
+}
