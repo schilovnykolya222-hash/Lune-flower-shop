@@ -5161,3 +5161,12 @@ h1, h2, h3, h4, h5, h6 {
 #contacts.lune-contact--photo {
   padding-inline: var(--lune-space-page-gutter) !important;
 }
+
+
+/* Separate the main contact content evenly; keep the contact rows closer together. */
+#contacts.lune-contact--photo .lune-contact__panel {
+  gap: 24px !important;
+}
+#contacts.lune-contact--photo .lune-contact__details {
+  gap: 16px !important;
+}
