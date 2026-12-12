@@ -272,15 +272,14 @@ if (experienceIntro) {
 }
 
 
-/* Reveal the copy first, then spread the flowers as soon as the CTA finishes appearing. */
+/* Reveal the flowers together with the heading, copy and CTA when the section enters view. */
 const flowerRevealSection = document.querySelector('#custom');
 const flowerLayer = flowerRevealSection?.querySelector('.lune-custom__flowers');
-const flowerButton = flowerRevealSection?.querySelector('.lune-custom__action');
 const revealFlowers = flowerLayer ? [...flowerLayer.querySelectorAll('[data-start-x]')] : [];
 if (flowerRevealSection && flowerLayer && revealFlowers.length) {
   let flowersHaveSpread = false;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  revealFlowers.forEach((flower, index) => flower.style.setProperty('--flower-delay', `${index * 85}ms`));
+  revealFlowers.forEach((flower) => flower.style.setProperty('--flower-delay', '0ms'));
   const mobileFlowerLayout = window.matchMedia('(max-width: 760px)');
   const getTextOrigin = () => {
     const intro = flowerRevealSection.querySelector('.lune-custom__intro');
@@ -317,21 +316,14 @@ if (flowerRevealSection && flowerLayer && revealFlowers.length) {
     flowerLayer.classList.add('is-spreading');
     setFlowerPositions(true);
   };
-  const spreadAfterButton = () => {
-    if (reducedMotion || !flowerButton) {
-      spreadFlowers();
-      return;
-    }
-    // Start the flower spread as the button's 0.85s delay and 1.5s fade finish.
-    window.setTimeout(spreadFlowers, 2400);
-  };
+  const revealWithContent = () => spreadFlowers();
   setFlowerPositions(false);
   if ('IntersectionObserver' in window) {
     const flowerObserverTarget = flowerRevealSection;
     const flowerObserver = new IntersectionObserver((entries, observer) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.unobserve(flowerObserverTarget);
-      spreadAfterButton();
+      revealWithContent();
     }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
     flowerObserver.observe(flowerObserverTarget);
   } else {
