@@ -4998,3 +4998,13 @@ html, body {
 
 /* Remove the showcase's own side padding so its inner column begins at x=40px. */
 #about.lune-values-showcase { padding-inline: 0 !important; }
+
+
+/* White contact information panel and a static flower cursor throughout the site. */
+#contacts.lune-contact--photo .lune-contact__panel {
+  background: #fff !important;
+  background-color: #fff !important;
+}
+html, body, body * {
+  cursor: url("assets/flower-cursor.svg?v=flower-cursor-static-20261212") 32 32, auto !important;
+}
