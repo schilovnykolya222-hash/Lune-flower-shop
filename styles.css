@@ -5163,10 +5163,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 
-/* Separate the main contact content evenly; keep the contact rows closer together. */
+/* Use 16px between main contact content and 8px between contact rows. */
 #contacts.lune-contact--photo .lune-contact__panel {
-  gap: 24px !important;
+  gap: 16px !important;
 }
 #contacts.lune-contact--photo .lune-contact__details {
-  gap: 16px !important;
+  gap: 8px !important;
 }
