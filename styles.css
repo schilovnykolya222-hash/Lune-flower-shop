@@ -4701,3 +4701,26 @@ html, body {
     transition: opacity .6s ease, transform .75s cubic-bezier(.4, 0, .2, 1), visibility 0s !important;
   }
 }
+
+
+/* Keep the feature-card section light on touch screens. */
+@media (max-width: 760px) {
+  #about .lune-values-showcase__grid,
+  #about .lune-value-card,
+  #about .lune-value-card__title,
+  #about .lune-value-card__image img,
+  #about .lune-value-card__description {
+    transition: none !important;
+    animation: none !important;
+    will-change: auto !important;
+  }
+  #about .lune-values-showcase__grid.is-scroll-reveal-pending .lune-value-card,
+  #about .lune-values-showcase__grid.is-scroll-revealed .lune-value-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  #about .lune-value-card__image img {
+    transform: none !important;
+    filter: none !important;
+  }
+}
