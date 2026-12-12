@@ -4948,5 +4948,5 @@ html, body {
   transition:
     left 2.8s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
     transform 2.8s cubic-bezier(.42, 0, .22, 1) var(--flower-delay, 0ms),
-    opacity .85s ease-in-out calc(.15s + var(--flower-delay, 0ms)) !important;
+    opacity .85s ease-in-out 0s !important;
 }
