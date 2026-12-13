@@ -5380,3 +5380,11 @@ h1, h2, h3, h4, h5, h6 {
 #how-to-order.lune-steps {
   padding-inline: 0 !important;
 }
+
+
+/* Align FAQ question and answer copy with the page's text guide; use regular weight. */
+#faq .lune-faq__list summary,
+#faq .lune-faq__list details > p {
+  font-weight: 400 !important;
+  padding-left: 16px !important;
+}
