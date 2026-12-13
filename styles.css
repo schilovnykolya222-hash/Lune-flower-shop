@@ -5388,3 +5388,12 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 400 !important;
   padding-left: 16px !important;
 }
+
+
+/* Align FAQ question and answer copy with the delivery description on desktop. */
+@media (min-width: 901px) {
+  #faq .lune-faq__list summary,
+  #faq .lune-faq__list details > p {
+    padding-left: 35px !important;
+  }
+}
