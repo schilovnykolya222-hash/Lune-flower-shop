@@ -5374,3 +5374,9 @@ h1, h2, h3, h4, h5, h6 {
     padding-top: 0 !important;
   }
 }
+
+
+/* Align the order section image and copy to the shared page gutters. */
+#how-to-order.lune-steps {
+  padding-inline: 0 !important;
+}
