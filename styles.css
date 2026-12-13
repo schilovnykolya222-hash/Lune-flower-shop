@@ -5417,3 +5417,12 @@ h1, h2, h3, h4, h5, h6 {
     aspect-ratio: 1 / 1 !important;
   }
 }
+
+
+/* Keep FAQ question and answer text on the delivery-copy guide across desktop widths. */
+@media (min-width: 901px) {
+  #faq .lune-faq__list summary,
+  #faq .lune-faq__list details > p {
+    padding-left: clamp(35px, calc(3.75vw - 13px), 59px) !important;
+  }
+}
