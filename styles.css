@@ -5397,3 +5397,23 @@ h1, h2, h3, h4, h5, h6 {
     padding-left: 35px !important;
   }
 }
+
+
+/* Match the mobile freshness photo to the order-section photo in size and alignment. */
+@media (max-width: 760px) {
+  #about .lune-values-showcase__grid {
+    border-inline: 0 !important;
+    scroll-padding-inline: 0 !important;
+  }
+  #about .lune-value-card,
+  #about .lune-value-card:first-child,
+  #about .lune-value-card:last-child {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    margin-inline: 0 !important;
+  }
+  #about .lune-value-card__image {
+    width: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+  }
+}
